@@ -57,7 +57,10 @@ export default {
     const device = DEVICE_SITES[url.hostname];
     if (device) {
       const prefix = isMobile(request) ? device.mobile : device.desktop;
-      return serveFrom(prefix, request, env, { Vary: "User-Agent, Sec-CH-UA-Mobile" });
+      return serveFrom(prefix, request, env, {
+        Vary: "User-Agent, Sec-CH-UA-Mobile",
+        "X-Robots-Tag": "noindex, nofollow",
+      });
     }
 
     const prefix = SUBSITES[url.hostname];
