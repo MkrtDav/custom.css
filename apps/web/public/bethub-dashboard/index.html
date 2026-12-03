@@ -151,7 +151,6 @@ button.ck:hover{border-color:var(--primary)}
       <h1>Bethub – Project Dashboard</h1>
       <div class="sub">Updated with the project status of 2 Dec 2026 · Launch target not set</div>
     </div>
-    <a class="btn" id="planLink" href="#" target="_blank" rel="noopener">Open plan in Notion ↗</a>
   </header>
   <div class="note">Read-only view built from Notion. Edit dates, statuses and dependencies in Notion, then ask Claude to refresh this page. Items changed on 2 Dec come from the project status update and are not yet in Notion. Ticks and owners you set here are saved in this browser only.</div>
 
@@ -208,7 +207,7 @@ var WS = [
     S("Addition of Bulgarian document types (EGN, LNC)",1,"Other"),
     S("API Integration for Vulnerable Persons Check",1,"Other")
   ]},
-  {id:"partner", od:"Digitain", name:"Partner-driven Requirements", nid:"78681fa4fa0583b7a40301b3d73ba50f", start:"2026-06-22", end:"2026-10-12", status:"In Progress", blockedBy:["contract"], subs:[
+  {id:"partner", od:"Digitain", name:"Partner-driven Requirements", nid:"78681fa4fa0583b7a40301b3d73ba50f", start:"2026-06-22", end:"2026-12-16", status:"In Progress", blockedBy:["contract"], subs:[
     S("Smartpay",0,"Per-method detail","Integration done; not tested yet",{o:"Mixed"}),
     S("Fastpay",0,"Per-method detail","Integration done; not tested yet",{o:"Mixed"}),
     S("Yugo",1,"Per-method detail","Integration done; testing done"),
@@ -237,14 +236,14 @@ var WS = [
     S("Wheel in CRM",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
     S("Linkmobility (Viber) part integration",0,"MVP (10)","In v9.17 (Centrivo Dynamics and CRM); to be released 16 Dec 2026",{mvp:"Yes",o:"Digitain",t:"2026-12-16",r:1}),
   ]},
-  {id:"newlynon", od:"Digitain", name:"Newly scoped non-MVP requirements", nid:"c2a81fa4fa058293bdde013f33dd9909", start:"2026-10-11", end:"2026-12-28", status:"Not started", blockedBy:[], notes:"5 non-MVP requirements out of 15 collected during and after the visit. Dates follow the newly scoped requirements item in Notion until they get their own.", subs:[
-    S("Top tournaments widget on list view",0,"Non-MVP (5)","",{mvp:"No"}),
-    S("Super Promotion widget for Players",0,"Non-MVP (5)","",{mvp:"No"}),
-    S("PEP Field preselect",0,"Non-MVP (5)","",{mvp:"No"}),
-    S("Lobby widget grouping",0,"Non-MVP (5)","In v9.17 as Lobby Logic and Jackpot widgets; partly planned, on hold",{mvp:"No",o:"Digitain"}),
-    S("Prize Drops",0,"Non-MVP (5)","",{mvp:"No"})
+  {id:"newlynon", od:"Digitain", name:"Newly scoped non-MVP requirements", nid:"c2a81fa4fa058293bdde013f33dd9909", start:"2026-10-11", end:"2027-03-31", status:"Not started", blockedBy:[], notes:"5 non-MVP requirements out of 15 collected during and after the visit. Planned window runs to the end of Q1 2027; no item has an ETA yet.", subs:[
+    S("Top tournaments widget on list view",0,"Non-MVP (5)","ETA pending",{mvp:"No"}),
+    S("Super Promotion widget for Players",0,"Non-MVP (5)","ETA pending",{mvp:"No"}),
+    S("PEP Field preselect",0,"Non-MVP (5)","ETA pending",{mvp:"No"}),
+    S("Lobby widget grouping",0,"Non-MVP (5)","In v9.17 as Lobby Logic and Jackpot widgets; partly planned, on hold; ETA pending",{mvp:"No",o:"Digitain"}),
+    S("Prize Drops",0,"Non-MVP (5)","ETA pending",{mvp:"No"})
   ]},
-  {id:"casino", name:"Casino Providers", nid:"68e81fa4fa0582589e2601cc5a8e4b8c", start:"2026-06-10", end:"2026-11-30", status:"In Progress", blockedBy:[], notes:"Latest update (2 Dec): 43 providers in total, 15 with direct agreements, 11 active on the website. Activation of the others is ongoing. Source: Bethub casino providers spreadsheet.", link:"https://docs.google.com/spreadsheets/d/1g_H-K1DG9MEFoKgZAyCjKqP2iJPT4A-1LWbIakfywq8/edit?gid=0#gid=0", subs:[
+  {id:"casino", name:"Casino Providers", nid:"68e81fa4fa0582589e2601cc5a8e4b8c", start:"2026-06-10", end:"2027-01-31", status:"In Progress", blockedBy:[], notes:"Latest update (2 Dec): 43 providers in total, 15 with direct agreements, 11 active on the website. Activation of the others is ongoing. Source: Bethub casino providers spreadsheet.", link:"https://docs.google.com/spreadsheets/d/1g_H-K1DG9MEFoKgZAyCjKqP2iJPT4A-1LWbIakfywq8/edit?gid=0#gid=0", subs:[
     S("Bgaming",0,"Digitain contract","In progress",{o:"Digitain"}),
     S("Big Time Gaming",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
     S("Endorphina",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
@@ -291,7 +290,7 @@ var WS = [
     S("Pateplay",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"}),
     S("BlueCroco",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"})
   ]},
-  {id:"website", name:"Website Design/Setup", nid:"02581fa4fa05835fab35010d6482e599", start:"2026-09-04", end:"2027-01-13", status:"In Progress", blockedBy:[], finishAfter:["partner","casino","newly"], notes:"Runs in parallel with Partner-driven Requirements, Casino Providers and Newly scoped MVP requirements, but can only be completed after they are. Latest update (2 Dec): the latest design version arrived at the end of November and the team is working on it. New requests (widget design) keep coming in and do not exist in the current product functionality.", subs:[
+  {id:"website", name:"Website Design/Setup", nid:"02581fa4fa05835fab35010d6482e599", start:"2026-10-15", pct:50, end:"2026-12-18", status:"In Progress", blockedBy:[], finishAfter:["partner","newly"], notes:"Runs in parallel with Partner-driven Requirements and Newly scoped MVP requirements, but can only be completed after they are. Latest update (2 Dec): the latest design version arrived at the end of November and the team is working on it. New requests (widget design) keep coming in and do not exist in the current product functionality.", subs:[
     S("Design implementation",0,"Design and translations","Latest version received end of Nov 2026; team is working on it",{o:"Digitain"}),
     S("New widget design requests",0,"Design and translations","Not in current product functionality; new requests still arriving",{o:"Digitain"}),
     S("Bulgarian translations",0,"Design and translations","Teams are working together to add them",{o:"Mixed"})
@@ -312,7 +311,7 @@ var WS = [
     S("15 days for issuance of the updated license",0,"","",{o:"3rd Party"}),
     S("Migration date should be the same",0,"","There is a way to postpone 1-2 weeks but it is not likely",{o:"Mixed"})
   ]},
-  {id:"migration", name:"Player Data Migration/Preparation", nid:"eff81fa4fa0583e4b7ac012fe19ca153", start:"2026-11-01", end:"2027-01-31", status:"Pending", blockedBy:["license"], subs:[
+  {id:"migration", name:"Player Data Migration/Preparation", nid:"eff81fa4fa0583e4b7ac012fe19ca153", start:"2026-11-20", end:"2027-01-31", status:"Pending", blockedBy:["license"], subs:[
     S("NDA between EGT/Bethub/Digitain",0,"","Waiting for a call with EGT to discuss outstanding questions, clarify requirements and agree next steps on the migration data",{o:"Mixed"}),
     S("Dataset provision by EGT",0,"","Pending on NDA",{o:"3rd Party"}),
     S("Test data provision by EGT",0,"","Pending",{o:"3rd Party"}),
@@ -356,7 +355,7 @@ function progress(w){
     var d = w.subs.filter(function(s){return isDone(w,s);}).length;
     var c = w.subs.reduce(function(a,s){ return a + credit(w,s); }, 0);
     var rel = w.subs.filter(function(s){ return !isDone(w,s) && s.r && s.t; }).length;
-    return {pct: Math.round(c/w.subs.length*100), done:d, total:w.subs.length, rel:rel};
+    return {pct: w.pct!=null ? w.pct : Math.round(c/w.subs.length*100), done:d, total:w.subs.length, rel:rel};
   }
   return {pct: w.status==="Completed" ? 100 : null, done:0, total:0};
 }
@@ -540,7 +539,6 @@ function subsHtml(w){
         if(s.s) meta.push('<span>'+esc(s.s)+'</span>');
         if(s.t) meta.push('<span class="num">Target '+fmt(s.t)+'</span>');
         if(s.ty) meta.push('<span>'+esc(s.ty)+'</span>');
-        if(s.mvp) meta.push('<span class="tag'+(s.mvp==="No"?' no':'')+'">MVP: '+esc(s.mvp)+'</span>');
         var dn = isDone(w,s);
         return '<div class="si'+(dn?' done':'')+'"><button type="button" class="ck" data-done="'+esc(ownKey(w,s))+'" role="checkbox" aria-checked="'+(dn?'true':'false')+'" aria-label="Mark '+esc(s.n)+' as '+(dn?'not done':'done')+'">'+(dn?'✓':'')+'</button>'+
           '<span class="bd"><span class="nm">'+esc(s.n)+'</span>'+(meta.length?'<span class="sm">'+meta.join("")+'</span>':'')+'</span>'+
@@ -614,7 +612,6 @@ function initControls(){
   document.getElementById("legend").innerHTML = Object.keys(STATUS).map(function(s){ return '<span><i style="background:'+STATUS[s]+'"></i>'+esc(s)+'</span>'; }).join("") +
     '<span><i style="background:transparent;border-top:2px solid var(--primary);border-radius:0;height:0;width:14px"></i>Must complete first (can run in parallel)</span>'+
     '<span><i style="background:transparent;border-top:2px dashed var(--danger);border-radius:0;height:0;width:14px"></i>Conflicting dependency</span>';
-  document.getElementById("planLink").href = nurl(PLAN_ID);
   document.getElementById("inner").addEventListener("click", function(e){
     var t = e.target.closest("[data-id]"); if(t) openDrawer(t.getAttribute("data-id"));
   });
