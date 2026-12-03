@@ -7,6 +7,7 @@
 const SUBSITES = {
   "italy.stakeholders.cc": "/italy",
   "dev.italy.stakeholders.cc": "/dev-italy",
+  "bethub.stakeholders.cc": "/bethub-dashboard",
 };
 
 // Sites with a separate desktop and mobile build.
@@ -64,7 +65,11 @@ export default {
     }
 
     const prefix = SUBSITES[url.hostname];
-    if (prefix) return serveFrom(prefix, request, env);
+    if (prefix) {
+      const noindex = url.hostname === "bethub.stakeholders.cc"
+        ? { "X-Robots-Tag": "noindex, nofollow" } : undefined;
+      return serveFrom(prefix, request, env, noindex);
+    }
 
     if (PRIVATE_PREFIXES.some((p) => url.pathname === p || url.pathname.startsWith(p + "/"))) {
       return new Response("Not found", { status: 404 });

@@ -1,0 +1,641 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bethub Project Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: summary strip on top, then a single horizontally scrolling board whose
+   workstream column is sticky, so names and bars can never drift apart. */
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#182420; --ink-soft:#57655F; --ink-faint:#86958F;
+  --line:#DBE3E0; --line-soft:#EAEFED; --primary:#123D3E; --primary-soft:#E3EEEC;
+  --accent:#B9791C; --accent-soft:#F6E9D3; --danger:#B23B33; --danger-soft:#F7E1DE;
+  --ok:#2F7A5A;
+  --st-notstarted:#9AA5A2; --st-pending:#7C8B86; --st-inprogress:#2F6F8F; --st-atrisk:#C6892B;
+  --st-blocked:#B23B33; --st-onhold:#7A6AA6; --st-completed:#2F7A5A;
+  --bar-ink:#FFFFFF; --overlay:rgba(18,36,32,.30); --shadow:0 12px 32px rgba(18,40,38,.14);
+  --f-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --lw:236px; --rowh:52px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211E; --ink:#E3EBE8; --ink-soft:#A6B5AF; --ink-faint:#74847E;
+  --line:#2B3633; --line-soft:#212B28; --primary:#9BD2CA; --primary-soft:#1E2F2C;
+  --accent:#DDA954; --accent-soft:#33291A; --danger:#E4837A; --danger-soft:#3A2422; --ok:#6CC29A;
+  --overlay:rgba(0,0,0,.5); --shadow:0 12px 32px rgba(0,0,0,.45); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211E; --ink:#E3EBE8; --ink-soft:#A6B5AF; --ink-faint:#74847E;
+  --line:#2B3633; --line-soft:#212B28; --primary:#9BD2CA; --primary-soft:#1E2F2C;
+  --accent:#DDA954; --accent-soft:#33291A; --danger:#E4837A; --danger-soft:#3A2422; --ok:#6CC29A;
+  --overlay:rgba(0,0,0,.5); --shadow:0 12px 32px rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#app{max-width:1400px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:var(--primary)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.head h1{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,3.4vw,30px);margin:0;color:var(--primary);letter-spacing:-.01em;text-wrap:balance}
+.head .sub{color:var(--ink-soft);font-size:13px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none}
+.btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+.note{font-size:12px;color:var(--ink-faint)}
+
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cell{background:var(--surface);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cell .l{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.cell .v{font-size:19px;font-weight:600;color:var(--primary)}
+.cell .v.warn{color:var(--accent)} .cell .v.bad{color:var(--danger)} .cell .v.good{color:var(--ok)}
+.cell .s{font-size:12px;color:var(--ink-soft)}
+.cell ul{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink-soft)}
+.cell li b{font-weight:600;color:var(--ink)}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.toolbar label{font-size:12px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+select{border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);padding:6px 8px;font:inherit;font-size:12.5px}
+.toolbar .count{margin-left:auto;font-size:12px;color:var(--ink-faint)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+/* board */
+.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;overflow-y:hidden}
+.inner{position:relative}
+.row{display:flex;height:var(--rowh);border-bottom:1px solid var(--line-soft)}
+.row:last-of-type{border-bottom:none}
+.row.headrow{height:38px;border-bottom:1px solid var(--line)}
+.lab{position:sticky;left:0;z-index:3;flex:0 0 var(--lw);width:var(--lw);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:0 14px;text-align:left;border-top:0;border-bottom:0;border-left:0;font:inherit}
+button.lab:hover{background:var(--primary-soft)}
+.headrow .lab{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.lab .t{display:flex;align-items:center;gap:7px;min-width:0}
+.lab .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.lab .n{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .warnmark{color:var(--danger);font-size:12px;flex:0 0 auto}
+.lab .m{display:block;font-size:11px;color:var(--ink-faint);padding-left:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;flex:0 0 auto}
+.grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--line-soft)}
+.mcell{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:6px;font-size:11.5px;color:var(--ink-faint);border-left:1px solid var(--line-soft);white-space:nowrap}
+.today{position:absolute;top:0;bottom:0;border-left:2px dashed var(--danger);z-index:1;pointer-events:none}
+.todaytag{position:absolute;top:9px;transform:translateX(-50%);background:var(--danger);color:var(--surface);font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;z-index:2}
+.bar{position:absolute;top:15px;height:22px;border-radius:6px;border:0;padding:0 8px;display:flex;align-items:center;overflow:hidden;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.bar:hover{filter:brightness(.93)}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.28)}
+.bar .bl{position:relative;font-size:11px;font-weight:600;color:var(--bar-ink);white-space:nowrap}
+.bar.over{outline:2px solid var(--danger);outline-offset:1px}
+svg.deps{position:absolute;top:0;left:0;pointer-events:none;z-index:1;overflow:visible}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--surface);box-shadow:var(--shadow);z-index:50;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.dh{display:flex;gap:10px;align-items:flex-start;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.dh h2{font-family:var(--f-display);font-size:21px;font-weight:600;margin:0;color:var(--primary);flex:1;text-wrap:balance}
+.x{border:0;background:transparent;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px;color:var(--ink-soft)}
+.x:hover{background:var(--line-soft)}
+.db{flex:1;overflow-y:auto;padding:14px 18px 40px;display:flex;flex-direction:column;gap:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;color:var(--bar-ink)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12.5px;color:var(--ink-soft)}
+.alert{border-radius:8px;padding:9px 11px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.alert.bad{background:var(--danger-soft);color:var(--ink);border-left:3px solid var(--danger)}
+.alert.warn{background:var(--accent-soft);color:var(--ink);border-left:3px solid var(--accent)}
+.sect{display:flex;flex-direction:column;gap:7px}
+.sect h3{margin:0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+.prog{height:8px;border-radius:5px;background:var(--line-soft);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--primary)}
+.chip.bad{border-color:var(--danger);color:var(--danger)}
+.none{font-size:12px;color:var(--ink-faint)}
+.sitools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sitools input[type=search]{flex:1;min-width:140px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:6px 9px;font:inherit;font-size:12.5px}
+.sitools label{font-size:12px;color:var(--ink-soft);display:inline-flex;gap:5px;align-items:center}
+.grp{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.grp .gh{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg);font-size:12px;font-weight:600;border-bottom:1px solid var(--line-soft)}
+.grp .gh span:last-child{font-weight:500;color:var(--ink-faint)}
+.si{display:flex;gap:9px;padding:7px 10px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.si:last-child{border-bottom:0}
+.si .ck{flex:0 0 16px;height:16px;border-radius:4px;border:1.5px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--surface)}
+.si.done .ck{background:var(--ok);border-color:var(--ok)}
+button.ck{padding:0;background:transparent;cursor:pointer}
+button.ck:hover{border-color:var(--primary)}
+.si .bd{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.si select.own{flex:0 0 auto;align-self:flex-start;font-size:11.5px;padding:3px 6px;max-width:110px}
+.si select.own.set{border-color:var(--primary);color:var(--primary);font-weight:600}
+.si .nm{font-weight:500}
+.si.done .nm{color:var(--ink-soft)}
+.si .sm{font-size:11.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:4px 10px}
+.tag{font-size:10.5px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--primary-soft);color:var(--primary)}
+.tag.no{background:var(--line-soft);color:var(--ink-faint)}
+.foot{border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:flex-end}
+
+@media (max-width:640px){
+  :root{--lw:148px}
+  .lab{padding:0 10px}
+  .lab .m{padding-left:0}
+  .lab .dot{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.bar,.btn,.chip{transition:filter .12s,background .12s,border-color .12s}}
+</style>
+
+<div id="app">
+  <header class="head">
+    <div>
+      <h1>Bethub – Project Dashboard</h1>
+      <div class="sub">Updated with the project status of 2 Dec 2026 · Launch target not set</div>
+    </div>
+    <a class="btn" id="planLink" href="#" target="_blank" rel="noopener">Open plan in Notion ↗</a>
+  </header>
+  <div class="note">Read-only view built from Notion. Edit dates, statuses and dependencies in Notion, then ask Claude to refresh this page. Items changed on 2 Dec come from the project status update and are not yet in Notion. Ticks and owners you set here are saved in this browser only.</div>
+
+  <section class="summary" id="summary" aria-label="Project summary"></section>
+
+  <div class="toolbar">
+    <label for="fStatus">Status
+      <select id="fStatus"></select>
+    </label>
+    <label for="fAttn"><input type="checkbox" id="fAttn"> Needs attention only</label>
+    <span class="count num" id="count"></span>
+  </div>
+  <div class="legend" id="legend"></div>
+
+  <div class="board" id="board"><div class="inner" id="inner"></div></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var PLAN_ID = "40581fa4fa0581018ed9ccf2392eb28b";
+function nurl(id){ return "https://app.notion.com/p/" + id; }
+
+var STATUS = {
+  "Not started":"var(--st-notstarted)", "Pending":"var(--st-pending)", "In Progress":"var(--st-inprogress)",
+  "At risk":"var(--st-atrisk)", "Blocked":"var(--st-blocked)", "On Hold":"var(--st-onhold)", "Completed":"var(--st-completed)"
+};
+
+function S(n, d, g, s, x){ x = x || {}; return {n:n, d:!!d, g:g||"", s:s||"", t:x.t||"", r:!!x.r, mvp:x.mvp||"", ty:x.ty||"", o:x.o||""}; }
+
+/* ---- data ---- */
+var WS = [
+  {id:"contract", name:"Contract", nid:"31b81fa4fa05830896b1813ced8f2270", start:"2026-04-15", end:"2026-06-08", status:"Completed", blockedBy:[], notes:"Duration on source: 1 week 1 day.", subs:[]},
+  {id:"compliance", od:"Digitain", name:"Compliance Implementation", nid:"61c81fa4fa058353ae7901a97455ddce", start:"2026-06-22", end:"2026-10-12", status:"Completed", blockedBy:["contract"], subs:[
+    S("Report on Completed Events Summary",1,"Reporting Interface reports"),
+    S("Report on Bonus Summary",1,"Reporting Interface reports"),
+    S("Report on XML messages Submitted to NRA",1,"Reporting Interface reports"),
+    S("Report on System Errors",1,"Reporting Interface reports"),
+    S("Report on Completed Events",1,"Reporting Interface reports"),
+    S("Report on Player Gaming Sessions",1,"Reporting Interface reports"),
+    S("Report on Player Session Information",1,"Reporting Interface reports"),
+    S("Report on Financial Transfers from/to Players Gaming Accounts",1,"Reporting Interface reports"),
+    S("Report on Participant Gaming Accounts",1,"Reporting Interface reports"),
+    S("Report on Registrations (List) of Participants",1,"Reporting Interface reports"),
+    S("Active Games report on NRA request",1,"NRA Automated Reports"),
+    S("Monthly Unfinished Events",1,"NRA Automated Reports"),
+    S("Completed Events",1,"NRA Automated Reports"),
+    S("Participant Registration / update",1,"NRA Automated Reports"),
+    S("Organizer Registration Data",1,"NRA Automated Reports"),
+    S("Test SLC server",1,"Infrastructure setup"),
+    S("Contract completion for production server",1,"Infrastructure setup","",{o:"Mixed"}),
+    S("Production CLS server deployment",1,"Infrastructure setup","",{t:"2026-09-08"}),
+    S("Record and Display of Unfinished Games in the Player",1,"Other"),
+    S("Addition of Bulgarian document types (EGN, LNC)",1,"Other"),
+    S("API Integration for Vulnerable Persons Check",1,"Other")
+  ]},
+  {id:"partner", od:"Digitain", name:"Partner-driven Requirements", nid:"78681fa4fa0583b7a40301b3d73ba50f", start:"2026-06-22", end:"2026-10-12", status:"In Progress", blockedBy:["contract"], subs:[
+    S("Smartpay",0,"Per-method detail","Integration done; not tested yet",{o:"Mixed"}),
+    S("Fastpay",0,"Per-method detail","Integration done; not tested yet",{o:"Mixed"}),
+    S("Yugo",1,"Per-method detail","Integration done; testing done"),
+    S("EasyPay",0,"Per-method detail","Integration done; not tested yet",{o:"Mixed"}),
+    S("A1",0,"Per-method detail","Dependent on provider",{o:"3rd Party"}),
+    S("CashTerminal",0,"Per-method detail","Integration done; cannot be tested before launch",{o:"Mixed"}),
+    S("Trustpayments - Cards",1,"Per-method detail","Integration completed; resolved"),
+    S("Trustpayments - Apple Pay",1,"Per-method detail","Integration completed; closed"),
+    S("Trustpayments - Google Pay",1,"Per-method detail","Integration completed; closed"),
+    S("Payman",0,"Per-method detail","Integration completed; release on 16 Dec 2026",{t:"2026-12-16",r:1}),
+    S("ICard",1,"Per-method detail","Integration completed; closed"),
+    S("ICard - Apple Pay",0,"Per-method detail","Ready on 8 Dec 2026",{t:"2026-12-08",r:1}),
+    S("ICard - Google Pay",0,"Per-method detail","Ready on 8 Dec 2026",{t:"2026-12-08",r:1}),
+    S("LinkMobility SMS integration",1,"Other Integrations","Ready"),
+    S("KYC provider integration (KYC Aid)",0,"Other Integrations","KYC Aid activated; waiting for Bethub to test and confirm",{o:"Bethub"})
+  ]},
+  {id:"newly", od:"Digitain", name:"Newly scoped MVP requirements", nid:"c2a81fa4fa058293bdde013f33dd9909", start:"2026-10-11", end:"2026-12-28", status:"In Progress", blockedBy:[], notes:"10 MVP requirements out of 15 collected during and after the visit; the 5 non-MVP ones are tracked separately. Bethub is waiting for an ETA on the MVP items not yet in a release. After provision, the project scope should be closed.", subs:[
+    S("Custom widget in Sportsbook (0% margin)",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
+    S("Top matches filter (prematch/live)",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
+    S("MaxCap on Express bonus",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
+    S("Tournament logic creation",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
+    S("Source of Funds",0,"MVP (10)","In v9.17; to be released 16 Dec 2026",{mvp:"Yes",o:"Digitain",t:"2026-12-16",r:1}),
+    S("Wager on bonus redeem",0,"MVP (10)","In v9.17; to be released 16 Dec 2026",{mvp:"Yes",o:"Digitain",t:"2026-12-16",r:1}),
+    S("Freespin configuration by percentage",0,"MVP (10)","In v9.17; partly planned, on hold",{mvp:"Yes",o:"Digitain"}),
+    S("Jackpot visualization (Thumbnails)",0,"MVP (10)","In v9.17; partly planned",{mvp:"Yes",o:"Digitain"}),
+    S("Wheel in CRM",0,"MVP (10)","Waiting for ETA",{mvp:"Yes",o:"Digitain"}),
+    S("Linkmobility (Viber) part integration",0,"MVP (10)","In v9.17 (Centrivo Dynamics and CRM); to be released 16 Dec 2026",{mvp:"Yes",o:"Digitain",t:"2026-12-16",r:1}),
+  ]},
+  {id:"newlynon", od:"Digitain", name:"Newly scoped non-MVP requirements", nid:"c2a81fa4fa058293bdde013f33dd9909", start:"2026-10-11", end:"2026-12-28", status:"Not started", blockedBy:[], notes:"5 non-MVP requirements out of 15 collected during and after the visit. Dates follow the newly scoped requirements item in Notion until they get their own.", subs:[
+    S("Top tournaments widget on list view",0,"Non-MVP (5)","",{mvp:"No"}),
+    S("Super Promotion widget for Players",0,"Non-MVP (5)","",{mvp:"No"}),
+    S("PEP Field preselect",0,"Non-MVP (5)","",{mvp:"No"}),
+    S("Lobby widget grouping",0,"Non-MVP (5)","In v9.17 as Lobby Logic and Jackpot widgets; partly planned, on hold",{mvp:"No",o:"Digitain"}),
+    S("Prize Drops",0,"Non-MVP (5)","",{mvp:"No"})
+  ]},
+  {id:"casino", name:"Casino Providers", nid:"68e81fa4fa0582589e2601cc5a8e4b8c", start:"2026-06-10", end:"2026-11-30", status:"In Progress", blockedBy:[], notes:"Latest update (2 Dec): 43 providers in total, 15 with direct agreements, 11 active on the website. Activation of the others is ongoing. Source: Bethub casino providers spreadsheet.", link:"https://docs.google.com/spreadsheets/d/1g_H-K1DG9MEFoKgZAyCjKqP2iJPT4A-1LWbIakfywq8/edit?gid=0#gid=0", subs:[
+    S("Bgaming",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Big Time Gaming",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
+    S("Endorphina",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
+    S("Evoplay",0,"Digitain contract","Contract questions open on Digitain side",{o:"Digitain"}),
+    S("Galaxsys",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("Kajot",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("NetEnt",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
+    S("NoLimit City",0,"Digitain contract","Via Evolution; not activating before launch",{o:"Digitain"}),
+    S("Playson",0,"Digitain contract","In progress; waiting for the provider's game list for the BG market",{o:"Digitain"}),
+    S("Red Rake Gaming",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Red Tiger",0,"Digitain contract","Via Evolution; not activating before launch, still negotiating",{o:"Digitain"}),
+    S("Smartsoft",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("Synot",0,"Digitain contract","Waiting for check",{o:"Digitain"}),
+    S("The Better Platform",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("Wazdan",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("Evolution",0,"Digitain contract","Not activating before launch",{o:"Digitain",ty:"Live Dealer"}),
+    S("Imagine Live",1,"Digitain contract","Ready",{o:"Digitain",ty:"Live Dealer"}),
+    S("Gaming Corps",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Habanero",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Hacksaw",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Pragmatic",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Reevo",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Spinomenal",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("7Mojos",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("BarBaraBang",0,"Digitain contract","In progress",{o:"Digitain"}),
+    S("Fazi",1,"Digitain contract","Ready",{o:"Digitain"}),
+    S("7Mojos (Live Dealer)",0,"Digitain contract","In progress",{o:"Digitain",ty:"Live Dealer"}),
+    S("Pragmatic (Live Dealer)",0,"Digitain contract","In progress",{o:"Digitain",ty:"Live Dealer"}),
+    S("7777 Gaming",0,"Direct contract","Chat set up; communication ongoing",{o:"Bethub"}),
+    S("Amatic",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Amusnet Interactive",0,"Direct contract","Chat set up; communication ongoing",{o:"Bethub"}),
+    S("BF Games",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Betixon",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("CT Interactive",1,"Direct contract","Ready",{o:"Bethub"}),
+    S("EGT Digital",0,"Direct contract","Chat set up",{o:"Bethub"}),
+    S("ELK",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Felix Gaming",0,"Direct contract","Chat set up",{o:"Bethub"}),
+    S("Slotmatrix",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Spribe",0,"Direct contract","Chat set up",{o:"Bethub"}),
+    S("Worldmatch",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Amusnet Interactive (Live Dealer)",0,"Direct contract","Chat set up",{o:"Bethub",ty:"Live Dealer"}),
+    S("SG Digital",0,"Direct contract","Waiting for chat creation",{o:"Bethub"}),
+    S("Betradar",0,"To be decided","Not started; waiting for decision on Resell vs Direct"),
+    S("Pateplay",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"}),
+    S("BlueCroco",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"})
+  ]},
+  {id:"website", name:"Website Design/Setup", nid:"02581fa4fa05835fab35010d6482e599", start:"2026-09-04", end:"2027-01-13", status:"In Progress", blockedBy:[], finishAfter:["partner","casino","newly"], notes:"Runs in parallel with Partner-driven Requirements, Casino Providers and Newly scoped MVP requirements, but can only be completed after they are. Latest update (2 Dec): the latest design version arrived at the end of November and the team is working on it. New requests (widget design) keep coming in and do not exist in the current product functionality.", subs:[
+    S("Design implementation",0,"Design and translations","Latest version received end of Nov 2026; team is working on it",{o:"Digitain"}),
+    S("New widget design requests",0,"Design and translations","Not in current product functionality; new requests still arriving",{o:"Digitain"}),
+    S("Bulgarian translations",0,"Design and translations","Teams are working together to add them",{o:"Mixed"})
+  ]},
+  {id:"docs", name:"Docs prep", nid:"ef681fa4fa0583de81a701ced8d02973", start:"2026-07-08", end:"2026-09-10", status:"Completed", blockedBy:[], subs:[]},
+  {id:"audit", name:"NRA Technical Audit", nid:"f1181fa4fa05830b9f7781d044e43b86", start:"2026-09-30", end:"2026-12-12", status:"In Progress", blockedBy:["docs"], notes:"Latest update (2 Dec): the technical audit is complete. The Bethub team is testing edge cases as part of acceptance testing.", subs:[
+    S("Test website setup completion by Digitain",1,"","",{o:"Digitain"}),
+    S("Technical documentation submission to NRA",1,"","Once submitted, the NRA verifies availability of test CLS and provides test credentials for API connection",{o:"Digitain"}),
+    S("NRA audit break",1,"","Until 30 Sept",{t:"2026-09-30",o:"3rd Party"}),
+    S("NRA reverts to production audit",1,"","Until 30 Oct",{t:"2026-10-30",o:"3rd Party"}),
+    S("15 more days for issuing certificate of connectivity",0,"","Until 16 Nov; not confirmed in the 2 Dec update",{t:"2026-11-16",o:"3rd Party"})
+  ]},
+  {id:"edgetest", name:"Bethub Edge-Case Testing", nid:"", start:"2026-12-12", end:"2027-01-06", status:"In Progress", blockedBy:["audit"], notes:"Added 2 Dec from the project status update; not yet in Notion. After the NRA technical audit, the Bethub team tests edge cases as part of acceptance testing. Starts with the NRA License Update and takes half its duration (25 of 50 days).", subs:[
+    S("Bethub acceptance testing of edge cases",0,"","In progress (2 Dec update)",{o:"Bethub"})
+  ]},
+  {id:"license", name:"NRA License Update", nid:"2c181fa4fa05824692ed014695ce2a39", start:"2026-12-12", end:"2027-01-31", status:"Pending", blockedBy:["audit"], subs:[
+    S("30 days for confirming license application update",0,"","",{o:"3rd Party"}),
+    S("15 days for issuance of the updated license",0,"","",{o:"3rd Party"}),
+    S("Migration date should be the same",0,"","There is a way to postpone 1-2 weeks but it is not likely",{o:"Mixed"})
+  ]},
+  {id:"migration", name:"Player Data Migration/Preparation", nid:"eff81fa4fa0583e4b7ac012fe19ca153", start:"2026-11-01", end:"2027-01-31", status:"Pending", blockedBy:["license"], subs:[
+    S("NDA between EGT/Bethub/Digitain",0,"","Waiting for a call with EGT to discuss outstanding questions, clarify requirements and agree next steps on the migration data",{o:"Mixed"}),
+    S("Dataset provision by EGT",0,"","Pending on NDA",{o:"3rd Party"}),
+    S("Test data provision by EGT",0,"","Pending",{o:"3rd Party"}),
+    S("Production data provision and migration",0,"","Pending",{o:"Mixed"})
+  ]}
+];
+var BY = {}; WS.forEach(function(w){ BY[w.id] = w; w.blocking = []; w.gates = []; w.finishAfter = w.finishAfter || []; });
+WS.forEach(function(w){ w.blockedBy.forEach(function(b){ BY[b].blocking.push(w.id); }); w.finishAfter.forEach(function(b){ BY[b].gates.push(w.id); }); });
+
+/* ---- helpers ---- */
+var DAY = 864e5;
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pd(s){ var a = s.split("-").map(Number); return new Date(a[0], a[1]-1, a[2]); }
+function days(a,b){ return Math.round((b-a)/DAY); }
+function fmt(s, y){ return pd(s).toLocaleDateString("en-GB", y===false ? {day:"numeric",month:"short"} : {day:"numeric",month:"short",year:"numeric"}); }
+var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+
+/* ---- responsible party per subitem (saved in this browser) ---- */
+var OWNERS = ["Bethub","Digitain","3rd Party","Mixed"], OWN_KEY = "bethub-timeline-owners-v1", OWN = {};
+try { OWN = JSON.parse(localStorage.getItem(OWN_KEY) || "{}") || {}; } catch(e){ OWN = {}; }
+function saveOwn(){ try { localStorage.setItem(OWN_KEY, JSON.stringify(OWN)); } catch(e){} }
+function ownKey(w, s){ return w.id + "::" + s.n; }
+
+/* ---- done ticks per subitem (saved in this browser) ---- */
+var DONE_KEY = "bethub-timeline-done-v1", DONE = {};
+try { DONE = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch(e){ DONE = {}; }
+function saveDone(){ try { localStorage.setItem(DONE_KEY, JSON.stringify(DONE)); } catch(e){} }
+function isDone(w, s){ var k = ownKey(w, s); return (k in DONE) ? !!DONE[k] : !!s.d; }
+function ownerOf(w, s){ var k = ownKey(w, s); return (k in OWN) ? (OWN[k]==="-" ? "" : OWN[k]) : (s.o || w.od || ""); }
+function wsOwners(w){ var out = []; w.subs.forEach(function(s){ if(isDone(w,s)) return; var o = ownerOf(w,s); if(o && out.indexOf(o)<0) out.push(o); }); return out; }
+
+/* Items with a release date earn readiness as the date approaches: 0 at 30 days out, full on release day. */
+var RAMP = 30;
+function credit(w, s){
+  if(isDone(w,s)) return 1;
+  if(!s.r || !s.t) return 0;
+  return Math.max(0, Math.min(1, 1 - days(TODAY, pd(s.t))/RAMP));
+}
+function progress(w){
+  if(w.subs.length){
+    var d = w.subs.filter(function(s){return isDone(w,s);}).length;
+    var c = w.subs.reduce(function(a,s){ return a + credit(w,s); }, 0);
+    var rel = w.subs.filter(function(s){ return !isDone(w,s) && s.r && s.t; }).length;
+    return {pct: Math.round(c/w.subs.length*100), done:d, total:w.subs.length, rel:rel};
+  }
+  return {pct: w.status==="Completed" ? 100 : null, done:0, total:0};
+}
+function conflictsOf(w){
+  return w.blockedBy.map(function(b){ return BY[b]; }).filter(function(b){ return pd(b.end) > pd(w.start); });
+}
+function ffConflictsOf(w){
+  return w.finishAfter.map(function(b){ return BY[b]; }).filter(function(b){ return pd(b.end) > pd(w.end); });
+}
+function overdue(w){ return w.status!=="Completed" && pd(w.end) < TODAY; }
+function attention(w){ return conflictsOf(w).length>0 || ffConflictsOf(w).length>0 || overdue(w) || w.status==="At risk" || w.status==="Blocked"; }
+
+/* ---- filters ---- */
+var F = {status:"all", attn:false};
+function visible(){ return WS.filter(function(w){ return (F.status==="all" || w.status===F.status) && (!F.attn || attention(w)); }); }
+
+/* ---- summary ---- */
+function renderSummary(){
+  var allConf = []; WS.forEach(function(w){ conflictsOf(w).forEach(function(b){ allConf.push({w:w,b:b}); }); ffConflictsOf(w).forEach(function(b){ allConf.push({w:w,b:b,ff:true}); }); });
+  var od = WS.filter(overdue);
+  var blocked = WS.filter(function(w){return w.status==="Blocked";});
+  var risky = WS.filter(function(w){return w.status==="At risk";});
+  var open = WS.filter(function(w){return w.status!=="Completed";});
+  var health, hcls, hwhy;
+  if(blocked.length){ health="Blocked"; hcls="bad"; hwhy=blocked.length+" workstream"+(blocked.length>1?"s":"")+" blocked"; }
+  else if(allConf.length || od.length || risky.length){
+    health="At risk"; hcls="warn";
+    var r=[]; if(allConf.length) r.push(allConf.length+" schedule conflict"+(allConf.length>1?"s":"")); if(od.length) r.push(od.length+" past end date"); if(risky.length) r.push(risky.length+" marked at risk");
+    hwhy = r.join(" · ");
+  } else { health="On track"; hcls="good"; hwhy="No conflicts or overdue workstreams"; }
+
+  var upcoming = {};
+  WS.forEach(function(w){ w.subs.forEach(function(s){ if(s.t && !isDone(w,s) && pd(s.t) >= TODAY){ (upcoming[s.t] = upcoming[s.t] || []).push(s.n); } }); });
+  var dates = Object.keys(upcoming).sort().slice(0,3);
+
+  var groupedConf = {};
+  allConf.forEach(function(c){ var k = c.w.id+(c.ff?"|ff":""); (groupedConf[k] = groupedConf[k] || []).push(c.b.name); });
+
+  var html =
+    '<div class="cell"><div class="l">Overall health</div><div class="v '+hcls+'">'+health+'</div><div class="s">'+esc(hwhy)+'</div></div>'+
+    '<div class="cell"><div class="l">Open workstreams</div><div class="v num">'+open.length+' of '+WS.length+'</div><div class="s">'+(WS.length-open.length)+' completed</div></div>'+
+    '<div class="cell"><div class="l">Schedule conflicts</div><div class="v num '+(allConf.length?'warn':'good')+'">'+allConf.length+'</div>'+
+      (allConf.length ? '<ul>'+Object.keys(groupedConf).map(function(k){ var p = k.split("|"); return '<li><b>'+esc(BY[p[0]].name)+'</b> '+(p[1]?'ends before ':'starts before ')+esc(groupedConf[k].join(", "))+' ends</li>'; }).join("")+'</ul>' : '<div class="s">None</div>')+'</div>'+
+    '<div class="cell"><div class="l">Past end date</div><div class="v num '+(od.length?'bad':'good')+'">'+od.length+'</div>'+
+      (od.length ? '<ul>'+od.map(function(w){ return '<li><b>'+esc(w.name)+'</b> was due '+fmt(w.end)+', still '+esc(w.status.toLowerCase())+'</li>'; }).join("")+'</ul>' : '<div class="s">None</div>')+'</div>'+
+    '<div class="cell"><div class="l">Latest figures · 2 Dec</div><ul><li><b>Providers</b> 11 active of 43 · 15 direct</li><li><b>Payments</b> 7 of 9 integrated</li><li><b>New requirements</b> 15 · 10 MVP · 5 non-MVP</li><li><b>Digitain</b> owes ETA on 10 MVP items</li><li><b>Bethub</b> edge-case testing, KYC Aid testing</li><li><b>EGT</b> call to agree migration data steps</li></ul></div>'+
+    '<div class="cell"><div class="l">Next target dates</div>'+
+      (dates.length ? '<ul>'+dates.map(function(d){ return '<li class="num"><b>'+fmt(d,false)+'</b> · '+esc(upcoming[d].join(", "))+'</li>'; }).join("")+'</ul>' : '<div class="s">No dated items ahead</div>')+'</div>';
+  document.getElementById("summary").innerHTML = html;
+}
+
+/* ---- board ---- */
+var scale = null;
+function computeScale(){
+  var s = WS.map(function(w){return pd(w.start);}), e = WS.map(function(w){return pd(w.end);});
+  var mn = new Date(Math.min.apply(null,s)), mx = new Date(Math.max.apply(null,e));
+  var min = new Date(mn.getFullYear(), mn.getMonth(), 1);
+  var max = new Date(mx.getFullYear(), mx.getMonth()+1, 1);
+  var total = days(min,max);
+  var board = document.getElementById("board");
+  var lw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lw")) || 236;
+  var avail = board.clientWidth - lw - 2;
+  var ppd = Math.max(3.4, avail/total);
+  return {min:min, max:max, ppd:ppd, width: Math.round(total*ppd), lw:lw};
+}
+function x(d){ return days(scale.min, d) * scale.ppd; }
+
+function gridHtml(){
+  var out = "", d = new Date(scale.min);
+  while(d < scale.max){ out += '<div class="grid" style="left:'+x(d)+'px"></div>'; d = new Date(d.getFullYear(), d.getMonth()+1, 1); }
+  return out;
+}
+function todayHtml(){ return (TODAY>=scale.min && TODAY<=scale.max) ? '<div class="today" style="left:'+x(TODAY)+'px"></div>' : ''; }
+
+function renderBoard(){
+  scale = computeScale();
+  var list = visible();
+  var grid = gridHtml(), tdy = todayHtml();
+  var months = "", d = new Date(scale.min);
+  while(d < scale.max){
+    var nx = new Date(d.getFullYear(), d.getMonth()+1, 1);
+    var lbl = d.toLocaleDateString("en-GB",{month:"short"}) + ((d.getMonth()===0 || +d===+scale.min) ? " "+d.getFullYear() : "");
+    months += '<div class="mcell" style="left:'+x(d)+'px;width:'+(x(nx)-x(d))+'px">'+lbl+'</div>';
+    d = nx;
+  }
+  var tag = (TODAY>=scale.min && TODAY<=scale.max) ? '<div class="todaytag" style="left:'+x(TODAY)+'px">Today</div>' : '';
+  var html = '<div class="row headrow"><div class="lab">Workstream</div><div class="track" style="width:'+scale.width+'px">'+months+tag+'</div></div>';
+
+  if(!list.length){
+    html += '<div class="row"><div class="lab"><span class="m">No workstreams match these filters.</span></div><div class="track" style="width:'+scale.width+'px">'+grid+'</div></div>';
+  }
+  list.forEach(function(w){
+    var p = progress(w), conf = conflictsOf(w), od = overdue(w);
+    var color = STATUS[w.status] || "var(--st-notstarted)";
+    var left = x(pd(w.start)), width = Math.max(10, x(pd(w.end)) - left);
+    var ffc = ffConflictsOf(w).length;
+    var warn = (conf.length || ffc || od) ? '<span class="warnmark" title="'+esc(conf.length ? "Starts before a blocker ends" : ffc ? "Ends before a dependency ends" : "Past its end date")+'">⚠</span>' : '';
+    var metaTxt = p.total ? p.done+" of "+p.total+" done" : (p.pct===null ? w.status : p.pct+"%");
+    var lbl = p.pct===null ? w.status : p.pct+"%";
+    html += '<div class="row">'+
+      '<button class="lab" data-id="'+w.id+'" aria-label="'+esc(w.name)+' details"><span class="t"><span class="dot" style="background:'+color+'"></span><span class="n">'+esc(w.name)+'</span>'+warn+'</span><span class="m num">'+esc(metaTxt)+'</span></button>'+
+      '<div class="track" style="width:'+scale.width+'px">'+grid+tdy+
+        '<button class="bar'+(od?' over':'')+'" data-id="'+w.id+'" style="left:'+left+'px;width:'+width+'px;background:'+color+'" title="'+esc(w.name+" · "+fmt(w.start)+" → "+fmt(w.end)+" · "+w.status)+'">'+
+          '<span class="fill" style="width:'+(p.pct||0)+'%"></span>'+(width>54 ? '<span class="bl num">'+esc(lbl)+'</span>' : '')+
+        '</button>'+
+      '</div></div>';
+  });
+  html += '<svg class="deps" id="deps" aria-hidden="true"></svg>';
+  var inner = document.getElementById("inner");
+  inner.style.width = (scale.lw + scale.width) + "px";
+  inner.innerHTML = html;
+  drawDeps(list);
+  document.getElementById("count").textContent = "Showing "+list.length+" of "+WS.length+" workstreams";
+}
+
+function drawDeps(list){
+  var svg = document.getElementById("deps"), inner = document.getElementById("inner");
+  var head = inner.querySelector(".headrow"), firstRow = inner.querySelector(".row:not(.headrow)");
+  if(!head || !firstRow) return;
+  var lw = inner.querySelector(".lab").offsetWidth, hh = head.offsetHeight, rh = firstRow.offsetHeight;
+  var idx = {}; list.forEach(function(w,i){ idx[w.id] = i; });
+  var W = inner.offsetWidth, H = inner.offsetHeight;
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  var paths = "";
+  list.forEach(function(w){
+    w.blockedBy.forEach(function(bid){
+      if(!(bid in idx)) return;
+      var b = BY[bid];
+      var x1 = lw + x(pd(b.end)), y1 = hh + idx[bid]*rh + rh/2;
+      var x2 = lw + x(pd(w.start)), y2 = hh + idx[w.id]*rh + rh/2;
+      var bad = pd(b.end) > pd(w.start);
+      var c = 34;
+      var dpath = "M"+x1+" "+y1+" C"+(x1+c)+" "+y1+" "+(x2-c)+" "+y2+" "+x2+" "+y2;
+      paths += '<path d="'+dpath+'" fill="none" stroke="'+(bad?'var(--danger)':'var(--ink-faint)')+'" stroke-width="1.5" '+(bad?'stroke-dasharray="4 3" ':'')+'marker-end="url(#'+(bad?'ahBad':'ah')+')" opacity=".85"></path>';
+    });
+    w.finishAfter.forEach(function(bid){
+      if(!(bid in idx)) return;
+      var b = BY[bid];
+      var x1 = lw + x(pd(b.end)), y1 = hh + idx[bid]*rh + rh/2;
+      var x2 = lw + x(pd(w.end)), y2 = hh + idx[w.id]*rh + rh/2;
+      var bad = pd(b.end) > pd(w.end);
+      var dpath = "M"+x1+" "+y1+" C"+(x1+34)+" "+y1+" "+(x2+34)+" "+y2+" "+x2+" "+y2;
+      paths += '<path d="'+dpath+'" fill="none" stroke="'+(bad?'var(--danger)':'var(--primary)')+'" stroke-width="1.5" '+(bad?'stroke-dasharray="4 3" ':'')+'marker-end="url(#'+(bad?'ahBad':'ahFF')+')" opacity=".85"></path>';
+    });
+  });
+  svg.innerHTML =
+    '<defs>'+
+      '<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--ink-faint)"></path></marker>'+
+      '<marker id="ahFF" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--primary)"></path></marker>'+
+      '<marker id="ahBad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--danger)"></path></marker>'+
+    '</defs>' + paths;
+}
+
+/* ---- drawer ---- */
+var openId = null, siQuery = "", siHideDone = false, lastFocus = null;
+function openDrawer(id){
+  if(!openId) lastFocus = document.activeElement;
+  openId = id; siQuery = ""; siHideDone = false; renderDrawer();
+}
+function closeDrawer(){
+  openId = null;
+  ["ov","dr"].forEach(function(i){ var e = document.getElementById(i); if(e) e.remove(); });
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function subsHtml(w){
+  var q = siQuery.trim().toLowerCase();
+  var items = w.subs.filter(function(s){
+    if(siHideDone && isDone(w,s)) return false;
+    if(!q) return true;
+    return (s.n+" "+s.s+" "+s.ty+" "+s.g).toLowerCase().indexOf(q) >= 0;
+  });
+  if(!items.length) return '<div class="none">No subitems match.</div>';
+  var groups = [], gmap = {};
+  items.forEach(function(s){ if(!(s.g in gmap)){ gmap[s.g] = []; groups.push(s.g); } gmap[s.g].push(s); });
+  return groups.map(function(g){
+    var all = w.subs.filter(function(s){return s.g===g;});
+    var done = all.filter(function(s){return isDone(w,s);}).length;
+    return '<div class="grp"><div class="gh"><span>'+esc(g || "Items")+'</span><span class="num">'+done+' / '+all.length+' done</span></div>'+
+      gmap[g].map(function(s){
+        var meta = [];
+        if(s.s) meta.push('<span>'+esc(s.s)+'</span>');
+        if(s.t) meta.push('<span class="num">Target '+fmt(s.t)+'</span>');
+        if(s.ty) meta.push('<span>'+esc(s.ty)+'</span>');
+        if(s.mvp) meta.push('<span class="tag'+(s.mvp==="No"?' no':'')+'">MVP: '+esc(s.mvp)+'</span>');
+        var dn = isDone(w,s);
+        return '<div class="si'+(dn?' done':'')+'"><button type="button" class="ck" data-done="'+esc(ownKey(w,s))+'" role="checkbox" aria-checked="'+(dn?'true':'false')+'" aria-label="Mark '+esc(s.n)+' as '+(dn?'not done':'done')+'">'+(dn?'✓':'')+'</button>'+
+          '<span class="bd"><span class="nm">'+esc(s.n)+'</span>'+(meta.length?'<span class="sm">'+meta.join("")+'</span>':'')+'</span>'+
+          (function(){ var k = ownKey(w,s), v = (k in OWN) ? (OWN[k]==="-" ? "" : OWN[k]) : (s.o || w.od || "");
+            return '<select class="own'+(v?' set':'')+'" data-own="'+esc(k)+'" aria-label="Responsible for '+esc(s.n)+'"><option value="">Owner…</option>'+
+              OWNERS.map(function(o){ return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>'; }).join("")+'</select>'; })()+
+          '</div>';
+      }).join("")+'</div>';
+  }).join("");
+}
+function chipList(ids, w, dir){
+  if(!ids.length) return '<div class="none">None</div>';
+  return '<div class="chips">'+ids.map(function(id){
+    var o = BY[id];
+    var bad = dir==="by" ? pd(o.end) > pd(w.start) : dir==="ing" ? pd(w.end) > pd(o.start) : dir==="ffon" ? pd(o.end) > pd(w.end) : pd(w.end) > pd(o.end);
+    return '<button class="chip'+(bad?' bad':'')+'" data-go="'+id+'"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:'+(STATUS[o.status]||"var(--st-notstarted)")+'"></span>'+esc(o.name)+(bad?' · overlaps':'')+'</button>';
+  }).join("")+'</div>';
+}
+function renderDrawer(){
+  var w = BY[openId]; if(!w) return;
+  var ov = document.getElementById("ov");
+  if(!ov){ ov = document.createElement("div"); ov.id="ov"; ov.className="overlay"; ov.addEventListener("click", closeDrawer); document.body.appendChild(ov); }
+  var dr = document.getElementById("dr");
+  if(!dr){ dr = document.createElement("div"); dr.id="dr"; dr.className="drawer"; dr.setAttribute("role","dialog"); dr.setAttribute("aria-modal","true"); document.body.appendChild(dr);
+    dr.addEventListener("change", function(e){ var t = e.target; if(t && t.matches && t.matches("select[data-own]")){ var k = t.getAttribute("data-own"); OWN[k] = t.value || "-"; t.classList.toggle("set", !!t.value); saveOwn(); } });
+    dr.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("button[data-done]"); if(!b) return; var k = b.getAttribute("data-done"); DONE[k] = b.getAttribute("aria-checked") !== "true"; saveDone(); var db = dr.querySelector(".db"), st = db ? db.scrollTop : 0; renderDrawer(); db = dr.querySelector(".db"); if(db) db.scrollTop = st; renderBoard(); renderSummary(); }); }
+  dr.setAttribute("aria-label", w.name);
+  var p = progress(w), conf = conflictsOf(w), od = overdue(w);
+  var alerts = "";
+  if(conf.length) alerts += '<div class="alert bad"><b>Schedule conflict</b>'+conf.map(function(b){ return '<span>Starts '+fmt(w.start)+', but '+esc(b.name)+' ends '+fmt(b.end)+'.</span>'; }).join("")+'</div>';
+  var ffConf = ffConflictsOf(w);
+  if(ffConf.length) alerts += '<div class="alert bad"><b>Dependency conflict</b>'+ffConf.map(function(b){ return '<span>Planned to end '+fmt(w.end)+', but '+esc(b.name)+' ends '+fmt(b.end)+'.</span>'; }).join("")+'</div>';
+  if(od) alerts += '<div class="alert warn"><b>Past end date</b><span>Planned to end '+fmt(w.end)+' and is still '+esc(w.status.toLowerCase())+'.</span></div>';
+  dr.innerHTML =
+    '<div class="dh"><h2>'+esc(w.name)+'</h2><button class="x" id="dClose" aria-label="Close details">✕</button></div>'+
+    '<div class="db">'+
+      '<div class="meta"><span class="pill" style="background:'+(STATUS[w.status]||"var(--st-notstarted)")+'">'+esc(w.status)+'</span>'+
+        '<span class="num">'+fmt(w.start)+' → '+fmt(w.end)+'</span><span class="num">'+days(pd(w.start),pd(w.end))+' days</span></div>'+
+      alerts+
+      '<div class="sect"><h3>Progress</h3>'+
+        (p.total ? '<div class="prog"><i style="width:'+p.pct+'%"></i></div><div class="meta num">'+p.done+' of '+p.total+' subitems done · '+p.pct+'%'+(p.rel ? ' · includes readiness of '+p.rel+' item'+(p.rel>1?'s':'')+' with an upcoming release date' : '')+'</div>'
+                 : '<div class="none">'+(p.pct===null ? "No subitems in Notion yet" : "Completed")+'</div>')+'</div>'+
+      '<div class="sect"><h3>Blocked by</h3>'+chipList(w.blockedBy, w, "by")+'</div>'+
+      '<div class="sect"><h3>Blocking</h3>'+chipList(w.blocking, w, "ing")+'</div>'+
+      (w.finishAfter.length ? '<div class="sect"><h3>Dependent on</h3><div class="note">Runs in parallel; can only be completed after these are completed.</div>'+chipList(w.finishAfter, w, "ffon")+'</div>' : '')+
+      (w.gates.length ? '<div class="sect"><h3>Dependents</h3><div class="note">These run in parallel with this one, but can only be completed after it is completed.</div>'+chipList(w.gates, w, "fffor")+'</div>' : '')+
+      (w.notes ? '<div class="sect"><h3>Notes</h3><div style="font-size:12.5px">'+esc(w.notes)+(w.link ? ' <a href="'+esc(w.link)+'" target="_blank" rel="noopener">Open spreadsheet ↗</a>' : '')+'</div></div>' : '')+
+      (w.subs.length ?
+        '<div class="sect"><h3>Subitems</h3>'+
+          (w.subs.length > 8 ? '<div class="sitools"><input type="search" id="siQ" placeholder="Filter subitems" aria-label="Filter subitems" value="'+esc(siQuery)+'"><label for="siHide"><input type="checkbox" id="siHide"'+(siHideDone?' checked':'')+'> Hide done</label></div>' : '')+
+          '<div id="siList" style="display:flex;flex-direction:column;gap:8px">'+subsHtml(w)+'</div></div>' : '')+
+    '</div>'+
+    '<div class="foot"><a class="btn" href="'+nurl(w.nid||PLAN_ID)+'" target="_blank" rel="noopener">Edit in Notion ↗</a></div>';
+  document.getElementById("dClose").addEventListener("click", closeDrawer);
+  dr.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ openDrawer(b.getAttribute("data-go")); }); });
+  var q = document.getElementById("siQ");
+  if(q) q.addEventListener("input", function(){ siQuery = q.value; document.getElementById("siList").innerHTML = subsHtml(w); });
+  var h = document.getElementById("siHide");
+  if(h) h.addEventListener("change", function(){ siHideDone = h.checked; document.getElementById("siList").innerHTML = subsHtml(w); });
+  document.getElementById("dClose").focus();
+}
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && openId) closeDrawer(); });
+
+/* ---- toolbar, legend ---- */
+function initControls(){
+  var sel = document.getElementById("fStatus");
+  sel.innerHTML = '<option value="all">All</option>' + Object.keys(STATUS).map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join("");
+  sel.addEventListener("change", function(){ F.status = sel.value; renderBoard(); });
+  var at = document.getElementById("fAttn");
+  at.addEventListener("change", function(){ F.attn = at.checked; renderBoard(); });
+  document.getElementById("legend").innerHTML = Object.keys(STATUS).map(function(s){ return '<span><i style="background:'+STATUS[s]+'"></i>'+esc(s)+'</span>'; }).join("") +
+    '<span><i style="background:transparent;border-top:2px solid var(--primary);border-radius:0;height:0;width:14px"></i>Must complete first (can run in parallel)</span>'+
+    '<span><i style="background:transparent;border-top:2px dashed var(--danger);border-radius:0;height:0;width:14px"></i>Conflicting dependency</span>';
+  document.getElementById("planLink").href = nurl(PLAN_ID);
+  document.getElementById("inner").addEventListener("click", function(e){
+    var t = e.target.closest("[data-id]"); if(t) openDrawer(t.getAttribute("data-id"));
+  });
+}
+
+function scrollToToday(){
+  var board = document.getElementById("board");
+  if(board.scrollWidth > board.clientWidth + 4 && TODAY>=scale.min && TODAY<=scale.max){
+    board.scrollLeft = Math.max(0, x(TODAY) - (board.clientWidth - scale.lw) * 0.55);
+  }
+}
+
+var rt = null;
+window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(renderBoard, 120); });
+
+initControls();
+renderSummary();
+renderBoard();
+scrollToToday();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ renderBoard(); });
+})();
+</script>
+
+</body></html>
