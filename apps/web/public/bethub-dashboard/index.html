@@ -149,7 +149,7 @@ button.ck:hover{border-color:var(--primary)}
   <header class="head">
     <div>
       <h1>Bethub – Project Dashboard</h1>
-      <div class="sub">Updated with the project status of 2 Dec 2026 · Launch target not set</div>
+      <div class="sub">Updated with the project status of 2 Dec 2026 · Target migration date 31 Jan 2027</div>
     </div>
   </header>
   <div class="note">Read-only view built from Notion. Edit dates, statuses and dependencies in Notion, then ask Claude to refresh this page. Items changed on 2 Dec come from the project status update and are not yet in Notion. Ticks and owners you set here are saved in this browser only.</div>
@@ -290,7 +290,7 @@ var WS = [
     S("Pateplay",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"}),
     S("BlueCroco",0,"To be decided","Waiting for Bethub's decision",{o:"Bethub"})
   ]},
-  {id:"website", name:"Website Design/Setup", nid:"02581fa4fa05835fab35010d6482e599", start:"2026-10-15", pct:50, end:"2026-12-18", status:"In Progress", blockedBy:[], finishAfter:["partner","newly"], notes:"Runs in parallel with Partner-driven Requirements and Newly scoped MVP requirements, but can only be completed after they are. Latest update (2 Dec): the latest design version arrived at the end of November and the team is working on it. New requests (widget design) keep coming in and do not exist in the current product functionality.", subs:[
+  {id:"website", name:"Website Design/Setup", nid:"02581fa4fa05835fab35010d6482e599", start:"2026-10-15", pct:50, end:"2026-12-18", status:"In Progress", blockedBy:[], finishAfter:["partner"], notes:"Runs in parallel with Partner-driven Requirements, but can only be completed after they are. Latest update (2 Dec): the latest design version arrived at the end of November and the team is working on it. New requests (widget design) keep coming in and do not exist in the current product functionality.", subs:[
     S("Design implementation",0,"Design and translations","Latest version received end of Nov 2026; team is working on it",{o:"Digitain"}),
     S("New widget design requests",0,"Design and translations","Not in current product functionality; new requests still arriving",{o:"Digitain"}),
     S("Bulgarian translations",0,"Design and translations","Teams are working together to add them",{o:"Mixed"})
@@ -311,7 +311,7 @@ var WS = [
     S("15 days for issuance of the updated license",0,"","",{o:"3rd Party"}),
     S("Migration date should be the same",0,"","There is a way to postpone 1-2 weeks but it is not likely",{o:"Mixed"})
   ]},
-  {id:"migration", name:"Player Data Migration/Preparation", nid:"eff81fa4fa0583e4b7ac012fe19ca153", start:"2026-11-20", end:"2027-01-31", status:"Pending", blockedBy:["license"], subs:[
+  {id:"migration", name:"Player Data Migration/Preparation", nid:"eff81fa4fa0583e4b7ac012fe19ca153", start:"2026-11-20", end:"2027-01-31", status:"Pending", blockedBy:[], subs:[
     S("NDA between EGT/Bethub/Digitain",0,"","Waiting for a call with EGT to discuss outstanding questions, clarify requirements and agree next steps on the migration data",{o:"Mixed"}),
     S("Dataset provision by EGT",0,"","Pending on NDA",{o:"3rd Party"}),
     S("Test data provision by EGT",0,"","Pending",{o:"3rd Party"}),
@@ -394,7 +394,9 @@ function renderSummary(){
   var groupedConf = {};
   allConf.forEach(function(c){ var k = c.w.id+(c.ff?"|ff":""); (groupedConf[k] = groupedConf[k] || []).push(c.b.name); });
 
+  var MIG = "2027-01-31", migLeft = days(TODAY, pd(MIG));
   var html =
+    '<div class="cell"><div class="l">Target migration date</div><div class="v num">'+fmt(MIG)+'</div><div class="s num">'+(migLeft>=0 ? migLeft+' days to go' : 'Passed '+(-migLeft)+' days ago')+'</div></div>'+
     '<div class="cell"><div class="l">Overall health</div><div class="v '+hcls+'">'+health+'</div><div class="s">'+esc(hwhy)+'</div></div>'+
     '<div class="cell"><div class="l">Open workstreams</div><div class="v num">'+open.length+' of '+WS.length+'</div><div class="s">'+(WS.length-open.length)+' completed</div></div>'+
     '<div class="cell"><div class="l">Schedule conflicts</div><div class="v num '+(allConf.length?'warn':'good')+'">'+allConf.length+'</div>'+
