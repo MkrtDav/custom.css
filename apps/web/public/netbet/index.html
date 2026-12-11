@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-11.6 -->
+<!-- page version 2026-12-11.7 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -95,6 +95,12 @@ button.lab:hover{background:var(--primary-soft)}
 .bar .bl{position:relative;font-size:10.5px;font-weight:600;color:var(--bar-ink);white-space:nowrap}
 .bar.over{outline:2px solid var(--danger);outline-offset:1px}
 .row.dim .lab .n{color:var(--ink-faint)}
+.rz{position:absolute;top:0;bottom:0;right:-4px;width:8px;cursor:col-resize;z-index:6;touch-action:none}
+.rz::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:2px;background:transparent}
+.rz:hover::after,.rz:focus-visible::after,body.rzing .rz::after{background:var(--primary)}
+.rz:focus-visible{outline:none}
+body.rzing{cursor:col-resize;user-select:none}
+.lab.trunc:hover::after,.lab.trunc:focus-visible::after{content:attr(data-full);position:absolute;left:26px;top:50%;transform:translateY(-50%);z-index:8;background:var(--surface);color:var(--ink);font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.14);white-space:nowrap;pointer-events:none}
 
 /* actions list */
 .list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -494,6 +500,55 @@ function bg(){
   if(TODAY>=scale.min && TODAY<=scale.max) out += '<div class="tl-today" style="left:'+x(TODAY)+'px"></div>';
   return out;
 }
+/* ---- resizable workstream column ---- */
+var LW_MIN = 160, LW_MAX = 640, LW_KEY = "netbet-lw";
+function lwMax(){ var b = document.getElementById("board"); return Math.max(LW_MIN, Math.min(LW_MAX, (b ? b.clientWidth : 900) - 160)); }
+function setLw(w, save){
+  w = Math.round(Math.max(LW_MIN, Math.min(lwMax(), w)));
+  document.documentElement.style.setProperty("--lw", w + "px");
+  if(save){ try { localStorage.setItem(LW_KEY, String(w)); } catch(e){} }
+  return w;
+}
+function fitLw(){
+  var need = 0;
+  document.querySelectorAll("#inner button.lab").forEach(function(b){
+    var n = b.querySelector(".n"); if(!n) return;
+    need = Math.max(need, b.scrollWidth - n.clientWidth + n.scrollWidth + 2);
+  });
+  if(need) { setLw(need, true); renderBoard(); }
+}
+(function(){
+  try { var v = parseInt(localStorage.getItem(LW_KEY), 10); if(v && window.innerWidth > 640) document.documentElement.style.setProperty("--lw", Math.max(LW_MIN, Math.min(LW_MAX, v)) + "px"); } catch(e){}
+})();
+var rzState = null, rzFrame = 0, rzMoved = false;
+document.addEventListener("pointerdown", function(e){
+  var h = e.target.closest && e.target.closest(".rz"); if(!h || e.button > 0) return;
+  e.preventDefault(); e.stopPropagation();
+  rzState = { x: e.clientX, w: scale ? scale.lw : 250 }; rzMoved = false;
+  document.body.classList.add("rzing");
+}, true);
+document.addEventListener("pointermove", function(e){
+  if(!rzState) return;
+  var dx = e.clientX - rzState.x; if(Math.abs(dx) > 2) rzMoved = true;
+  setLw(rzState.w + dx, false);
+  if(!rzFrame) rzFrame = requestAnimationFrame(function(){ rzFrame = 0; renderBoard(); });
+});
+function rzEnd(){
+  if(!rzState) return; rzState = null; document.body.classList.remove("rzing");
+  var w = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lw")) || 250;
+  setLw(w, true); renderBoard();
+}
+document.addEventListener("pointerup", rzEnd); document.addEventListener("pointercancel", rzEnd);
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest(".rz")){ e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener("dblclick", function(e){ if(e.target.closest && e.target.closest(".rz")){ e.preventDefault(); fitLw(); } }, true);
+document.addEventListener("keydown", function(e){
+  var h = e.target.closest && e.target.closest(".rz[role=separator]"); if(!h) return;
+  var step = e.shiftKey ? 50 : 20, w = scale ? scale.lw : 250;
+  if(e.key === "ArrowRight") w += step; else if(e.key === "ArrowLeft") w -= step;
+  else if(e.key === "Enter") { e.preventDefault(); fitLw(); document.querySelector(".rz[role=separator]").focus(); return; } else return;
+  e.preventDefault(); setLw(w, true); renderBoard(); var n = document.querySelector(".rz[role=separator]"); if(n) n.focus();
+});
+
 function renderBoard(){
   scale = computeScale();
   var list = visibleRows(), back = bg();
@@ -504,8 +559,9 @@ function renderBoard(){
     d = nx;
   }
   var tag = (TODAY>=scale.min && TODAY<=scale.max) ? '<div class="tl-todaytag" style="left:'+x(TODAY)+'px">Today</div>' : '';
-  var html = '<div class="row headrow"><div class="lab">Workstream · start to end</div><div class="track" style="width:'+scale.width+'px">'+months+'</div></div>';
-  if(!list.length) html += '<div class="row"><div class="lab"><span class="m">No rows match these filters.</span></div><div class="track" style="width:'+scale.width+'px">'+back+'</div></div>';
+  var rz = '<span class="rz" aria-hidden="true"></span>';
+  var html = '<div class="row headrow"><div class="lab">Workstream · start to end<span class="rz" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the workstream column" aria-valuemin="'+LW_MIN+'" aria-valuemax="'+LW_MAX+'" aria-valuenow="'+Math.round(scale.lw)+'" title="Drag to resize. Double-click to fit the names."></span></div><div class="track" style="width:'+scale.width+'px">'+months+'</div></div>';
+  if(!list.length) html += '<div class="row"><div class="lab"><span class="m">No rows match these filters.</span>'+rz+'</div><div class="track" style="width:'+scale.width+'px">'+back+'</div></div>';
   list.forEach(function(r){
     var its = rowItems(r), p = progress(its);
     var late = its.filter(function(it){ return status(it)[0]==="over"; }).length;
@@ -513,17 +569,18 @@ function renderBoard(){
     var left = x(pd(r.s)), width = Math.max(9, x(pd(r.e)) + scale.ppd - left);
     var warn = late ? '<span class="warnmark" title="'+late+' action'+(late>1?'s':'')+' past due">⚠</span>' : '';
     html += '<div class="row">'+
-      '<button class="lab" data-id="'+r.id+'" aria-label="'+esc(r.n)+': open actions"><span class="dot" style="background:'+PCOL[r.p]+'"></span><span class="n'+(r.crit?' crit':'')+'">'+esc(r.n)+'</span>'+warn+'<span class="m num">'+fmt(r.s)+' – '+fmt(r.e)+'</span></button>'+
+      '<button class="lab" data-id="'+r.id+'" aria-label="'+esc(r.n)+': open actions" data-full="'+esc(r.n)+'"><span class="dot" style="background:'+PCOL[r.p]+'"></span><span class="n'+(r.crit?' crit':'')+'">'+esc(r.n)+'</span>'+warn+'<span class="m num">'+fmt(r.s)+' – '+fmt(r.e)+'</span>'+rz+'</button>'+
       '<div class="track" style="width:'+scale.width+'px">'+back+
         '<button class="bar'+(od?' over':'')+'" data-id="'+r.id+'" style="left:'+left+'px;width:'+width+'px;background:'+PCOL[r.p]+'" title="'+esc(r.n+" · "+fmt(r.s)+" to "+fmt(r.e)+" · "+p.done+" of "+p.total+" done")+'">'+
           '<span class="fill" style="width:'+p.pct+'%"></span>'+(width>70 ? '<span class="bl num">'+p.done+'/'+p.total+'</span>' : '')+
         '</button></div></div>';
   });
   var gt = GATES.map(function(g, i){ return '<button class="gtag" data-gate="'+(i+1)+'" style="left:'+x(pd(g.d))+'px" title="'+esc(g.k+": "+g.what+" · "+fmt(g.d))+'">'+esc(g.k)+'</button>'; }).join("");
-  html += '<div class="row footrow"><div class="lab">Gates</div><div class="track" style="width:'+scale.width+'px">'+back+gt+tag+'</div></div>';
+  html += '<div class="row footrow"><div class="lab">Gates'+rz+'</div><div class="track" style="width:'+scale.width+'px">'+back+gt+tag+'</div></div>';
   var inner = document.getElementById("inner");
   inner.style.width = (scale.lw + scale.width) + "px";
   inner.innerHTML = html;
+  inner.querySelectorAll("button.lab").forEach(function(b){ var n = b.querySelector(".n"); if(n && n.scrollWidth > n.clientWidth + 1) b.classList.add("trunc"); });
   document.getElementById("bcount").textContent = "Showing "+list.length+" of "+ROWS.length+" rows";
 }
 
