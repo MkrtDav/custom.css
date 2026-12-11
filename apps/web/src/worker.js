@@ -1,9 +1,11 @@
 // One Worker serves every *.stakeholders.cc site.
 //   italy.stakeholders.cc      -> public/italy/
 //   dev.italy.stakeholders.cc  -> public/dev-italy/
-//   netbet.stakeholders.cc     -> public/netbet/
+//   netbet.stakeholders.cc     -> public/netbet/ (+ /api/* shared state, see netbet-api.js)
 //   bethubcasino / bethubsport -> public/bethub/<desktop|mobile>-<casino|sport>/
 //                                 (desktop or mobile build, chosen per request)
+
+import { handleNetbetApi } from "./netbet-api.js";
 
 const SUBSITES = {
   "italy.stakeholders.cc": "/italy",
@@ -67,6 +69,10 @@ export default {
         Vary: "User-Agent, Sec-CH-UA-Mobile",
         "X-Robots-Tag": "noindex, nofollow",
       });
+    }
+
+    if (url.hostname === "netbet.stakeholders.cc" && (url.pathname === "/api" || url.pathname.startsWith("/api/"))) {
+      return handleNetbetApi(request, env);
     }
 
     const prefix = SUBSITES[url.hostname];

@@ -8,6 +8,9 @@
     "run_worker_first": true,
     "html_handling": "auto-trailing-slash"
   },
+  "d1_databases": [
+    { "binding": "NETBET_DB", "database_name": "netbet-timeline", "database_id": "2a993a67-e128-4d4d-9117-ea7cf5d5df79" }
+  ],
   "routes": [
     { "pattern": "stakeholders.cc", "custom_domain": true },
     { "pattern": "www.stakeholders.cc", "custom_domain": true },

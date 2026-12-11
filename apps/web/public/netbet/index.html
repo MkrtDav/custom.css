@@ -1,289 +1,747 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NetBet Italy migration timeline</title>
-<meta name="claude:search" content="A project timeline for migrating an Italian online gaming operation to a new platform under the national regulator's certification. A Gantt-style chart shows phases, gates, test weeks and cut-over, followed by workstreams with every action, owner, due date and status. Filter actions by owner or search them. Similar to a project plan, roadmap or delivery tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE work: an internal delivery plan read by a programme lead and shown in meetings
-   IDEA a Swiss railway timetable: one strict line of time, stations as gates, departures as dated actions
-   PICTURE the full-width timeline of phases from Dec 2026 to Jun 2027, with today and both plans' gates marked
-   COLOUR white ground, black ink, signal red for gates and overdue, one grey for quiet bars
-   TYPE Archivo expanded 800 for title and numerals, Archivo for text
-   LAYOUT title and key dates in a ruled row, chart full width beneath; workstreams stack as sections with action tables; phone stacks rows */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f2f2f2,#1b1b1b);--red:light-dark(#e4002b,#ff4d6a);--bar:light-dark(#2b2b2b,#d6d6d6);--bar2:light-dark(#9a9a9a,#6f6f6f);--amber:light-dark(#9a5b00,#f0b14a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-h1{font-size:clamp(32px,5vw,50px);margin:0 0 10px;text-wrap:balance;border-top:6px solid var(--ink);padding-top:14px}
-h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
-.lede{max-width:70ch;margin:0;color:var(--ink)}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 0}
-.keys div{padding:12px 14px 12px 0;border-right:1px solid var(--line)}
-.keys div:last-child{border-right:0}
-.keys .num{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
-.keys span{display:block;font-size:13px;color:var(--mute)}
-.keys .tgt{font-size:13px;color:var(--mute);white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:18px 0 8px}
-.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
-.gantt{position:relative;border-top:2px solid var(--ink);margin-top:6px}
-.months{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);font-size:13px;color:var(--mute)}
-.mrow{position:relative;height:26px}
-.mrow b{position:absolute;top:5px;font-weight:500;white-space:nowrap;padding-left:4px;border-left:1px solid var(--line)}
-.grow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:34px}
-.grow .lab{font-size:14px;padding:6px 10px 6px 0;line-height:1.25}
-.grow .lab small{display:block;color:var(--mute);font-size:13px}
-.track{position:relative;height:34px}
-.bar{position:absolute;top:10px;height:14px;background:var(--bar)}
-.bar.q{background:var(--bar2)}
-.bar.r{background:var(--red)}
-.dia{position:absolute;top:10px;width:14px;height:14px;transform:translateX(-7px) rotate(45deg);background:var(--red)}
-.dia.t{background:transparent;border:2px solid var(--red)}
-.vline{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--red);pointer-events:none}
-.vline span{position:absolute;top:-22px;left:4px;font-size:13px;color:var(--red);white-space:nowrap;font-weight:600}
-.gl{position:absolute;inset:0 0 0 15em;pointer-events:none}
-.gl i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.6}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
-.tools button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tools button:focus-visible,.tools input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.tools input{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);flex:1 1 14em}
-.count{font-size:13px;color:var(--mute);width:100%}
-.ws{border-top:2px solid var(--ink);padding-top:16px;margin-top:30px}
-.ws>p{margin:0 0 10px;max-width:75ch;color:var(--mute)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
-td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
-td.id{white-space:nowrap;font-weight:600;width:4.5em}
-td.due{white-space:nowrap;width:8.5em}
-td.own{width:10em}
-td.st{width:7.5em}
-td .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.pill{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
-.pill.over{color:var(--red);font-weight:600}
-.pill.today{color:var(--bg);background:var(--red);border-color:var(--red)}
-.pill.week{color:var(--amber)}
-.pill.open{color:var(--mute)}
-.pill.ask{color:var(--ink)}
-.pill.done{color:var(--mute);text-decoration:line-through}
-.conf{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 28px}
-.conf li{border-top:1px solid var(--line);padding:12px 0}
-.conf b{display:block}
-footer{font-size:13px;color:var(--mute)}
-@media(max-width:600px){
-.months,.grow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}
-.gl{left:8.5em}
-.grow .lab{font-size:13px}
-.grow .lab small{display:none}
-.vline span{font-size:12px}
-table{font-size:13px}
-.stack thead{display:none}
-.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;width:auto}
-.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}
-.stack td.what{display:block}
-.stack td.what::before{display:none}
-.stack td:empty{display:none}
-.tools{position:static}
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#182420; --ink-soft:#57655F; --ink-faint:#86958F;
+  --line:#DBE3E0; --line-soft:#EAEFED; --primary:#123D3E; --primary-soft:#E3EEEC;
+  --accent:#B9791C; --accent-soft:#F6E9D3; --danger:#B23B33; --danger-soft:#F7E1DE; --ok:#2F7A5A; --ok-soft:#E0F0E8;
+  --p-dc:#2F6F8F; --p-d:#A3ADAA; --p-n:#C2574E; --p-t:#D19A3C; --gate:#123D3E;
+  --bar-ink:#FFFFFF; --overlay:rgba(18,36,32,.30); --shadow:0 12px 32px rgba(18,40,38,.14);
+  --f-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --lw:250px; --rowh:34px;
 }
-@media(prefers-reduced-motion:no-preference){.bar,.dia{transition:opacity .2s}}
-</style>
-</head>
+@media (prefers-color-scheme: dark){:root{
+  --bg:#111816; --surface:#18211E; --ink:#E3EBE8; --ink-soft:#A6B5AF; --ink-faint:#74847E;
+  --line:#2B3633; --line-soft:#212B28; --primary:#9BD2CA; --primary-soft:#1E2F2C;
+  --accent:#DDA954; --accent-soft:#33291A; --danger:#E4837A; --danger-soft:#3A2422; --ok:#6CC29A; --ok-soft:#1C3027;
+  --p-dc:#5A9CC0; --p-d:#5E6B67; --p-n:#C9675E; --p-t:#C99A45; --gate:#9BD2CA;
+  --overlay:rgba(0,0,0,.5); --shadow:0 12px 32px rgba(0,0,0,.45); color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#app{max-width:1400px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+h2.sec{font-family:var(--f-display);font-weight:600;font-size:21px;color:var(--primary);margin:18px 0 0}
+.head h1{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,3.4vw,30px);margin:0;color:var(--primary);letter-spacing:-.01em;text-wrap:balance}
+.head .sub{color:var(--ink-soft);font-size:13px;margin-top:4px}
+.note{font-size:12px;color:var(--ink-faint)}
+
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cell{background:var(--surface);padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cell .l{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.cell .v{font-size:19px;font-weight:600;color:var(--primary)}
+.cell .v.warn{color:var(--accent)} .cell .v.bad{color:var(--danger)} .cell .v.good{color:var(--ok)}
+.cell .s{font-size:12px;color:var(--ink-soft)}
+.cell ul{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink-soft)}
+.cell li b{font-weight:600;color:var(--ink)}
+.cell.gates{grid-column:span 2}
+.gt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;font-size:12.5px;margin-top:2px}
+.gt b{color:var(--ink)} .gt .w{color:var(--ink-soft)} .gt .tg{color:var(--ink-faint);font-size:11.5px}
+@media (max-width:640px){.cell.gates{grid-column:auto}}
+
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.toolbar label{font-size:12px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);padding:6px 8px;font:inherit;font-size:12.5px}
+.count{margin-left:auto;font-size:12px;color:var(--ink-faint)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.legend i{width:12px;height:9px;border-radius:3px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:6px 11px;font-size:12.5px;color:var(--ink-soft);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--surface);font-weight:600}
+.chipf{display:flex;flex-wrap:wrap;gap:6px}
+.chipf button{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:5px 11px;font-size:12.5px;color:var(--ink-soft)}
+.chipf button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--surface);font-weight:600}
+
+/* board */
+.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;overflow-y:hidden}
+.inner{position:relative}
+.row{display:flex;height:var(--rowh);border-bottom:1px solid var(--line-soft)}
+.row.headrow{height:36px;border-bottom:1px solid var(--line)}
+.row.footrow{height:30px;border-top:1px solid var(--line);border-bottom:0}
+.lab{position:sticky;left:0;z-index:4;flex:0 0 var(--lw);width:var(--lw);background:var(--surface);border:0;border-right:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px;text-align:left;font:inherit;min-width:0}
+button.lab:hover{background:var(--primary-soft)}
+.headrow .lab,.footrow .lab{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+.lab .dot{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.lab .n{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.lab .n.crit{font-weight:600}
+.lab .m{font-size:11px;color:var(--ink-faint);flex:0 0 auto}
+.lab .warnmark{color:var(--danger);font-size:12px;flex:0 0 auto}
+.track{position:relative;flex:0 0 auto}
+.grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--line-soft)}
+.mcell{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:6px;font-size:11.5px;color:var(--ink-faint);border-left:1px solid var(--line-soft);white-space:nowrap}
+.gline{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--gate);opacity:.55;z-index:1;pointer-events:none}
+.gtag{position:absolute;top:6px;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:var(--surface);background:var(--gate);padding:1px 6px;border-radius:4px;white-space:nowrap;z-index:3;border:0}
+.gtag:hover{filter:brightness(1.15)}
+.tl-today{position:absolute;top:0;bottom:0;border-left:2px solid var(--danger);z-index:2;pointer-events:none}
+.tl-todaytag{position:absolute;top:7px;transform:translateX(-50%);background:var(--danger);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;z-index:3}
+.bar{position:absolute;top:7px;height:20px;border-radius:6px;border:0;padding:0 7px;display:flex;align-items:center;overflow:hidden;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.bar:hover{filter:brightness(.92)}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.32)}
+.bar .bl{position:relative;font-size:10.5px;font-weight:600;color:var(--bar-ink);white-space:nowrap}
+.bar.over{outline:2px solid var(--danger);outline-offset:1px}
+.row.dim .lab .n{color:var(--ink-faint)}
+
+/* actions list */
+.list{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.list table{width:100%;border-collapse:collapse;font-size:12.5px}
+.list th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.list td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.list tr.ar{cursor:pointer}
+.list tr.ar:hover td{background:var(--primary-soft)}
+.list tr.mh td{background:var(--bg);font-weight:600;font-size:12px;color:var(--ink-soft);padding:6px 10px}
+.list .ref{color:var(--ink-faint);white-space:nowrap}
+.list .src{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px}
+.list .rowname{color:var(--primary);white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;background:var(--line-soft);color:var(--ink-soft)}
+.pill.over{background:var(--danger-soft);color:var(--danger)}
+.pill.duetoday,.pill.week{background:var(--accent-soft);color:var(--accent)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.pill.ask{background:var(--primary-soft);color:var(--primary)}
+.party{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.party i{width:7px;height:7px;border-radius:50%;display:inline-block}
+@media (max-width:760px){
+  .list thead{display:none}
+  .list tr.ar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+  .list tr.ar td{border:0;padding:0}
+  .list tr.ar td.c-act{grid-column:1/-1;order:-1}
+  .list tr.mh{display:block}
+  .list tr.mh td{display:block}
+}
+
+/* conflicts */
+.conf{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 28px}
+.conf li{border-top:1px solid var(--line);padding:12px 0;font-size:13px;color:var(--ink-soft)}
+.conf b{display:block;color:var(--ink);margin-bottom:2px}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:var(--surface);box-shadow:var(--shadow);z-index:50;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dh{display:flex;gap:10px;align-items:flex-start;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.dh h2{font-family:var(--f-display);font-size:21px;font-weight:600;margin:0;color:var(--primary);flex:1;text-wrap:balance}
+.x{border:0;background:transparent;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px;color:var(--ink-soft)}
+.x:hover{background:var(--line-soft)}
+.db{flex:1;overflow-y:auto;padding:14px 18px 40px;display:flex;flex-direction:column;gap:16px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12.5px;color:var(--ink-soft)}
+.ppill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;color:#fff}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px}
+.kv dt{color:var(--ink-faint)} .kv dd{margin:0}
+.alert{border-radius:8px;padding:9px 11px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.alert.bad{background:var(--danger-soft);border-left:3px solid var(--danger)}
+.alert.warn{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.sect{display:flex;flex-direction:column;gap:7px}
+.sect h3{margin:0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+.prog{height:8px;border-radius:5px;background:var(--line-soft);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.sitools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sitools label{font-size:12px;color:var(--ink-soft);display:inline-flex;gap:5px;align-items:center}
+.grp{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.grp .gh{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg);font-size:12px;font-weight:600;border-bottom:1px solid var(--line-soft)}
+.grp .gh span:last-child{font-weight:500;color:var(--ink-faint)}
+.si{display:flex;gap:9px;padding:8px 10px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.si:last-child{border-bottom:0}
+.ck{flex:0 0 16px;height:16px;border-radius:4px;border:1.5px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding:0;background:transparent}
+.ck:hover{border-color:var(--primary)}
+.si.done .ck{background:var(--ok);border-color:var(--ok)}
+.si .bd{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.si .nm{font-weight:500}
+.si.done .nm{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+.si .sm{font-size:11.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:4px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--primary)}
+.none{font-size:12px;color:var(--ink-faint)}
+@media (max-width:640px){:root{--lw:150px} .lab{padding:0 8px} .lab .m{display:none}}
+@media (prefers-reduced-motion:no-preference){.bar,.chip,.seg button,.chipf button{transition:filter .12s,background .12s,border-color .12s}}
+
+/* editing */
+.ed{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:2px}
+.ed select,.ed input[type=text],.addf input,.addf select{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:4px 6px;font:inherit;font-size:12px}
+.ed input[type=text]{width:150px}
+.lnk{border:0;background:transparent;padding:2px 4px;font-size:12px;color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+.lnk.del{color:var(--danger)}
+.subs{margin:6px 0 0 4px;padding-left:10px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.subs .si{border:0;padding:4px 0}
+.addf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--bg);border-top:1px solid var(--line-soft)}
+.addf input[name=t]{flex:1 1 200px}
+.addf button.go{border:0;background:var(--primary);color:var(--surface);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600}
+.tag{font-size:10.5px;font-weight:600;color:var(--primary);background:var(--primary-soft);padding:1px 6px;border-radius:10px}
+.sync{font-size:12px;color:var(--ink-faint)}
+.sync.err{color:var(--danger)}
+.me{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.me input{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:5px 7px;font:inherit;font-size:12.5px;width:170px}
+.hist{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hist .h{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.hist .h:last-child{border-bottom:0}
+.hist .h .w{color:var(--ink-faint);white-space:nowrap;font-size:11.5px;min-width:120px}
+.hist .h .d{flex:1;min-width:0}
+.list td.c-ck{width:28px}
+.list .ck{margin-top:0}
+.namechip{font-size:11.5px;color:var(--ink)}
+</style></head>
 <body>
-<header class="band"><div class="wrap">
-<h1>NetBet Italy on Digitain: plan to cut-over on 28–30 June 2027</h1>
-<p class="lede">The dates below are the Partner commitment plan shared with NetBet on 9 December. Digitain's internal target, two months earlier, is marked as outlined diamonds. Every action under each workstream comes from Diego's readiness plan v1.1 or from the 17 open points in the NetBet migration email of 6 December.</p>
-<p class="note">Internal working page. Statuses reflect what the sources show on 11 December 2026: an item stays open until someone confirms it.</p>
-<div class="keys" id="keys"></div>
-</div></header>
+<div id="app">
+  <header class="head">
+    <h1>NetBet Italy on Digitain: migration timeline</h1>
+    <div class="sub">Migration plan, 9 Dec 2026 · Gate 1 on 31 Mar 2027 · cut-over 28 to 30 Jun 2027</div>
+  </header>
+  <div class="toolbar">
+    <span class="note">Shared working page for Digitain and NetBet. Anyone with this link can tick items, set who is responsible and add sub-items. Changes save for everyone.</span>
+    <label class="me" for="me">Your name <input id="me" type="text" maxlength="40" placeholder="Shown in the change log" autocomplete="name"></label>
+    <span class="sync" id="sync" role="status" aria-live="polite">Loading…</span>
+  </div>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<div class="legend"><span><i style="background:var(--bar)"></i>Digitain work</span><span><i style="background:var(--bar2)"></i>Partner, provider or regulator work</span><span><i style="background:var(--red)"></i>ADM checks and cut-over</span><span><i style="background:var(--red);transform:rotate(45deg) scale(.8)"></i>Gate, Partner plan</span><span><i style="border:2px solid var(--red);transform:rotate(45deg) scale(.8)"></i>Same gate, Digitain target</span></div>
-<div class="gantt" id="gantt"></div>
-<p class="note">Week 0 is 30 November 2026. The week of 28 December is not counted in the plan.</p>
-</div></section>
+  <section class="summary" id="summary" aria-label="Project summary"></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Actions by workstream</h2>
-<p class="lede">Each workstream lists what has to happen, who owns it and the latest date the plan allows. Points from the NetBet email are tagged with their number.</p>
-<div class="tools" role="toolbar" aria-label="Filter actions">
-<span id="fbtn"></span>
-<input id="q" type="search" placeholder="Search actions, e.g. Sumsub, PSQF, VPN" aria-label="Search actions">
-<span class="count" id="count"></span>
+  <div class="toolbar">
+    <span class="seg" id="fParty" role="group" aria-label="Show rows by party"></span>
+    <label for="fCrit"><input type="checkbox" id="fCrit"> Critical path only</label>
+    <span class="count num" id="bcount"></span>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="board" id="board"><div class="inner" id="inner"></div></div>
+
+  <h2 class="sec">All actions</h2>
+  <div class="toolbar">
+    <span class="chipf" id="fWho" role="group" aria-label="Filter actions by responsible party"></span>
+    <label for="fName">Person <select id="fName"></select></label>
+  </div>
+  <div class="toolbar">
+    <label for="fSt">Status <select id="fSt"><option value="all">All</option><option value="over">Past due</option><option value="soon">Due in the next 2 weeks</option><option value="open">Not done</option><option value="done">Done</option></select></label>
+    <label for="fGate">Gate <select id="fGate"></select></label>
+    <input type="search" id="fQ" placeholder="Search, e.g. Sumsub, PSQF, VPN" aria-label="Search actions">
+    <span class="count num" id="acount"></span>
+  </div>
+  <div class="list" id="list"></div>
+
+  <h2 class="sec">Recent changes</h2>
+  <div class="note">Every change is logged here. Undo puts an item back the way it was before that change.</div>
+  <div class="hist" id="hist"></div>
 </div>
-<div id="ws"></div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Where the plan and the email disagree</h2>
-<ul class="conf" id="conf"></ul>
-</div></section>
-
-<footer class="band" style="padding-top:0"><div class="wrap">Sources: Netbet Italy readiness plan for ADM protocol tests and GLI certification v1.1 (Diego Mendez, 9 Dec 2026); Netbet Italy Partner commitment plan (9 Dec 2026); email "NetBet | Migration Digitain" (open points sent 6 Dec, chased 8 Dec); Teams messages from Diego, 8 to 11 Dec.</div></footer>
-
 <script>
-{
-const D=(s)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const T0=D('2026-11-30'),T1=D('2027-07-05'),TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
-const pct=(s)=>Math.max(0,Math.min(100,(D(s)-T0)/(T1-T0)*100));
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const fmt=(s)=>{const d=D(s);return d.getDate()+' '+MON[d.getMonth()]};
-const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(function(){
+"use strict";
+/* Timeline rows: Migration plan (9 Dec 2026), shared with NetBet.
+   p: dc = Digitain critical path, d = Digitain, n = Netbet, t = third parties. g: gate the row leads to.
+   a: actions {id, ref, t text, p default responsible, due ISO, dt due text, note, src} */
+var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":"2026-12-18","p":"n","crit":false,"g":1,"a":[{"id":"req-0","ref":"C7","t":"Write test-point blocks into the requirement tickets","p":"Digitain","due":"2026-12-18","dt":"7 to 18 Dec","note":"","src":"Migration plan"},
+{"id":"req-1","ref":"Pt 5","t":"Fixed-odds horse racing offer: out of scope, horse racing (PSIP) is not part of the launch","p":"Digitain","due":"","dt":"Decided 10 Dec","note":"","src":"NetBet email point 5"},
+{"id":"req-2","ref":"C15","t":"Business requirements closed and written into tickets","p":"Netbet","due":"2027-01-08","dt":"18 Dec; 8 Jan; AML 26 Feb","note":"Digitain writes them into the tickets","src":"Migration plan"},
+{"id":"req-3","ref":"Pt 4","t":"List of ADM-approved sports, competitions and markets","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 4"},
+{"id":"req-4","ref":"Pt 10","t":"Livepartners data push API and scope","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 10"},
+{"id":"req-5","ref":"Pt 11","t":"Optimove services in use","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 11"},
+{"id":"req-6","ref":"Pt 12","t":"Smartico services alongside Optimove","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 12"},
+{"id":"req-7","ref":"Pt 14","t":"Dormant account balances paid to the State: current process","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 14"},
+{"id":"req-8","ref":"Pt 15","t":"Registration and codice fiscale rules per player group (Italian residents, foreign residents, foreign non-residents, Italian non-residents)","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 15"},
+{"id":"req-9","ref":"Pt 16","t":"Reports needed in backoffice and Power BI","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 16"},
+{"id":"req-10","ref":"Plan","t":"RG, reporting and RTP requirements written","p":"Digitain","due":"2027-01-08","dt":"1 Dec to 8 Jan","note":"","src":"Migration plan"},
+{"id":"req-11","ref":"Plan","t":"AML and risk monitoring requirements written","p":"Digitain","due":"2027-02-26","dt":"26 Feb","note":"","src":"Migration plan"}]},
+{"id":"scope","n":"Netbet requests, scope, GLI","s":"2026-11-30","e":"2027-01-08","p":"n","crit":false,"g":1,"a":[{"id":"scope-0","ref":"C1","t":"ADM certification request drafted and filed","p":"Netbet","due":"2026-12-11","dt":"Latest 11 Dec","note":"Digitain provides the content","src":"Migration plan"},
+{"id":"scope-1","ref":"Plan","t":"ADM request content and GLI scope from Digitain","p":"Digitain","due":"2026-12-11","dt":"1 to 11 Dec","note":"","src":"Migration plan"},
+{"id":"scope-2","ref":"C6","t":"Launch scope: optional PSQF points (3, 12, 13, 14, 15, 16, 19, 20, 24) and payment methods","p":"Netbet","due":"2026-12-18","dt":"18 Dec","note":"","src":"Migration plan"},
+{"id":"scope-3","ref":"Pt 13","t":"API documents and contacts for Pay.com, Checkout, MyBank, Onshop, LuxonPay, TrueLayer","p":"Netbet","due":"2026-12-18","dt":"Payment methods fix launch scope, 18 Dec","note":"","src":"NetBet email point 13"},
+{"id":"scope-4","ref":"Pt 3","t":"Confirm the test lab is GLI (NetBet said GA, then under review)","p":"Netbet","due":"2026-12-18","dt":"Before the GLI contract","note":"","src":"NetBet email point 3"},
+{"id":"scope-5","ref":"C5","t":"GLI contract signed and scope agreed (G1)","p":"Netbet","due":"2026-12-18","dt":"18 Dec, latest 8 Jan","note":"","src":"Migration plan"},
+{"id":"scope-6","ref":"Risk","t":"Confirm ADM has no deadline earlier than 30 June","p":"Netbet","due":"2026-12-18","dt":"Now","note":"","src":"Migration plan"},
+{"id":"scope-7","ref":"Pt 17","t":"Weekly meeting slots and a shared Teams chat","p":"Netbet","due":"","dt":"No date in the plan","note":"","src":"NetBet email point 17"}]},
+{"id":"sogei","n":"Sogei env, VPN, certificates","s":"2026-11-30","e":"2027-01-08","p":"n","crit":true,"g":1,"a":[{"id":"sogei-0","ref":"C2","t":"Request the Sogei test environment for concession 16021","p":"Netbet","due":"2026-12-11","dt":"Latest 11 Dec","note":"","src":"Migration plan"},
+{"id":"sogei-1","ref":"C3","t":"VPN form for the Sogei connection","p":"Netbet","due":"2026-12-11","dt":"Latest 11 Dec","note":"With Digitain infrastructure","src":"Migration plan"},
+{"id":"sogei-2","ref":"Pt 2","t":"Download XSD, WSDL and WS-Security files for PACG, PGDA and PSQF from the ADM portal","p":"Netbet","due":"","dt":"No date in the plan","note":"","src":"NetBet email point 2"},
+{"id":"sogei-3","ref":"C4","t":"Test environment linked, with certificates","p":"Digitain","due":"2027-01-08","dt":"8 Jan","note":"Sogei with Digitain","src":"Migration plan"}]},
+{"id":"integ","n":"Integrity, keep alive, clock","s":"2026-12-21","e":"2027-02-01","p":"d","crit":false,"g":1,"a":[{"id":"integ-0","ref":"C13","t":"Test accounts pacg01, pacg02, pacg03","p":"Digitain","due":"2027-01-18","dt":"18 Jan","note":"Digitain builds; Netbet gives VAT and tax-code digits","src":"Migration plan"},
+{"id":"integ-1","ref":"C10–12","t":"Client identity in header, concession code in keep-alive, Sogei test hash, component types (PACG 6, PGDA 1), settable clock","p":"Digitain","due":"2027-02-01","dt":"1 Feb","note":"","src":"Migration plan"}]},
+{"id":"prov","n":"Provider data, casino and live","s":"2026-12-07","e":"2027-05-19","p":"t","crit":false,"g":3,"a":[{"id":"prov-0","ref":"Pt 6","t":"Casino providers live now and to add later, MVP versus later","p":"Netbet","due":"2027-01-29","dt":"Feeds provider data, 29 Jan","note":"","src":"NetBet email point 6"},
+{"id":"prov-1","ref":"C9","t":"Provider data first pack: game codes, RNG, RTP, live codes, hashes","p":"Digitain","due":"2027-01-29","dt":"29 Jan","note":"Providers, collected by Digitain","src":"Migration plan"},
+{"id":"prov-2","ref":"C9","t":"Provider data full set, 2 days before the GLI outcome","p":"Digitain","due":"2027-05-19","dt":"19 May","note":"Providers, collected by Digitain","src":"Migration plan"}]},
+{"id":"pacg","n":"PACG build","s":"2026-12-21","e":"2027-03-05","p":"d","crit":false,"g":1,"a":[{"id":"pacg-0","ref":"Build","t":"PACG build, 10 weeks","p":"Digitain","due":"2027-03-05","dt":"21 Dec to 5 Mar","note":"","src":"Migration plan"}]},
+{"id":"pgda","n":"PGDA build, casino and live","s":"2026-12-21","e":"2027-03-05","p":"d","crit":false,"g":1,"a":[{"id":"pgda-0","ref":"Build","t":"PGDA build for casino and live, 10 weeks","p":"Digitain","due":"2027-03-05","dt":"21 Dec to 5 Mar","note":"","src":"Migration plan"}]},
+{"id":"psqf","n":"PSQF build","s":"2026-12-21","e":"2027-03-12","p":"dc","crit":true,"g":1,"a":[{"id":"psqf-0","ref":"Build","t":"PSQF build, 11 weeks","p":"Digitain","due":"2027-03-12","dt":"21 Dec to 12 Mar","note":"","src":"Migration plan"}]},
+{"id":"isibet","n":"Isibet PSV build, self-test","s":"2027-01-04","e":"2027-03-12","p":"t","crit":false,"g":1,"a":[{"id":"isibet-0","ref":"Isibet","t":"Isibet contract and sandbox credentials","p":"Netbet","due":"2027-01-29","dt":"29 Jan","note":"","src":"Migration plan"},
+{"id":"isibet-1","ref":"Pt 9","t":"API documents for Isibet Italy; which virtual sports come through Isibet","p":"Netbet","due":"2027-01-29","dt":"Isibet contract by 29 Jan","note":"","src":"NetBet email point 9"},
+{"id":"isibet-2","ref":"PSV","t":"Isibet PSV build and self-test","p":"Netbet","due":"2027-03-12","dt":"4 Jan to 12 Mar","note":"Isibet","src":"Migration plan"}]},
+{"id":"ftpsv","n":"Final test PSV, Isibet","s":"2027-03-15","e":"2027-03-19","p":"t","crit":false,"g":1,"a":[{"id":"ftpsv-0","ref":"PSV","t":"Isibet connection and final PSV test","p":"Netbet","due":"2027-03-19","dt":"15 to 19 Mar","note":"Isibet","src":"Migration plan"}]},
+{"id":"stpp","n":"Self-test PACG and PGDA","s":"2027-02-01","e":"2027-03-12","p":"d","crit":false,"g":1,"a":[{"id":"stpp-0","ref":"Test","t":"Self-test PACG and PGDA against the test points","p":"Digitain","due":"2027-03-12","dt":"1 Feb to 12 Mar","note":"","src":"Migration plan"}]},
+{"id":"ftpp","n":"Final test PACG and PGDA","s":"2027-03-15","e":"2027-03-19","p":"d","crit":false,"g":1,"a":[{"id":"ftpp-0","ref":"Test","t":"One-week final test, PACG and PGDA","p":"Digitain","due":"2027-03-19","dt":"15 to 19 Mar","note":"","src":"Migration plan"}]},
+{"id":"stpsqf","n":"Self-test PSQF","s":"2027-02-15","e":"2027-03-19","p":"dc","crit":true,"g":1,"a":[{"id":"stpsqf-0","ref":"Test","t":"Self-test PSQF against the test points","p":"Digitain","due":"2027-03-19","dt":"15 Feb to 19 Mar","note":"","src":"Migration plan"},
+{"id":"stpsqf-1","ref":"Test","t":"Self-test sign-off and G5","p":"Digitain","due":"2027-03-26","dt":"26 Mar","note":"","src":"Migration plan"}]},
+{"id":"ftpsqf","n":"Final test PSQF","s":"2027-03-22","e":"2027-03-26","p":"dc","crit":true,"g":1,"a":[{"id":"ftpsqf-0","ref":"C14","t":"One-week final test, PSQF","p":"Digitain","due":"2027-03-26","dt":"22 to 26 Mar","note":"","src":"Migration plan"}]},
+{"id":"glifile","n":"GLI file: docs, source, builds","s":"2027-01-04","e":"2027-03-31","p":"d","crit":false,"g":1,"a":[{"id":"glifile-0","ref":"G2–G8","t":"GLI file deliverables: documents, source code, builds","p":"Digitain","due":"2027-03-31","dt":"By Gate 1","note":"Digitain and providers","src":"Migration plan"},
+{"id":"glifile-1","ref":"Docs","t":"GLI file documents; RG and AML policies","p":"Digitain","due":"2027-03-31","dt":"31 Mar","note":"","src":"Migration plan"},
+{"id":"glifile-2","ref":"GLI","t":"Platform tools GLI checks: RG tools, reporting, RTP per game (minimum 90%), monthly RTP published","p":"Digitain","due":"2027-03-31","dt":"By Gate 1","note":"","src":"Migration plan"}]},
+{"id":"fix","n":"Fixes and full regression","s":"2027-03-22","e":"2027-03-31","p":"dc","crit":true,"g":1,"a":[{"id":"fix-0","ref":"Test","t":"Fixes and full regression","p":"Digitain","due":"2027-03-31","dt":"22 to 31 Mar","note":"","src":"Migration plan"},
+{"id":"fix-1","ref":"Gate 1","t":"Code freeze: development ready for collaudo","p":"Digitain","due":"2027-03-31","dt":"31 Mar","note":"","src":"Migration plan"}]},
+{"id":"gliver","n":"GLI verification, 7 weeks","s":"2027-04-01","e":"2027-05-21","p":"t","crit":true,"g":3,"a":[{"id":"gliver-0","ref":"G9","t":"GLI test accounts and access","p":"Digitain","due":"2027-04-01","dt":"1 Apr","note":"","src":"Migration plan"},
+{"id":"gliver-1","ref":"GLI","t":"GLI testing","p":"Netbet","due":"2027-05-14","dt":"1 Apr to 14 May","note":"GLI","src":"Migration plan"}]},
+{"id":"swpacg","n":"Sogei test week PACG","s":"2027-04-19","e":"2027-04-23","p":"t","crit":false,"g":2,"a":[{"id":"swpacg-0","ref":"Sogei","t":"Start the test week in Verifica colloqui","p":"Netbet","due":"2027-04-19","dt":"19 Apr","note":"","src":"Migration plan"},
+{"id":"swpacg-1","ref":"Week 1","t":"PACG test week","p":"Digitain","due":"2027-04-23","dt":"19 to 23 Apr","note":"Sogei with Digitain","src":"Migration plan"}]},
+{"id":"swpgda","n":"Sogei test week PGDA","s":"2027-04-26","e":"2027-04-30","p":"t","crit":false,"g":2,"a":[{"id":"swpgda-0","ref":"Sogei","t":"Start the test week in Verifica colloqui","p":"Netbet","due":"2027-04-26","dt":"26 Apr","note":"","src":"Migration plan"},
+{"id":"swpgda-1","ref":"Week 2","t":"PGDA test week","p":"Digitain","due":"2027-04-30","dt":"26 to 30 Apr","note":"Sogei with Digitain","src":"Migration plan"}]},
+{"id":"swpsv","n":"Sogei test week PSV, Isibet","s":"2027-04-26","e":"2027-04-30","p":"t","crit":false,"g":2,"a":[{"id":"swpsv-0","ref":"Week 2","t":"PSV test week, with PGDA","p":"Netbet","due":"2027-04-30","dt":"26 to 30 Apr","note":"Sogei with Isibet","src":"Migration plan"}]},
+{"id":"swpsqf","n":"Sogei test week PSQF","s":"2027-05-03","e":"2027-05-07","p":"t","crit":false,"g":2,"a":[{"id":"swpsqf-0","ref":"Sogei","t":"Start the test week in Verifica colloqui","p":"Netbet","due":"2027-05-03","dt":"3 May","note":"","src":"Migration plan"},
+{"id":"swpsqf-1","ref":"Week 3","t":"PSQF test week","p":"Digitain","due":"2027-05-07","dt":"3 to 7 May","note":"Sogei with Digitain","src":"Migration plan"}]},
+{"id":"rerun","n":"One re-run week used","s":"2027-05-10","e":"2027-05-14","p":"t","crit":true,"g":2,"a":[{"id":"rerun-0","ref":"Week 4","t":"Re-run week for any failed points","p":"Digitain","due":"2027-05-14","dt":"10 to 14 May","note":"Sogei with Digitain","src":"Migration plan"},
+{"id":"rerun-1","ref":"Gate 2","t":"All test points passed","p":"Digitain","due":"2027-05-14","dt":"14 May","note":"","src":"Migration plan"}]},
+{"id":"glio","n":"GLI verification outcome","s":"2027-05-17","e":"2027-05-21","p":"t","crit":true,"g":3,"a":[{"id":"glio-0","ref":"GLI","t":"GLI verification outcome","p":"Netbet","due":"2027-05-21","dt":"17 to 21 May","note":"GLI","src":"Migration plan"}]},
+{"id":"admcert","n":"ADM certificate, 2 weeks","s":"2027-05-24","e":"2027-06-04","p":"t","crit":true,"g":3,"a":[{"id":"admcert-0","ref":"Gate 3","t":"ADM certificate after the GLI outcome","p":"Netbet","due":"2027-06-04","dt":"24 May to 4 Jun","note":"ADM","src":"Migration plan"}]},
+{"id":"exa","n":"Migration with Exalogic","s":"2027-04-01","e":"2027-06-25","p":"t","crit":false,"g":4,"a":[{"id":"exa-0","ref":"Exalogic","t":"Player and data migration with Exalogic, ready for the cut-over","p":"Netbet","due":"2027-06-25","dt":"1 Apr to 25 Jun","note":"Exalogic with Digitain","src":"Migration plan"}]},
+{"id":"sumsub","n":"Sumsub KYC","s":"2027-04-01","e":"2027-05-14","p":"t","crit":false,"g":4,"a":[{"id":"sumsub-0","ref":"Pt 7","t":"Sumsub sandbox and production access, with technical contacts","p":"Netbet","due":"2027-01-29","dt":"Sandbox credentials by 29 Jan","note":"","src":"NetBet email point 7"},
+{"id":"sumsub-1","ref":"Pt 8","t":"Which Sumsub services and endpoints NetBet uses","p":"Netbet","due":"2027-01-29","dt":"Sandbox credentials by 29 Jan","note":"","src":"NetBet email point 8"},
+{"id":"sumsub-2","ref":"T24","t":"Sumsub API and sandbox","p":"Netbet","due":"2027-04-01","dt":"1 Apr","note":"Sumsub","src":"Migration plan"},
+{"id":"sumsub-3","ref":"T24","t":"Sumsub integration","p":"Digitain","due":"2027-05-14","dt":"1 Apr to 14 May","note":"","src":"Migration plan"}]},
+{"id":"namirial","n":"Namirial SPID and CIE","s":"2027-04-01","e":"2027-05-14","p":"t","crit":false,"g":4,"a":[{"id":"namirial-0","ref":"Pt 9","t":"API documents for Namirial","p":"Netbet","due":"2027-01-29","dt":"With the sandbox credentials, 29 Jan","note":"","src":"NetBet email point 9"},
+{"id":"namirial-1","ref":"T24","t":"Namirial SPID and CIE API and sandbox","p":"Netbet","due":"2027-04-01","dt":"1 Apr","note":"Namirial","src":"Migration plan"},
+{"id":"namirial-2","ref":"T24","t":"Namirial SPID and CIE integration","p":"Digitain","due":"2027-05-14","dt":"1 Apr to 14 May","note":"","src":"Migration plan"}]},
+{"id":"greco","n":"Greco bonus analytics","s":"2027-04-01","e":"2027-05-14","p":"t","crit":false,"g":4,"a":[{"id":"greco-0","ref":"Pt 7","t":"Greco sandbox and production access, with technical contacts","p":"Netbet","due":"2027-01-29","dt":"Sandbox credentials by 29 Jan","note":"","src":"NetBet email point 7"},
+{"id":"greco-1","ref":"T24","t":"Greco API and sandbox","p":"Netbet","due":"2027-04-01","dt":"1 Apr","note":"Greco","src":"Migration plan"},
+{"id":"greco-2","ref":"T24","t":"Greco bonus analytics integration","p":"Digitain","due":"2027-05-14","dt":"1 Apr to 14 May","note":"","src":"Migration plan"}]},
+{"id":"fullstory","n":"Fullstory tracking","s":"2027-04-01","e":"2027-05-14","p":"t","crit":false,"g":4,"a":[{"id":"fullstory-0","ref":"T24","t":"Fullstory API and sandbox","p":"Netbet","due":"2027-04-01","dt":"1 Apr","note":"Fullstory","src":"Migration plan"},
+{"id":"fullstory-1","ref":"T24","t":"Fullstory tracking integration","p":"Digitain","due":"2027-05-14","dt":"1 Apr to 14 May","note":"","src":"Migration plan"}]},
+{"id":"admchk","n":"ADM check in production","s":"2027-06-07","e":"2027-06-11","p":"t","crit":true,"g":4,"a":[{"id":"admchk-0","ref":"Prod","t":"Production environment ready","p":"Digitain","due":"2027-06-04","dt":"4 Jun","note":"","src":"Migration plan"},
+{"id":"admchk-1","ref":"Go-live","t":"AML and risk monitoring in the platform (not GLI, needed for go-live)","p":"Digitain","due":"2027-06-04","dt":"Before production","note":"","src":"Migration plan"},
+{"id":"admchk-2","ref":"Check","t":"ADM check in production","p":"Digitain","due":"2027-06-11","dt":"7 to 11 Jun","note":"ADM with Digitain","src":"Migration plan"}]},
+{"id":"admfix","n":"Fix ADM findings","s":"2027-06-14","e":"2027-06-18","p":"dc","crit":true,"g":4,"a":[{"id":"admfix-0","ref":"Fixes","t":"Fix the findings from the first ADM check","p":"Digitain","due":"2027-06-18","dt":"14 to 18 Jun","note":"","src":"Migration plan"}]},
+{"id":"admchk2","n":"ADM second check","s":"2027-06-21","e":"2027-06-25","p":"t","crit":true,"g":4,"a":[{"id":"admchk2-0","ref":"Check","t":"ADM second check in production","p":"Digitain","due":"2027-06-25","dt":"21 to 25 Jun","note":"ADM with Digitain","src":"Migration plan"},
+{"id":"admchk2-1","ref":"Pause","t":"ADM authorises the pause in betting","p":"Netbet","due":"2027-06-25","dt":"25 Jun","note":"ADM","src":"Migration plan"}]},
+{"id":"cut","n":"Cut-over, play opens","s":"2027-06-28","e":"2027-06-30","p":"dc","crit":true,"g":4,"a":[{"id":"cut-0","ref":"Cut-over","t":"Cut-over to Digitain","p":"Digitain","due":"2027-06-30","dt":"28 to 30 Jun","note":"","src":"Migration plan"},
+{"id":"cut-1","ref":"Gate 4","t":"Play opens on Digitain","p":"Digitain","due":"2027-06-30","dt":"30 Jun","note":"","src":"Migration plan"}]}];
+var GATES = [{"k":"Gate 1","d":"2027-03-31","what":"Code freeze, ready for collaudo"},{"k":"Gate 2","d":"2027-05-14","what":"All Sogei test points passed"},{"k":"Gate 3","d":"2027-06-04","what":"ADM certificate"},{"k":"Gate 4","d":"2027-06-30","what":"Cut-over done, play opens on Digitain"}];
+var DAY = 864e5;
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function pd(s){ var a = s.split("-").map(Number); return new Date(a[0], a[1]-1, a[2]); }
+function days(a,b){ return Math.round((b-a)/DAY); }
+function fmt(s, y){ return pd(s).toLocaleDateString("en-GB", y ? {day:"numeric",month:"short",year:"numeric"} : {day:"numeric",month:"short"}); }
+function fmtW(s){ return pd(s).toLocaleDateString("en-GB", {weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
+function isISO(s){ return typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+var TODAY = new Date(); TODAY.setHours(0,0,0,0);
 
-const keys=[
-['Gate 1','31 Mar','Code freeze','26 Feb'],
-['Gate 2','14 May','Sogei test weeks passed','26 Mar'],
-['Gate 3','4 Jun','ADM certificate','16 Apr'],
-['ADM check','7–25 Jun','Check, fixes, second check','19–23 Apr'],
-['Cut-over','28–30 Jun','Pause authorised by ADM','26–30 Apr']];
-document.getElementById('keys').innerHTML=keys.map(k=>`<div><span>${k[0]}</span><b class="num">${k[1]}</b><span>${k[2]}</span><span class="tgt">Digitain target ${k[3]}</span></div>`).join('');
+var PARTY = {dc:"Digitain, critical path", d:"Digitain", n:"Netbet", t:"Third parties"};
+var PCOL = {dc:"var(--p-dc)", d:"var(--p-d)", n:"var(--p-n)", t:"var(--p-t)"};
+var WHO = ["Digitain","Netbet"];
+var WCOL = {"Digitain":"var(--p-dc)","Netbet":"var(--p-n)"};
+var API = "/api";
 
-/* type: d = Digitain, q = partner/provider/regulator, r = ADM/cut-over */
-const rows=[
-['Requirements and prerequisites','Netbet, Diego, Davit','2026-12-07','2026-12-18','q'],
-['Business requirements closed','Netbet; AML by 26 Feb','2026-12-18','2027-01-08','q'],
-['Sogei environment, VPN, certificates','Netbet with Sogei','2026-12-11','2027-01-08','q'],
-['Builds: PACG and PGDA','10 weeks','2026-12-21','2027-03-05','d'],
-['Builds: PSQF','11 weeks','2026-12-21','2027-03-12','d'],
-['Provider data','First pack 29 Jan, full 19 May','2027-01-29','2027-05-19','q'],
-['Self-tests and final test week','Diego signs off 26 Mar','2027-03-08','2027-03-31','d'],
-['GLI certification','7 weeks','2027-04-01','2027-05-21','q'],
-['Third-party integrations','Sumsub, Namirial, Greco, Fullstory','2027-04-01','2027-05-14','d'],
-['Sogei test weeks','PACG, PGDA+PSV, PSQF, re-run','2027-04-19','2027-05-14','q'],
-['ADM certificate','After GLI outcome','2027-05-24','2027-06-04','q'],
-['ADM check in production','Check, fixes, second check','2027-06-07','2027-06-25','r'],
-['Cut-over','Exalogic migration dependency','2027-06-28','2027-06-30','r']];
-const gates=[['Gate 1','2027-03-31','2027-02-26'],['Gate 2','2027-05-14','2027-03-26'],['Gate 3','2027-06-04','2027-04-16'],['Cut-over','2027-06-28','2027-04-26']];
-const sub=[['2027-04-19','2027-04-23','PACG'],['2027-04-26','2027-04-30','PGDA+PSV'],['2027-05-03','2027-05-07','PSQF'],['2027-05-10','2027-05-14','Re-run']];
+var BY = {}; ROWS.forEach(function(r, i){ r.i = i; BY[r.id] = r; });
+var BASE = {}; ROWS.forEach(function(r){ r.a.forEach(function(a){ a.row = r.id; BASE[a.id] = a; }); });
 
-const g=document.getElementById('gantt');
-let months=[];for(let d=new Date(2026,11,1);d<T1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const s=d.getFullYear()+'-'+(d.getMonth()+1)+'-1';months.push([s,MON[d.getMonth()]+(d.getMonth()===0||months.length===0?' '+String(d.getFullYear()).slice(2):'')])}
-let h=`<div class="gl">${months.map(m=>`<i style="left:${pct(m[0])}%"></i>`).join('')}</div>`;
-h+=`<div class="months"><div></div><div class="mrow">${months.map(m=>`<b style="left:${pct(m[0])}%">${m[1]}</b>`).join('')}</div></div>`;
-h+=rows.map(r=>{
- let inner=`<div class="bar ${r[4]==='d'?'':r[4]}" style="left:${pct(r[2])}%;width:${Math.max(.8,pct(r[3])-pct(r[2]))}%" title="${esc(r[0])}: ${fmt(r[2])} to ${fmt(r[3])}"></div>`;
- if(r[0]==='Sogei test weeks')inner=sub.map((s,i)=>`<div class="bar q" style="left:${pct(s[0])}%;width:${pct(s[1])-pct(s[0])}%;opacity:${i===3?.55:1}" title="${s[2]}: ${fmt(s[0])} to ${fmt(s[1])}"></div>`).join('');
- return `<div class="grow"><div class="lab">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="track">${inner}</div></div>`}).join('');
-h+=`<div class="grow"><div class="lab">Gates<small>Filled: Partner plan. Outlined: Digitain target</small></div><div class="track">${gates.map(x=>`<div class="dia" style="left:${pct(x[1])}%" title="${x[0]} Partner plan ${fmt(x[1])}"></div><div class="dia t" style="left:${pct(x[2])}%" title="${x[0]} Digitain target ${fmt(x[2])}"></div>`).join('')}</div></div>`;
-g.innerHTML=h;
-const tp=(TODAY-T0)/(T1-T0)*100;
-if(tp>0&&tp<100){const v=document.createElement('div');v.className='vline';v.style.left=`calc(var(--labw,15em) + (100% - var(--labw,15em)) * ${tp/100})`;v.innerHTML='<span>Today</span>';g.appendChild(v)}
-const setLab=()=>g.style.setProperty('--labw',innerWidth<=600?'8.5em':'15em');setLab();addEventListener('resize',setLab);
+/* ---- shared state from the server ---- */
+var OV = {}, SIG = "", HIST = [], online = false;
+function meName(){ try { return (localStorage.getItem("netbet-me") || "").slice(0,40); } catch(e){ return ""; } }
 
-/* actions: [id, what, owner group, owner text, due (ISO or ''), dueText, source, status override] */
-const W=[
-{t:'ADM and Sogei access',p:'Without the Sogei test environment no protocol test can start. NetBet files the requests; Digitain supplies the content and the infrastructure details.',a:[
-['C1','ADM certification request drafted and filed','Netbet','Netbet; content from Diego','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C1'],
-['C2','Request the Sogei test environment for concession 16021','Netbet','Netbet','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C2; email point 1, chased 8 Dec'],
-['C3','VPN form for the Sogei connection','Netbet','Netbet with Digitain infrastructure','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C3; VPN data sheet sent by Diego 4 Dec'],
-['Pt 2','Download XSD, WSDL and WS-Security files for PACG, PGDA and PSQF from the ADM portal','Netbet','Netbet','','No date in the plan','Email point 2'],
-['C4','Test environment linked, with certificates','Sogei','Sogei, Digitain IT','2027-01-08','Partner plan 8 Jan (target 18 Dec)','Readiness plan C4'],
-['C10–12','Client identity in header, concession code in keep-alive, Sogei test hash, component types (PACG 6, PGDA 1), settable clock','Digitain','Digitain IT','2027-02-01','Partner plan 1 Feb (target 18 Jan)','Readiness plan C10 to C12'],
-['C13','Test accounts pacg01, pacg02, pacg03','Digitain','Digitain builds; Netbet gives VAT and tax-code digits','2027-01-18','18 Jan','Readiness plan C13'],
-['Sogei','Start each Sogei test week in Verifica colloqui','Netbet','Netbet','2027-04-19','From 19 Apr','Partner commitment plan']]},
-{t:'Scope and business requirements',p:'Open scope questions feed the requirement deadlines: 18 December for scope, 8 January for business requirements, 26 February for AML.',a:[
-['C6','Launch scope: optional PSQF points (3, 12, 13, 14, 15, 16, 19, 20, 24) and payment methods','Netbet','Netbet','2026-12-18','Partner plan 18 Dec (target 11 Dec)','Readiness plan C6'],
-['C7','Write test-point blocks into the Jira tickets','Diego','Diego','2026-12-18','7 to 18 Dec','Readiness plan C7'],
-['Gap','Add the 12 PACG messages missing from Jira (6.11, 6.13, 6.15, 6.20, 6.21, 6.22, 6.24, 6.26, 6.27, 6.28, 6.30, 6.31)','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
-['Gap','Add PSQF test scenarios: points 4 to 9 need additional-info markets; football and F1 in the test offer','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
-['Gap','Add PGDA messages 880, 400, 810, 800/570/575, 500/580/590 and live dealer items (table lists, ADM codes, round data, hashes)','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
-['C15','Business requirements closed and written into tickets','Netbet','Netbet; Diego and Davit write them','2027-01-08','18 Dec; 8 Jan; AML 26 Feb','Readiness plan C15'],
-['Pt 4','List of ADM-approved sports, competitions and markets','Netbet','Netbet','2027-01-08','Feeds C15','Email point 4'],
-['Pt 5','Fixed-odds horse racing offer: answer is out of scope, since horse racing (PSIP) was closed as not actual on 10 Dec. NetBet still needs telling','Davit','Davit','','Decided 10 Dec','Email point 5; Jira horse racing ticket'],
-['Pt 6','Casino providers live now and to add later, MVP versus later','Netbet','Netbet','2027-01-29','Feeds provider data, 29 Jan','Email point 6'],
-['Pt 10','Livepartners data push API and scope','Netbet','Netbet','2027-01-08','Feeds C15','Email point 10'],
-['Pt 11','Optimove services in use','Netbet','Netbet','2027-01-08','Feeds C15','Email point 11'],
-['Pt 12','Smartico services alongside Optimove','Netbet','Netbet','2027-01-08','Feeds C15','Email point 12'],
-['Pt 14','Dormant account balances paid to the State: current process','Netbet','Netbet','2027-01-08','Feeds C15','Email point 14'],
-['Pt 15','Registration and codice fiscale rules per player group (Italian residents, foreign residents, foreign non-residents, Italian non-residents)','Netbet','Netbet','2027-01-08','Feeds C15','Email point 15'],
-['Pt 16','Reports needed in backoffice and Power BI','Netbet','Netbet','2027-01-08','Feeds C15','Email point 16'],
-['Davit','RG, reporting and RTP requirements written','Davit','Davit','2027-01-08','1 Dec to 8 Jan','Readiness plan, internal milestones'],
-['Davit','AML and risk monitoring requirements written','Davit','Davit','2027-02-26','Partner plan 26 Feb (target 5 Feb)','Readiness plan, internal milestones']]},
-{t:'Team and builds',p:'Six developers today against about 32 at the peak. The build start depends on the team being confirmed.',a:[
-['C8','Confirm about 32 people for the build','Digitain','Delivery','2026-12-18','Partner plan 18 Dec (target 11 Dec)','Readiness plan C8; Partner plan risk 5'],
-['Build','PACG and PGDA builds','Digitain','Delivery','2027-03-05','21 Dec to 5 Mar','Partner commitment plan'],
-['Build','PSQF build','Digitain','Delivery','2027-03-12','21 Dec to 12 Mar','Partner commitment plan'],
-['GLI','Platform tools GLI checks: RG tools, reporting, RTP per game (minimum 90%), monthly RTP published','Digitain','Digitain','2027-03-31','By Gate 1','Readiness plan, platform requirements'],
-['Go-live','AML and risk monitoring in the platform (not GLI, needed for go-live)','Digitain','Digitain','2027-06-04','Before production','Readiness plan, platform requirements'],
-['Test','Self-test sign-off and G5','Diego','Diego','2027-03-26','Partner plan 26 Mar (target 26 Feb)','Readiness plan, internal milestones'],
-['C14','One-week final test, then code freeze at Gate 1','Digitain','Delivery','2027-03-31','31 Mar','Readiness plan v1.1, C14']]},
-{t:'Third parties and providers',p:'Most open points from the email sit here. Sandbox access is due by 29 January and provider APIs by 1 April.',a:[
-['Davit','Final provider list; ask NetBet for contacts and sandbox credentials (payments, KYC, Greco, Fullstory, Isibet)','Davit','Davit','2026-12-18','1 to 18 Dec','Readiness plan, internal milestones'],
-['Pt 7','Sumsub and Greco sandbox and production access, with technical contacts','Netbet','Netbet','2027-01-29','Sandbox credentials by 29 Jan','Email point 7'],
-['Pt 8','Which Sumsub services and endpoints NetBet uses','Netbet','Netbet','2027-01-29','Sandbox credentials by 29 Jan','Email point 8'],
-['Pt 9','API documents for Namirial and Isibet Italy; which virtual sports come through Isibet','Netbet','Netbet','2027-01-29','Isibet contract by 29 Jan','Email point 9'],
-['Pt 13','API documents and contacts for Pay.com, Checkout, MyBank, Onshop, LuxonPay, TrueLayer','Netbet','Netbet','2026-12-18','Payment methods fix launch scope, 18 Dec','Email point 13; readiness plan C6'],
-['Isibet','Isibet contract and sandbox credentials','Netbet','Netbet','2027-01-29','29 Jan','Partner commitment plan'],
-['C9','Provider data: game codes, RNG, RTP, live codes, hashes','Providers','Providers via Digitain','2027-01-29','First pack 29 Jan, full set 19 May','Readiness plan C9'],
-['PSV','Isibet connection, self-test and PSV test week','Providers','Isibet','2027-03-19','Connection 19 Mar, test week 26 Apr','Partner commitment plan'],
-['T24','Sumsub, Namirial SPID/CIE, Greco and Fullstory APIs and sandboxes, then integration','Providers','Providers; Digitain integrates','2027-04-01','APIs 1 Apr; integration to 14 May','Partner commitment plan; readiness plan T24']]},
-{t:'GLI certification',p:'GLI takes seven weeks from 1 April. Its outcome, due 21 May, opens the ADM certificate.',a:[
-['Pt 3','Confirm the test lab is GLI (NetBet said GA, then under review)','Netbet','Netbet','2026-12-18','Before the GLI contract','Email point 3'],
-['Diego','ADM request content and GLI scope','Diego','Diego','2026-12-11','1 to 11 Dec','Readiness plan, internal milestones'],
-['C5','GLI contract signed and scope agreed (G1)','Netbet','Netbet','2026-12-18','18 Dec, latest 8 Jan','Readiness plan C5, G1'],
-['G2–G8','GLI file deliverables','Digitain','Digitain and providers','2027-03-31','By Gate 1','Readiness plan G2 to G8'],
-['Docs','GLI file documents; RG and AML policies','Digitain','Compliance','2027-03-31','Partner plan 31 Mar (target 26 Feb)','Readiness plan, internal milestones'],
-['G9','GLI test accounts and access','Digitain','Digitain IT','2027-04-01','Partner plan 1 Apr (target 1 Mar)','Readiness plan G9'],
-['GLI','GLI testing and outcome','Providers','GLI','2027-05-21','1 Apr to 21 May','Partner commitment plan']]},
-{t:'ADM testing and certificate',p:'Four Sogei test weeks, then Gate 2. A failed week moves everything after it.',a:[
-['Week 1','PACG test week','Sogei','Sogei, Digitain','2027-04-23','19 to 23 Apr','Partner commitment plan'],
-['Week 2','PGDA and PSV test week','Sogei','Sogei, Digitain, Isibet','2027-04-30','26 to 30 Apr','Partner commitment plan'],
-['Week 3','PSQF test week','Sogei','Sogei, Digitain','2027-05-07','3 to 7 May','Partner commitment plan'],
-['Week 4','Re-run week','Sogei','Sogei, Digitain','2027-05-14','10 to 14 May','Partner commitment plan'],
-['Gate 2','All test weeks passed','Digitain','Delivery','2027-05-14','14 May','Partner commitment plan'],
-['Gate 3','ADM certificate after the GLI outcome','Sogei','ADM; Compliance follows up','2027-06-04','21 May to 4 Jun','Partner commitment plan']]},
-{t:'Go-live',p:'Production must be ready before the ADM check. The cut-over needs ADM to authorise a pause in betting and depends on the Exalogic migration.',a:[
-['Prod','Production environment ready','Digitain','Digitain IT','2027-06-04','Partner plan 4 Jun (target 19 Apr)','Readiness plan, internal milestones'],
-['Check','ADM check in production; fixes; second check','Sogei','ADM, Digitain','2027-06-25','7 to 25 Jun','Partner commitment plan'],
-['Pause','ADM authorises the pause in betting','Sogei','ADM','2027-06-25','25 Jun','Partner commitment plan'],
-['Cut-over','Cut-over to Digitain','Digitain','Delivery','2027-06-30','28 to 30 Jun','Partner commitment plan'],
-['Risk','Confirm ADM has no deadline earlier than 30 June','Netbet','Netbet','2026-12-18','Now','Partner commitment plan, risk 6']]},
-{t:'Ways of working',p:'',a:[
-['Pt 17','Weekly meeting slots and a shared Teams chat','Netbet','Netbet','','No date in the plan','Email point 17']]}];
-
-const groups=['All','Netbet','Digitain','Diego','Davit','Providers','Sogei'];
-const glabel={Sogei:'ADM, Sogei, GLI'};
-let filt='All',q='';
-const status=(a)=>{
- if(a[0]==='Pt 5')return['done','Decided'];
- if(!a[4])return a[0].startsWith('Pt')?['ask','Asked 6 Dec']:['open','Open'];
- const d=D(a[4]),diff=Math.round((d-TODAY)/864e5);
- if(diff<0)return['over','Past due'];if(diff===0)return['today','Due today'];if(diff<=7)return['week','This week'];return['open','Open']};
-const fb=document.getElementById('fbtn');
-fb.innerHTML=groups.map(x=>`<button type="button" data-g="${x}" aria-pressed="${x==='All'}">${glabel[x]||x}</button>`).join(' ');
-fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.g;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-const qi=document.getElementById('q');qi.addEventListener('input',()=>{q=qi.value.trim().toLowerCase();render()});
-try{const s=localStorage.getItem('nbt-filter');if(s&&groups.includes(s)){filt=s;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===s))}}catch(e){}
-function render(){
- try{localStorage.setItem('nbt-filter',filt)}catch(e){}
- let n=0,tot=0;
- document.getElementById('ws').innerHTML=W.map(w=>{
-  const rs=w.a.filter(a=>{tot++;return(filt==='All'||a[2]===filt)&&(!q||a.join(' ').toLowerCase().includes(q))});
-  n+=rs.length;if(!rs.length)return'';
-  return `<div class="ws"><h2>${esc(w.t)}</h2>${w.p?`<p>${esc(w.p)}</p>`:''}<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${rs.map(a=>{const s=status(a);return `<tr><td class="id" data-l="Item">${esc(a[0])}</td><td class="what" data-l="Action">${esc(a[1])}<span class="src">${esc(a[6])}</span></td><td class="own" data-l="Owner">${esc(a[3])}</td><td class="due" data-l="Due">${esc(a[5])}</td><td class="st" data-l="Status"><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('')}</tbody></table></div></div>`}).join('')||'<p class="note">No actions match this filter.</p>';
- document.getElementById('count').textContent=`Showing ${n} of ${tot} actions`;
+function item(id){ // a base action or an added item, merged with saved changes
+  var b = BASE[id];
+  if(b){ var o = OV["a:"+id] || {}; return {id:id, key:"a:"+id, base:true, row:BY[b.row], ref:b.ref, t:b.t, due:b.due, dt:b.dt, note:b.note, src:b.src,
+           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null}; }
+  var v = OV["s:"+id]; if(!v || v.deleted || !BY[v.row]) return null;
+  return {id:id, key:"s:"+id, base:false, row:BY[v.row], ref:"", t:v.text||"", due:isISO(v.due)?v.due:"", dt:"", note:"", src:"Added on this page",
+          party: WHO.indexOf(v.party)>=0 ? v.party : "Digitain", name: v.name || "", done: !!v.done, parent: v.parent || null, at:v.at||0};
 }
-render();
-
-const conf=[
-['Sogei request is on the critical path today','The plan needs the ADM request, Sogei request and VPN form by 11 December at the latest. The email chased point 1 on 8 December and no answer has come since, only an out-of-office reply.'],
-['Test lab: GLI or GA','The plan budgets seven weeks of GLI from 1 April and a GLI contract by 18 December. In the email NetBet said its lab is GA, later "under review" (point 3).'],
-['Horse racing is still asked about','Email point 5 asks NetBet about a fixed-odds horse racing offer. The plan scopes horse racing (PSIP) out, and the Jira ticket was closed as not actual on 10 December.'],
-['Payment methods are due before their documents','Launch scope, including payment methods, is due 18 December, while the PSP API documents and contacts (point 13) are still open.'],
-['Six email points have no slot in the plan','Livepartners, Optimove, Smartico, dormant accounts, codice fiscale rules and reports (points 10 to 12 and 14 to 16) are not named in the plan. This page places them under business requirements, due 8 January.'],
-['ADM deadline may come first','The plan notes that ADM\'s staggered calendar points to January and February 2027, earlier than both cut-over dates. NetBet is asked to confirm now.']];
-document.getElementById('conf').innerHTML=conf.map(c=>`<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('');
+function added(){ return Object.keys(OV).filter(function(k){ return k.indexOf("s:")===0; }).map(function(k){ return item(k.slice(2)); }).filter(Boolean); }
+function topItems(r){ // actions shown in a row, in plan order, then added ones
+  var out = r.a.map(function(a){ return item(a.id); });
+  added().forEach(function(it){ if(it.row===r && !it.parent) out.push(it); });
+  return out;
 }
+function subsOf(id){ return added().filter(function(it){ return it.parent===id; }).sort(function(a,b){ return a.at-b.at; }); }
+function allItems(){
+  var out = [];
+  ROWS.forEach(function(r){ topItems(r).forEach(function(it){ out.push(it); subsOf(it.id).forEach(function(s){ out.push(s); }); }); });
+  return out;
+}
+function rowItems(r){ return allItems().filter(function(it){ return it.row===r; }); }
+
+function status(it){
+  if(it.done) return ["done","Done"];
+  if(!it.due) return ["open","Open"];
+  var diff = days(TODAY, pd(it.due));
+  if(diff < 0) return ["over","Past due"];
+  if(diff === 0) return ["duetoday","Due today"];
+  if(diff <= 7) return ["week","This week"];
+  return ["open","Open"];
+}
+function progress(its){ var d = its.filter(function(i){return i.done;}).length; return {done:d, total:its.length, pct: its.length ? Math.round(d/its.length*100) : 0}; }
+function gateOf(n){ return GATES[n-1]; }
+function short(s){ return s.length > 48 ? s.slice(0,46).replace(/[ ,;:]+\S*$/,"")+"…" : s; }
+function uniq(a){ var o=[]; a.forEach(function(x){ if(o.indexOf(x)<0) o.push(x); }); return o; }
+
+/* ---- talking to the server ---- */
+function setSync(text, err){ var s = document.getElementById("sync"); s.textContent = text; s.className = "sync"+(err?" err":""); }
+function api(method, path, body){
+  return fetch(API+path, {method:method, headers: body ? {"Content-Type":"application/json"} : {}, body: body ? JSON.stringify(body) : undefined, cache:"no-store"})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error || ("HTTP "+r.status)); return j; }); });
+}
+function applyState(j){
+  var next = {}; (j.items||[]).forEach(function(x){ next[x.k] = x.v; });
+  var sig = JSON.stringify(next);
+  var changed = sig !== SIG; SIG = sig; OV = next; return changed;
+}
+function editing(){ var a = document.activeElement; return a && (a.tagName==="INPUT" || a.tagName==="SELECT" || a.tagName==="TEXTAREA") && a.id!=="fQ" && a.id!=="me"; }
+function load(force){
+  return Promise.all([api("GET","/state"), api("GET","/history?limit=40")]).then(function(res){
+    online = true;
+    var changed = applyState(res[0]); HIST = res[1].items || [];
+    setSync("All changes saved");
+    if(changed || force){ if(!editing() || force) refresh(true); }
+    renderHist();
+  }).catch(function(e){ setSync("Can't reach the server, so changes won't save right now", true); if(force) refresh(true); });
+}
+function save(key, value, label){
+  var prev = OV[key];
+  OV[key] = value; SIG = JSON.stringify(OV); refresh(true);
+  setSync("Saving…");
+  return api("PUT", "/state/"+encodeURIComponent(key), {v:value, by:meName()}).then(function(j){
+    OV[key] = j.v; SIG = JSON.stringify(OV);
+    setSync("All changes saved"); return api("GET","/history?limit=40").then(function(h){ HIST = h.items||[]; renderHist(); });
+  }).catch(function(e){
+    if(prev===undefined) delete OV[key]; else OV[key] = prev; SIG = JSON.stringify(OV); refresh(true);
+    setSync("Couldn't save "+(label||"that change")+": "+e.message, true);
+  });
+}
+function patchItem(it, fields){
+  var cur = it.base ? Object.assign({}, OV[it.key] || {}) : Object.assign({}, OV[it.key]);
+  Object.keys(fields).forEach(function(f){ cur[f] = fields[f]; });
+  return save(it.key, cur, '"'+short(it.t)+'"');
+}
+function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function addItem(rowId, parent, text, party, due, name){
+  text = String(text||"").trim().slice(0,300); if(!text) return;
+  var v = {row:rowId, parent:parent||null, text:text, party:party, name:String(name||"").trim().slice(0,60), due:isISO(due)?due:"", done:false, at:Date.now()};
+  return save("s:"+newId(), v, '"'+short(text)+'"');
+}
+
+/* ---- summary ---- */
+function renderSummary(){
+  var left = days(TODAY, pd("2027-06-28")), ALL = allItems();
+  var open = ALL.filter(function(it){ return !it.done; });
+  var over = open.filter(function(it){ return status(it)[0]==="over"; });
+  var soon = open.filter(function(it){ if(!it.due) return false; var n = days(TODAY, pd(it.due)); return n >= 0 && n <= 14; });
+  var dated = {};
+  open.forEach(function(it){ if(it.due && pd(it.due) >= TODAY) (dated[it.due] = dated[it.due] || []).push(it); });
+  var next = Object.keys(dated).sort().slice(0,3);
+  document.getElementById("summary").innerHTML =
+    '<div class="cell"><div class="l">Cut-over</div><div class="v num">28 to 30 Jun 2027</div><div class="s num">'+(left>=0 ? left+' days to go' : 'Started')+'</div></div>'+
+    '<div class="cell gates"><div class="l">Gates</div><div class="gt num">'+
+      GATES.map(function(g){ return '<b>'+esc(g.k)+'</b><span class="w">'+esc(g.what)+'</span><span><b>'+fmt(g.d)+'</b></span>'; }).join("")+'</div></div>'+
+    '<div class="cell"><div class="l">Open actions</div><div class="v num">'+open.length+' of '+ALL.length+'</div><div class="s num">'+(ALL.length-open.length)+' done</div></div>'+
+    '<div class="cell"><div class="l">Past due</div><div class="v num '+(over.length?'bad':'good')+'">'+over.length+'</div>'+
+      (over.length ? '<ul>'+over.slice(0,4).map(function(it){ return '<li><b>'+esc(it.party)+'</b> '+esc(short(it.t))+' · '+fmt(it.due)+'</li>'; }).join("")+(over.length>4?'<li>and '+(over.length-4)+' more</li>':'')+'</ul>' : '<div class="s">None</div>')+'</div>'+
+    '<div class="cell"><div class="l">Next due dates</div>'+
+      (next.length ? '<ul>'+next.map(function(d){ var its = dated[d]; return '<li class="num"><b>'+fmt(d)+'</b> · '+its.length+' action'+(its.length>1?'s':'')+' ('+uniq(its.map(function(it){return it.party;})).join(", ")+')</li>'; }).join("")+'</ul>' : '<div class="s">Nothing dated ahead</div>')+
+      '<div class="s num">'+soon.length+' due in the next 2 weeks</div></div>';
+}
+
+/* ---- board ---- */
+var F = {party:"all", crit:false}, scale = null;
+function visibleRows(){ return ROWS.filter(function(r){ return (F.party==="all" || (F.party==="d" ? (r.p==="d"||r.p==="dc") : r.p===F.party)) && (!F.crit || r.crit); }); }
+function computeScale(){
+  var min = new Date(2026,10,30), max = new Date(2027,6,5), total = days(min,max);
+  var board = document.getElementById("board");
+  var lw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lw")) || 250;
+  var ppd = Math.max(3.6, (board.clientWidth - lw - 2)/total);
+  return {min:min, max:max, ppd:ppd, width:Math.round(total*ppd), lw:lw};
+}
+function x(d){ return days(scale.min, d) * scale.ppd; }
+function bg(){
+  var out = "", d = new Date(scale.min.getFullYear(), scale.min.getMonth()+1, 1);
+  while(d < scale.max){ out += '<div class="grid" style="left:'+x(d)+'px"></div>'; d = new Date(d.getFullYear(), d.getMonth()+1, 1); }
+  GATES.forEach(function(g){ out += '<div class="gline" style="left:'+x(pd(g.d))+'px"></div>'; });
+  if(TODAY>=scale.min && TODAY<=scale.max) out += '<div class="tl-today" style="left:'+x(TODAY)+'px"></div>';
+  return out;
+}
+function renderBoard(){
+  scale = computeScale();
+  var list = visibleRows(), back = bg();
+  var months = "", d = new Date(scale.min.getFullYear(), scale.min.getMonth(), 1);
+  while(d < scale.max){
+    var nx = new Date(d.getFullYear(), d.getMonth()+1, 1), a = d < scale.min ? scale.min : d;
+    if(x(nx)-x(a) > 34) months += '<div class="mcell" style="left:'+x(a)+'px;width:'+(x(nx)-x(a))+'px">'+d.toLocaleDateString("en-GB",{month:"short"})+(d.getMonth()===0||d.getMonth()===11?" "+d.getFullYear():"")+'</div>';
+    d = nx;
+  }
+  var tag = (TODAY>=scale.min && TODAY<=scale.max) ? '<div class="tl-todaytag" style="left:'+x(TODAY)+'px">Today</div>' : '';
+  var html = '<div class="row headrow"><div class="lab">Workstream · start to end</div><div class="track" style="width:'+scale.width+'px">'+months+'</div></div>';
+  if(!list.length) html += '<div class="row"><div class="lab"><span class="m">No rows match these filters.</span></div><div class="track" style="width:'+scale.width+'px">'+back+'</div></div>';
+  list.forEach(function(r){
+    var its = rowItems(r), p = progress(its);
+    var late = its.filter(function(it){ return status(it)[0]==="over"; }).length;
+    var od = pd(r.e) < TODAY && p.done < p.total;
+    var left = x(pd(r.s)), width = Math.max(9, x(pd(r.e)) + scale.ppd - left);
+    var warn = late ? '<span class="warnmark" title="'+late+' action'+(late>1?'s':'')+' past due">⚠</span>' : '';
+    html += '<div class="row">'+
+      '<button class="lab" data-id="'+r.id+'" aria-label="'+esc(r.n)+': open actions"><span class="dot" style="background:'+PCOL[r.p]+'"></span><span class="n'+(r.crit?' crit':'')+'">'+esc(r.n)+'</span>'+warn+'<span class="m num">'+fmt(r.s)+' – '+fmt(r.e)+'</span></button>'+
+      '<div class="track" style="width:'+scale.width+'px">'+back+
+        '<button class="bar'+(od?' over':'')+'" data-id="'+r.id+'" style="left:'+left+'px;width:'+width+'px;background:'+PCOL[r.p]+'" title="'+esc(r.n+" · "+fmt(r.s)+" to "+fmt(r.e)+" · "+p.done+" of "+p.total+" done")+'">'+
+          '<span class="fill" style="width:'+p.pct+'%"></span>'+(width>70 ? '<span class="bl num">'+p.done+'/'+p.total+'</span>' : '')+
+        '</button></div></div>';
+  });
+  var gt = GATES.map(function(g, i){ return '<button class="gtag" data-gate="'+(i+1)+'" style="left:'+x(pd(g.d))+'px" title="'+esc(g.k+": "+g.what+" · "+fmt(g.d))+'">'+esc(g.k)+'</button>'; }).join("");
+  html += '<div class="row footrow"><div class="lab">Gates</div><div class="track" style="width:'+scale.width+'px">'+back+gt+tag+'</div></div>';
+  var inner = document.getElementById("inner");
+  inner.style.width = (scale.lw + scale.width) + "px";
+  inner.innerHTML = html;
+  document.getElementById("bcount").textContent = "Showing "+list.length+" of "+ROWS.length+" rows";
+}
+
+/* ---- side panel ---- */
+var openKey = null, grpBy = "date", hideDone = false, lastFocus = null, addFor = null;
+function openDrawer(key){ if(!openKey) lastFocus = document.activeElement; openKey = key; hideDone = false; addFor = null; renderDrawer(); var c = document.getElementById("dClose"); if(c) c.focus(); }
+function closeDrawer(){ openKey = null; addFor = null; ["ov","dr"].forEach(function(i){ var e = document.getElementById(i); if(e) e.remove(); }); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+function partyTag(w){ return '<span class="party"><i style="background:'+(WCOL[w]||"var(--p-d)")+'"></i>'+esc(w)+'</span>'; }
+function partySel(it){ return '<select data-f="party" data-k="'+esc(it.id)+'" aria-label="Responsible">'+WHO.map(function(w){ return '<option'+(w===it.party?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
+function nameIn(it){ return '<input type="text" data-f="name" data-k="'+esc(it.id)+'" maxlength="60" value="'+esc(it.name)+'" placeholder="Add a name" aria-label="Person responsible">'; }
+function ckBtn(it){ return '<button type="button" class="ck" data-done="'+esc(it.id)+'" role="checkbox" aria-checked="'+(it.done?'true':'false')+'" aria-label="Mark '+esc(it.t)+' as '+(it.done?'not done':'done')+'">'+(it.done?'✓':'')+'</button>'; }
+function addForm(rowId, parent, label){
+  return '<form class="addf" data-row="'+esc(rowId)+'" data-parent="'+esc(parent||"")+'">'+
+    '<input name="t" type="text" maxlength="300" placeholder="'+esc(label)+'" aria-label="'+esc(label)+'" required>'+
+    '<select name="p" aria-label="Responsible">'+WHO.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
+    '<input name="n" type="text" maxlength="60" placeholder="Name (optional)" aria-label="Person responsible" style="width:130px">'+
+    '<input name="d" type="date" aria-label="Due date" min="2026-11-01" max="2028-12-31">'+
+    '<button class="go" type="submit">Add</button></form>';
+}
+function subHtml(s){
+  var st = status(s);
+  return '<div class="si'+(s.done?' done':'')+'">'+ckBtn(s)+'<span class="bd"><span class="nm">'+esc(s.t)+'</span>'+
+    '<span class="sm"><span class="pill '+st[0]+'">'+st[1]+'</span>'+(s.due?'<span class="num">'+fmt(s.due)+'</span>':'')+'</span>'+
+    '<span class="ed">'+partySel(s)+nameIn(s)+'<button class="lnk del" data-del="'+esc(s.id)+'">Delete</button></span></span></div>';
+}
+function itemHtml(it, showRow){
+  var s = status(it), meta = [];
+  meta.push('<span class="pill '+s[0]+'">'+s[1]+'</span>');
+  if(grpBy !== "date") meta.push('<span class="num">'+(it.due ? fmt(it.due) : 'No date')+'</span>');
+  if(it.dt) meta.push('<span>'+esc(it.dt)+'</span>');
+  if(it.note) meta.push('<span>'+esc(it.note)+'</span>');
+  if(!it.base) meta.push('<span class="tag">Added</span>');
+  if(showRow) meta.push('<button class="chip" data-go="'+it.row.id+'" style="padding:1px 8px">'+esc(it.row.n)+'</button>');
+  var subs = subsOf(it.id).filter(function(x){ return !(hideDone && x.done); });
+  return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+
+    '<span class="bd"><span class="nm">'+(it.ref?'<span class="num" style="color:var(--ink-faint);font-weight:500">'+esc(it.ref)+'</span> · ':'')+esc(it.t)+'</span><span class="sm">'+meta.join("")+'</span>'+
+    '<span class="sm" style="color:var(--ink-faint)">Source: '+esc(it.src)+'</span>'+
+    '<span class="ed">'+partySel(it)+nameIn(it)+'<button class="lnk" data-addsub="'+esc(it.id)+'">+ Sub-item</button>'+(it.base?'':'<button class="lnk del" data-del="'+esc(it.id)+'">Delete</button>')+'</span>'+
+    ((subs.length || addFor===it.id) ? '<span class="subs">'+subs.map(subHtml).join("")+(addFor===it.id ? addForm(it.row.id, it.id, "New sub-item") : '')+'</span>' : '')+
+    '</span></div>';
+}
+function groupedHtml(items, showRow){
+  items = items.filter(function(it){ return !(hideDone && it.done); });
+  if(!items.length) return '<div class="none">No actions to show.</div>';
+  var keyOf = grpBy === "date" ? function(it){ return it.due || "~"; } : function(it){ return it.party; };
+  var groups = [], gm = {};
+  items.forEach(function(it){ var k = keyOf(it); if(!(k in gm)){ gm[k] = []; groups.push(k); } gm[k].push(it); });
+  if(grpBy === "date") groups.sort(); else groups.sort(function(a,b){ return WHO.indexOf(a) - WHO.indexOf(b); });
+  return groups.map(function(g){
+    var its = gm[g], done = its.filter(function(i){return i.done;}).length;
+    if(grpBy === "party") its.sort(function(a,b){ return (a.due||"9").localeCompare(b.due||"9"); });
+    var title = grpBy === "date" ? esc(g === "~" ? "No date set" : fmtW(g)) : partyTag(g);
+    return '<div class="grp"><div class="gh"><span>'+title+'</span><span class="num">'+done+' / '+its.length+' done</span></div>'+its.map(function(it){ return itemHtml(it, showRow); }).join("")+'</div>';
+  }).join("");
+}
+function actionsSect(items, showRow, rowId){
+  return '<div class="sect"><h3>Actions</h3><div class="sitools"><span class="seg" role="group" aria-label="Group actions"><button data-grp="date" aria-pressed="'+(grpBy==="date")+'">By date</button><button data-grp="party" aria-pressed="'+(grpBy==="party")+'">By responsible party</button></span>'+
+    '<label for="dHide"><input type="checkbox" id="dHide"'+(hideDone?' checked':'')+'> Hide done</label></div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div>'+
+    (rowId ? '<div class="grp"><div class="gh"><span>Add an action to this row</span></div>'+addForm(rowId, null, "New action")+'</div>' : '')+'</div>';
+}
+function drawerClick(e){
+  var t = e.target.closest && e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-done")){ var it = item(t.getAttribute("data-done")); if(it) patchItem(it, {done: !it.done}); return; }
+  if(t.hasAttribute("data-go")){ openDrawer(t.getAttribute("data-go")); return; }
+  if(t.hasAttribute("data-grp")){ grpBy = t.getAttribute("data-grp"); refresh(true); return; }
+  if(t.hasAttribute("data-addsub")){ var id = t.getAttribute("data-addsub"); addFor = addFor===id ? null : id; refresh(true); var f = document.querySelector('#dr form[data-parent="'+id+'"] input[name=t]'); if(f) f.focus(); return; }
+  if(t.hasAttribute("data-del")){ var d = item(t.getAttribute("data-del")); if(!d) return;
+    if(typeof confirm==="function" && !confirm('Delete "'+short(d.t)+'"? You can undo it from Recent changes.')) return;
+    var v = Object.assign({}, OV[d.key], {deleted:true}); save(d.key, v, '"'+short(d.t)+'"'); return; }
+  if(t.id === "dClose") closeDrawer();
+}
+function fieldChange(e){
+  var el = e.target, f = el.getAttribute && el.getAttribute("data-f"); if(!f) return;
+  var it = item(el.getAttribute("data-k")); if(!it) return;
+  var val = f==="name" ? String(el.value||"").trim().slice(0,60) : el.value;
+  if(it[f] === val) return;
+  var fields = {}; fields[f] = val; patchItem(it, fields);
+}
+function formSubmit(e){
+  var fm = e.target; if(!fm.classList || !fm.classList.contains("addf")) return;
+  e.preventDefault();
+  var parent = fm.getAttribute("data-parent") || null;
+  var v = [fm.getAttribute("data-row"), parent, fm.elements.t.value, fm.elements.p.value, fm.elements.d.value, fm.elements.n.value];
+  if(!String(v[2]).trim()) return;
+  fm.reset(); if(parent) addFor = null;
+  addItem(v[0], v[1], v[2], v[3], v[4], v[5]);
+}
+function renderDrawer(){
+  if(!openKey) return;
+  var ov = document.getElementById("ov");
+  if(!ov){ ov = document.createElement("div"); ov.id="ov"; ov.className="overlay"; ov.addEventListener("click", closeDrawer); document.body.appendChild(ov); }
+  var dr = document.getElementById("dr");
+  if(!dr){
+    dr = document.createElement("div"); dr.id="dr"; dr.className="drawer"; dr.setAttribute("role","dialog"); dr.setAttribute("aria-modal","true"); document.body.appendChild(dr);
+    dr.addEventListener("click", drawerClick);
+    dr.addEventListener("change", function(e){ if(e.target.id === "dHide"){ hideDone = e.target.checked; refresh(true); } else fieldChange(e); });
+    dr.addEventListener("submit", formSubmit);
+  }
+  var body, title;
+  if(openKey.indexOf("gate:") === 0){
+    var n = +openKey.slice(5), g = gateOf(n), prev = n > 1 ? gateOf(n-1) : null;
+    var rows = ROWS.filter(function(r){ return r.g === n; });
+    var items = []; rows.forEach(function(r){ topItems(r).forEach(function(i){ items.push(i); }); });
+    var all = allItems().filter(function(i){ return i.row.g === n; }), dn = all.filter(function(i){return i.done;}).length;
+    title = g.k + ": " + g.what;
+    body =
+      '<dl class="kv num"><dt>Date</dt><dd><b>'+fmtW(g.d)+'</b></dd>'+(prev?'<dt>After</dt><dd>'+esc(prev.k)+' on '+fmt(prev.d)+'</dd>':'')+'</dl>'+
+      '<div class="sect"><h3>Progress</h3><div class="prog"><i style="width:'+(all.length?Math.round(dn/all.length*100):0)+'%"></i></div><div class="meta num">'+dn+' of '+all.length+' actions done across '+rows.length+' rows</div></div>'+
+      '<div class="sect"><h3>Rows leading to this gate</h3><div class="chips">'+rows.map(function(r){ return '<button class="chip" data-go="'+r.id+'"><span class="party"><i style="background:'+PCOL[r.p]+'"></i></span>'+esc(r.n)+'</button>'; }).join("")+'</div></div>'+
+      actionsSect(items, true, null);
+  } else {
+    var r = BY[openKey]; if(!r) return;
+    var its = rowItems(r), p = progress(its), g2 = gateOf(r.g);
+    var late = its.filter(function(it){ return status(it)[0]==="over"; });
+    title = r.n;
+    body =
+      '<div class="meta"><span class="ppill" style="background:'+PCOL[r.p]+'">'+esc(PARTY[r.p])+'</span>'+(r.crit?'<span class="pill ask">On the critical path</span>':'')+'</div>'+
+      '<dl class="kv num"><dt>Planned</dt><dd><b>'+fmt(r.s,1)+' to '+fmt(r.e,1)+'</b> · '+(Math.round((days(pd(r.s),pd(r.e))+1)/7*10)/10)+' weeks</dd>'+
+        '<dt>Leads to</dt><dd><button class="chip" data-go="gate:'+r.g+'" style="padding:1px 8px">'+esc(g2.k)+' · '+fmt(g2.d)+'</button></dd></dl>'+
+      (late.length ? '<div class="alert bad"><b>'+late.length+' action'+(late.length>1?'s':'')+' past due</b>'+late.map(function(it){ return '<span>'+esc(short(it.t))+' was due '+fmt(it.due)+'.</span>'; }).join("")+'</div>' : '')+
+      '<div class="sect"><h3>Progress</h3><div class="prog"><i style="width:'+p.pct+'%"></i></div><div class="meta num">'+p.done+' of '+p.total+' actions done</div></div>'+
+      actionsSect(topItems(r), false, r.id);
+  }
+  dr.setAttribute("aria-label", title);
+  // keep typed text in open add forms across re-renders
+  var keep = {}; Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")] = [fm.elements.t.value, fm.elements.p.value, fm.elements.n.value, fm.elements.d.value]; });
+  dr.innerHTML = '<div class="dh"><h2>'+esc(title)+'</h2><button class="x" id="dClose" aria-label="Close">✕</button></div><div class="db">'+body+'</div>';
+  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ var k = keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")]; if(k){ fm.elements.t.value=k[0]; fm.elements.p.value=k[1]; fm.elements.n.value=k[2]; fm.elements.d.value=k[3]; } });
+}
+function refresh(keepScroll){
+  var db = document.querySelector("#dr .db"), st = db ? db.scrollTop : 0;
+  renderDrawer(); renderSummary(); renderBoard(); renderList(); renderNames();
+  if(keepScroll){ db = document.querySelector("#dr .db"); if(db) db.scrollTop = st; }
+}
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && openKey) closeDrawer(); });
+
+/* ---- all actions list ---- */
+var L = {who:"All", name:"", st:"all", gate:"all", q:""};
+function renderNames(){
+  var sel = document.getElementById("fName"), names = uniq(allItems().map(function(i){ return i.name; }).filter(Boolean)).sort();
+  if(L.name && names.indexOf(L.name)<0) names.push(L.name);
+  sel.innerHTML = '<option value="">Anyone</option>'+names.map(function(n){ return '<option'+(n===L.name?' selected':'')+'>'+esc(n)+'</option>'; }).join("");
+}
+function renderList(){
+  var q = L.q.trim().toLowerCase();
+  var its = allItems().filter(function(it){
+    if(L.who!=="All" && it.party!==L.who) return false;
+    if(L.name && it.name!==L.name) return false;
+    if(L.gate!=="all" && String(it.row.g)!==L.gate) return false;
+    var s = status(it)[0];
+    if(L.st==="over" && s!=="over") return false;
+    if(L.st==="open" && it.done) return false;
+    if(L.st==="done" && !it.done) return false;
+    if(L.st==="soon"){ if(it.done || !it.due) return false; var n = days(TODAY, pd(it.due)); if(n<0 || n>14) return false; }
+    if(q && [it.ref,it.t,it.note,it.dt,it.party,it.name,it.row.n].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  }).sort(function(a,b){ return (a.due||"9999").localeCompare(b.due||"9999") || a.row.i - b.row.i; });
+  var html = '<table><thead><tr><th aria-label="Done"></th><th>Action</th><th>Due</th><th>Responsible</th><th>Timeline row</th><th>Status</th></tr></thead><tbody>', mon = "";
+  its.forEach(function(it){
+    var s = status(it), m = it.due ? pd(it.due).toLocaleDateString("en-GB",{month:"long",year:"numeric"}) : "No date set";
+    if(m !== mon){ mon = m; html += '<tr class="mh"><td colspan="6">'+esc(m)+'</td></tr>'; }
+    var par = it.parent ? item(it.parent) : null;
+    html += '<tr class="ar" data-id="'+it.row.id+'" tabindex="0"><td class="c-ck">'+ckBtn(it)+'</td><td class="c-act">'+(it.ref?'<span class="ref">'+esc(it.ref)+'</span> · ':'')+(par?'↳ ':'')+esc(it.t)+
+      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span></td>'+
+      '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td><td>'+partyTag(it.party)+(it.name?'<br><span class="namechip">'+esc(it.name)+'</span>':'')+'</td><td class="rowname">'+esc(it.row.n)+'</td><td><span class="pill '+s[0]+'">'+s[1]+'</span></td></tr>';
+  });
+  if(!its.length) html += '<tr><td colspan="6" class="none">No actions match these filters.</td></tr>';
+  document.getElementById("list").innerHTML = html + '</tbody></table>';
+  document.getElementById("acount").textContent = "Showing "+its.length+" of "+allItems().length+" actions";
+}
+
+/* ---- change log ---- */
+function labelFor(k, v){
+  var id = k.slice(2);
+  if(k.indexOf("a:")===0){ return BASE[id] ? BASE[id].t : id; }
+  return v && v.text ? v.text : "an added item";
+}
+function describe(h){
+  var o = h.old ? safeParse(h.old) : null, n = h.new ? safeParse(h.new) : null;
+  var name = '"'+short(labelFor(h.k, n||o))+'"', parts = [];
+  if(h.k.indexOf("s:")===0){
+    if(!o && n) return "Added "+name+(n.parent?" as a sub-item":"");
+    if(n && n.deleted && !(o && o.deleted)) return "Deleted "+name;
+    if(o && o.deleted && !(n && n.deleted)) return "Restored "+name;
+    if(o && !n) return "Removed "+name;
+  }
+  o = o || {}; n = n || {};
+  if(!!o.done !== !!n.done) parts.push(n.done ? "marked done" : "marked not done");
+  if((o.party||"") !== (n.party||"") && n.party) parts.push("responsible set to "+n.party);
+  if((o.name||"") !== (n.name||"")) parts.push(n.name ? "name set to "+n.name : "name cleared");
+  if((o.text||"") !== (n.text||"") && o.text) parts.push("text changed");
+  return name+": "+(parts.join(", ") || "updated");
+}
+function safeParse(s){ try { return JSON.parse(s); } catch(e){ return null; } }
+function renderHist(){
+  var el = document.getElementById("hist");
+  if(!HIST.length){ el.innerHTML = '<div class="h"><span class="d none">'+(online ? 'No changes yet.' : 'The change log loads when the server can be reached.')+'</span></div>'; return; }
+  el.innerHTML = HIST.map(function(h){
+    var when = new Date(h.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    return '<div class="h"><span class="w num">'+esc(when)+(h.who?'<br>'+esc(h.who):'')+'</span><span class="d">'+esc(describe(h))+'</span><button class="lnk" data-undo="'+h.id+'">Undo</button></div>';
+  }).join("");
+}
+document.getElementById("hist").addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("button[data-undo]"); if(!b) return;
+  setSync("Undoing…");
+  api("POST","/undo",{id:+b.getAttribute("data-undo"), by:meName()}).then(function(){ return load(true); }).catch(function(err){ setSync("Couldn't undo: "+err.message, true); });
+});
+
+/* ---- controls ---- */
+function init(){
+  var me = document.getElementById("me"); me.value = meName();
+  me.addEventListener("change", function(){ try { localStorage.setItem("netbet-me", me.value.trim().slice(0,40)); } catch(e){} });
+  var fp = document.getElementById("fParty");
+  fp.innerHTML = [["all","All"],["d","Digitain"],["n","Netbet"],["t","Third parties"]].map(function(o){ return '<button data-p="'+o[0]+'" aria-pressed="'+(o[0]==="all")+'">'+o[1]+'</button>'; }).join("");
+  fp.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; F.party = b.getAttribute("data-p"); fp.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b); }); renderBoard(); });
+  document.getElementById("fCrit").addEventListener("change", function(e){ F.crit = e.target.checked; renderBoard(); });
+  document.getElementById("legend").innerHTML = Object.keys(PARTY).map(function(k){ return '<span><i style="background:'+PCOL[k]+'"></i>'+esc(PARTY[k])+'</span>'; }).join("")+
+    '<span><i style="background:transparent;border-left:1.5px dashed var(--gate);border-radius:0;width:2px;height:12px"></i>Gate</span>'+
+    '<span><i style="background:var(--danger);width:2px;border-radius:0;height:12px"></i>Today</span>'+
+    '<span>Bold names are the critical path · bar shading shows actions done</span>';
+  document.getElementById("inner").addEventListener("click", function(e){
+    var t = e.target.closest("[data-id],[data-gate]"); if(!t) return;
+    openDrawer(t.hasAttribute("data-gate") ? "gate:"+t.getAttribute("data-gate") : t.getAttribute("data-id"));
+  });
+  var fw = document.getElementById("fWho");
+  fw.innerHTML = ["All"].concat(WHO).map(function(w){ return '<button data-w="'+esc(w)+'" aria-pressed="'+(w==="All")+'">'+esc(w)+'</button>'; }).join("");
+  fw.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; L.who = b.getAttribute("data-w"); fw.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b); }); renderList(); });
+  document.getElementById("fName").addEventListener("change", function(e){ L.name = e.target.value; renderList(); });
+  var fg = document.getElementById("fGate");
+  fg.innerHTML = '<option value="all">All</option>' + GATES.map(function(g,i){ return '<option value="'+(i+1)+'">'+esc(g.k)+' · '+fmt(g.d)+'</option>'; }).join("");
+  fg.addEventListener("change", function(){ L.gate = fg.value; renderList(); });
+  document.getElementById("fSt").addEventListener("change", function(e){ L.st = e.target.value; renderList(); });
+  document.getElementById("fQ").addEventListener("input", function(e){ L.q = e.target.value; renderList(); });
+  var list = document.getElementById("list");
+  list.addEventListener("click", function(e){
+    var ck = e.target.closest("button[data-done]");
+    if(ck){ var it = item(ck.getAttribute("data-done")); if(it) patchItem(it, {done:!it.done}); return; }
+    var t = e.target.closest("tr[data-id]"); if(t) openDrawer(t.getAttribute("data-id"));
+  });
+  list.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.tagName==="TR"){ var t = e.target.closest("tr[data-id]"); if(t) openDrawer(t.getAttribute("data-id")); } });
+}
+function scrollToToday(){
+  var b = document.getElementById("board");
+  if(b.scrollWidth > b.clientWidth + 4) b.scrollLeft = Math.max(0, x(TODAY) - 40);
+}
+var rt = null;
+window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(renderBoard, 120); });
+init(); refresh(); scrollToToday(); renderHist();
+load(true);
+setInterval(function(){ if(!document.hidden) load(false); }, 30000);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) load(false); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(renderBoard);
+})();
 </script>
-</body>
-</html>
+</body></html>
