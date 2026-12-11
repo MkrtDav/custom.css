@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-11.2 -->
+<!-- page version 2026-12-11.3 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -349,15 +349,15 @@ function item(id){ // a base action or an added item, merged with saved changes
            party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null}; }
   var v = OV["s:"+id]; if(!v || v.deleted || !BY[v.row]) return null;
   return {id:id, key:"s:"+id, base:false, row:BY[v.row], ref:"", t:v.text||"", due:isISO(v.due)?v.due:"", dt:"", note:"", src:"Added on this page",
-          party: WHO.indexOf(v.party)>=0 ? v.party : "Digitain", name: v.name || "", done: !!v.done, parent: v.parent || null, at:v.at||0};
+          party: WHO.indexOf(v.party)>=0 ? v.party : "Digitain", name: v.name || "", done: !!v.done, parent: null, at:v.at||0}; // older saved sub-items of actions show at row level
 }
 function added(){ return Object.keys(OV).filter(function(k){ return k.indexOf("s:")===0; }).map(function(k){ return item(k.slice(2)); }).filter(Boolean); }
 function topItems(r){ // actions shown in a row, in plan order, then added ones
   var out = r.a.map(function(a){ return item(a.id); });
-  added().forEach(function(it){ if(it.row===r && !it.parent) out.push(it); });
+  added().forEach(function(it){ if(it.row===r) out.push(it); });
   return out;
 }
-function subsOf(id){ return added().filter(function(it){ return it.parent===id; }).sort(function(a,b){ return a.at-b.at; }); }
+function subsOf(id){ return []; } // sub-items sit directly under a row, not under an action
 function allItems(){
   var out = [];
   ROWS.forEach(function(r){ topItems(r).forEach(function(it){ out.push(it); subsOf(it.id).forEach(function(s){ out.push(s); }); }); });
@@ -595,14 +595,12 @@ function itemHtml(it, showRow){
   if(grpBy !== "date") meta.push('<span class="num">'+(it.due ? fmt(it.due) : 'No date')+'</span>');
   if(it.dt) meta.push('<span>'+esc(it.dt)+'</span>');
   if(it.note) meta.push('<span>'+esc(it.note)+'</span>');
-  if(!it.base) meta.push('<span class="tag">Added</span>');
+  if(!it.base) meta.push('<span class="tag">Sub-item</span>');
   if(showRow) meta.push('<button class="chip" data-go="'+it.row.id+'" style="padding:1px 8px">'+esc(it.row.n)+'</button>');
-  var subs = subsOf(it.id).filter(function(x){ return !(hideDone && x.done); });
   return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+
     '<span class="bd"><span class="nm">'+(it.ref?'<span class="num" style="color:var(--ink-faint);font-weight:500">'+esc(it.ref)+'</span> · ':'')+esc(it.t)+'</span><span class="sm">'+meta.join("")+'</span>'+
     '<span class="sm" style="color:var(--ink-faint)">Source: '+esc(it.src)+'</span>'+
-    '<span class="ed">'+partySel(it)+nameIn(it)+'<button class="lnk" data-addsub="'+esc(it.id)+'">+ Sub-item</button>'+(it.base?'':'<button class="lnk del" data-del="'+esc(it.id)+'">Delete</button>')+'</span>'+
-    ((subs.length || addFor===it.id) ? '<span class="subs">'+subs.map(subHtml).join("")+(addFor===it.id ? addForm(it.row.id, it.id, "New sub-item") : '')+'</span>' : '')+
+    '<span class="ed">'+partySel(it)+nameIn(it)+''+(it.base?'':'<button class="lnk del" data-del="'+esc(it.id)+'">Delete</button>')+'</span>'+
     '</span></div>';
 }
 function groupedHtml(items, showRow){
@@ -622,8 +620,8 @@ function groupedHtml(items, showRow){
 function actionsSect(items, showRow, rowId){
   return '<div class="sect"><h3>Actions</h3><div class="sitools"><span class="seg" role="group" aria-label="Group actions"><button data-grp="date" aria-pressed="'+(grpBy==="date")+'">By date</button><button data-grp="party" aria-pressed="'+(grpBy==="party")+'">By responsible party</button></span>'+
     '<label for="dHide"><input type="checkbox" id="dHide"'+(hideDone?' checked':'')+'> Hide done</label></div>'+
-    '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div>'+
-    (rowId ? '<div class="grp"><div class="gh"><span>Add an action to this row</span></div>'+addForm(rowId, null, "New action")+'</div>' : '')+'</div>';
+    (rowId ? '<div class="grp" style="margin-bottom:8px"><div class="gh"><span>Add a sub-item to '+esc(BY[rowId].n)+'</span></div>'+addForm(rowId, null, "New sub-item")+'</div>' : '')+
+    '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div></div>';
 }
 function drawerClick(e){
   var t = e.target.closest && e.target.closest("button"); if(!t) return;
@@ -746,7 +744,7 @@ function describe(h){
   var o = h.old ? safeParse(h.old) : null, n = h.new ? safeParse(h.new) : null;
   var name = '"'+short(labelFor(h.k, n||o))+'"', parts = [];
   if(h.k.indexOf("s:")===0){
-    if(!o && n) return "Added "+name+(n.parent?" as a sub-item":"");
+    if(!o && n) return "Added "+name+(BY[n.row]?" to "+BY[n.row].n:"");
     if(n && n.deleted && !(o && o.deleted)) return "Deleted "+name;
     if(o && o.deleted && !(n && n.deleted)) return "Restored "+name;
     if(o && !n) return "Removed "+name;
@@ -767,7 +765,7 @@ function orphans(){
     if(k.indexOf("a:")===0) return !BASE[id];
     if(!v || v.deleted) return false;
     if(!BY[v.row]) return true;
-    return !!v.parent && !BASE[v.parent] && !(OV["s:"+v.parent] && !OV["s:"+v.parent].deleted && BY[OV["s:"+v.parent].row]);
+    return false;
   }).map(function(k){ var v = OV[k] || {}, bits = [];
     if(v.party) bits.push(v.party); if(v.name) bits.push(v.name); if(v.done) bits.push("done");
     return {label: labelFor(k, v), info: bits.join(", ")}; });
