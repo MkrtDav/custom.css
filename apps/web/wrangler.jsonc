@@ -15,6 +15,7 @@
     { "pattern": "dev.italy.stakeholders.cc", "custom_domain": true },
     { "pattern": "bethubcasino.stakeholders.cc", "custom_domain": true },
     { "pattern": "bethubsport.stakeholders.cc", "custom_domain": true },
-    { "pattern": "bethub.stakeholders.cc", "custom_domain": true }
+    { "pattern": "bethub.stakeholders.cc", "custom_domain": true },
+    { "pattern": "netbet.stakeholders.cc", "custom_domain": true }
   ]
 }

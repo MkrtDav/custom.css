@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetBet Italy migration timeline</title>
+<meta name="claude:search" content="A project timeline for migrating an Italian online gaming operation to a new platform under the national regulator's certification. A Gantt-style chart shows phases, gates, test weeks and cut-over, followed by workstreams with every action, owner, due date and status. Filter actions by owner or search them. Similar to a project plan, roadmap or delivery tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal delivery plan read by a programme lead and shown in meetings
+   IDEA a Swiss railway timetable: one strict line of time, stations as gates, departures as dated actions
+   PICTURE the full-width timeline of phases from Dec 2026 to Jun 2027, with today and both plans' gates marked
+   COLOUR white ground, black ink, signal red for gates and overdue, one grey for quiet bars
+   TYPE Archivo expanded 800 for title and numerals, Archivo for text
+   LAYOUT title and key dates in a ruled row, chart full width beneath; workstreams stack as sections with action tables; phone stacks rows */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f2f2f2,#1b1b1b);--red:light-dark(#e4002b,#ff4d6a);--bar:light-dark(#2b2b2b,#d6d6d6);--bar2:light-dark(#9a9a9a,#6f6f6f);--amber:light-dark(#9a5b00,#f0b14a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(32px,5vw,50px);margin:0 0 10px;text-wrap:balance;border-top:6px solid var(--ink);padding-top:14px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.lede{max-width:70ch;margin:0;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 0}
+.keys div{padding:12px 14px 12px 0;border-right:1px solid var(--line)}
+.keys div:last-child{border-right:0}
+.keys .num{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.keys span{display:block;font-size:13px;color:var(--mute)}
+.keys .tgt{font-size:13px;color:var(--mute);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:18px 0 8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.gantt{position:relative;border-top:2px solid var(--ink);margin-top:6px}
+.months{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);font-size:13px;color:var(--mute)}
+.mrow{position:relative;height:26px}
+.mrow b{position:absolute;top:5px;font-weight:500;white-space:nowrap;padding-left:4px;border-left:1px solid var(--line)}
+.grow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:34px}
+.grow .lab{font-size:14px;padding:6px 10px 6px 0;line-height:1.25}
+.grow .lab small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:34px}
+.bar{position:absolute;top:10px;height:14px;background:var(--bar)}
+.bar.q{background:var(--bar2)}
+.bar.r{background:var(--red)}
+.dia{position:absolute;top:10px;width:14px;height:14px;transform:translateX(-7px) rotate(45deg);background:var(--red)}
+.dia.t{background:transparent;border:2px solid var(--red)}
+.vline{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--red);pointer-events:none}
+.vline span{position:absolute;top:-22px;left:4px;font-size:13px;color:var(--red);white-space:nowrap;font-weight:600}
+.gl{position:absolute;inset:0 0 0 15em;pointer-events:none}
+.gl i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.6}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.tools button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools button:focus-visible,.tools input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools input{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);flex:1 1 14em}
+.count{font-size:13px;color:var(--mute);width:100%}
+.ws{border-top:2px solid var(--ink);padding-top:16px;margin-top:30px}
+.ws>p{margin:0 0 10px;max-width:75ch;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
+td.id{white-space:nowrap;font-weight:600;width:4.5em}
+td.due{white-space:nowrap;width:8.5em}
+td.own{width:10em}
+td.st{width:7.5em}
+td .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.pill{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.pill.over{color:var(--red);font-weight:600}
+.pill.today{color:var(--bg);background:var(--red);border-color:var(--red)}
+.pill.week{color:var(--amber)}
+.pill.open{color:var(--mute)}
+.pill.ask{color:var(--ink)}
+.pill.done{color:var(--mute);text-decoration:line-through}
+.conf{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 28px}
+.conf li{border-top:1px solid var(--line);padding:12px 0}
+.conf b{display:block}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){
+.months,.grow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}
+.gl{left:8.5em}
+.grow .lab{font-size:13px}
+.grow .lab small{display:none}
+.vline span{font-size:12px}
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;width:auto}
+.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}
+.stack td.what{display:block}
+.stack td.what::before{display:none}
+.stack td:empty{display:none}
+.tools{position:static}
+}
+@media(prefers-reduced-motion:no-preference){.bar,.dia{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>NetBet Italy on Digitain: plan to cut-over on 28–30 June 2027</h1>
+<p class="lede">The dates below are the Partner commitment plan shared with NetBet on 9 December. Digitain's internal target, two months earlier, is marked as outlined diamonds. Every action under each workstream comes from Diego's readiness plan v1.1 or from the 17 open points in the NetBet migration email of 6 December.</p>
+<p class="note">Internal working page. Statuses reflect what the sources show on 11 December 2026: an item stays open until someone confirms it.</p>
+<div class="keys" id="keys"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="legend"><span><i style="background:var(--bar)"></i>Digitain work</span><span><i style="background:var(--bar2)"></i>Partner, provider or regulator work</span><span><i style="background:var(--red)"></i>ADM checks and cut-over</span><span><i style="background:var(--red);transform:rotate(45deg) scale(.8)"></i>Gate, Partner plan</span><span><i style="border:2px solid var(--red);transform:rotate(45deg) scale(.8)"></i>Same gate, Digitain target</span></div>
+<div class="gantt" id="gantt"></div>
+<p class="note">Week 0 is 30 November 2026. The week of 28 December is not counted in the plan.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Actions by workstream</h2>
+<p class="lede">Each workstream lists what has to happen, who owns it and the latest date the plan allows. Points from the NetBet email are tagged with their number.</p>
+<div class="tools" role="toolbar" aria-label="Filter actions">
+<span id="fbtn"></span>
+<input id="q" type="search" placeholder="Search actions, e.g. Sumsub, PSQF, VPN" aria-label="Search actions">
+<span class="count" id="count"></span>
+</div>
+<div id="ws"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Where the plan and the email disagree</h2>
+<ul class="conf" id="conf"></ul>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Sources: Netbet Italy readiness plan for ADM protocol tests and GLI certification v1.1 (Diego Mendez, 9 Dec 2026); Netbet Italy Partner commitment plan (9 Dec 2026); email "NetBet | Migration Digitain" (open points sent 6 Dec, chased 8 Dec); Teams messages from Diego, 8 to 11 Dec.</div></footer>
+
+<script>
+{
+const D=(s)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const T0=D('2026-11-30'),T1=D('2027-07-05'),TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const pct=(s)=>Math.max(0,Math.min(100,(D(s)-T0)/(T1-T0)*100));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=(s)=>{const d=D(s);return d.getDate()+' '+MON[d.getMonth()]};
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const keys=[
+['Gate 1','31 Mar','Code freeze','26 Feb'],
+['Gate 2','14 May','Sogei test weeks passed','26 Mar'],
+['Gate 3','4 Jun','ADM certificate','16 Apr'],
+['ADM check','7–25 Jun','Check, fixes, second check','19–23 Apr'],
+['Cut-over','28–30 Jun','Pause authorised by ADM','26–30 Apr']];
+document.getElementById('keys').innerHTML=keys.map(k=>`<div><span>${k[0]}</span><b class="num">${k[1]}</b><span>${k[2]}</span><span class="tgt">Digitain target ${k[3]}</span></div>`).join('');
+
+/* type: d = Digitain, q = partner/provider/regulator, r = ADM/cut-over */
+const rows=[
+['Requirements and prerequisites','Netbet, Diego, Davit','2026-12-07','2026-12-18','q'],
+['Business requirements closed','Netbet; AML by 26 Feb','2026-12-18','2027-01-08','q'],
+['Sogei environment, VPN, certificates','Netbet with Sogei','2026-12-11','2027-01-08','q'],
+['Builds: PACG and PGDA','10 weeks','2026-12-21','2027-03-05','d'],
+['Builds: PSQF','11 weeks','2026-12-21','2027-03-12','d'],
+['Provider data','First pack 29 Jan, full 19 May','2027-01-29','2027-05-19','q'],
+['Self-tests and final test week','Diego signs off 26 Mar','2027-03-08','2027-03-31','d'],
+['GLI certification','7 weeks','2027-04-01','2027-05-21','q'],
+['Third-party integrations','Sumsub, Namirial, Greco, Fullstory','2027-04-01','2027-05-14','d'],
+['Sogei test weeks','PACG, PGDA+PSV, PSQF, re-run','2027-04-19','2027-05-14','q'],
+['ADM certificate','After GLI outcome','2027-05-24','2027-06-04','q'],
+['ADM check in production','Check, fixes, second check','2027-06-07','2027-06-25','r'],
+['Cut-over','Exalogic migration dependency','2027-06-28','2027-06-30','r']];
+const gates=[['Gate 1','2027-03-31','2027-02-26'],['Gate 2','2027-05-14','2027-03-26'],['Gate 3','2027-06-04','2027-04-16'],['Cut-over','2027-06-28','2027-04-26']];
+const sub=[['2027-04-19','2027-04-23','PACG'],['2027-04-26','2027-04-30','PGDA+PSV'],['2027-05-03','2027-05-07','PSQF'],['2027-05-10','2027-05-14','Re-run']];
+
+const g=document.getElementById('gantt');
+let months=[];for(let d=new Date(2026,11,1);d<T1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const s=d.getFullYear()+'-'+(d.getMonth()+1)+'-1';months.push([s,MON[d.getMonth()]+(d.getMonth()===0||months.length===0?' '+String(d.getFullYear()).slice(2):'')])}
+let h=`<div class="gl">${months.map(m=>`<i style="left:${pct(m[0])}%"></i>`).join('')}</div>`;
+h+=`<div class="months"><div></div><div class="mrow">${months.map(m=>`<b style="left:${pct(m[0])}%">${m[1]}</b>`).join('')}</div></div>`;
+h+=rows.map(r=>{
+ let inner=`<div class="bar ${r[4]==='d'?'':r[4]}" style="left:${pct(r[2])}%;width:${Math.max(.8,pct(r[3])-pct(r[2]))}%" title="${esc(r[0])}: ${fmt(r[2])} to ${fmt(r[3])}"></div>`;
+ if(r[0]==='Sogei test weeks')inner=sub.map((s,i)=>`<div class="bar q" style="left:${pct(s[0])}%;width:${pct(s[1])-pct(s[0])}%;opacity:${i===3?.55:1}" title="${s[2]}: ${fmt(s[0])} to ${fmt(s[1])}"></div>`).join('');
+ return `<div class="grow"><div class="lab">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="track">${inner}</div></div>`}).join('');
+h+=`<div class="grow"><div class="lab">Gates<small>Filled: Partner plan. Outlined: Digitain target</small></div><div class="track">${gates.map(x=>`<div class="dia" style="left:${pct(x[1])}%" title="${x[0]} Partner plan ${fmt(x[1])}"></div><div class="dia t" style="left:${pct(x[2])}%" title="${x[0]} Digitain target ${fmt(x[2])}"></div>`).join('')}</div></div>`;
+g.innerHTML=h;
+const tp=(TODAY-T0)/(T1-T0)*100;
+if(tp>0&&tp<100){const v=document.createElement('div');v.className='vline';v.style.left=`calc(var(--labw,15em) + (100% - var(--labw,15em)) * ${tp/100})`;v.innerHTML='<span>Today</span>';g.appendChild(v)}
+const setLab=()=>g.style.setProperty('--labw',innerWidth<=600?'8.5em':'15em');setLab();addEventListener('resize',setLab);
+
+/* actions: [id, what, owner group, owner text, due (ISO or ''), dueText, source, status override] */
+const W=[
+{t:'ADM and Sogei access',p:'Without the Sogei test environment no protocol test can start. NetBet files the requests; Digitain supplies the content and the infrastructure details.',a:[
+['C1','ADM certification request drafted and filed','Netbet','Netbet; content from Diego','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C1'],
+['C2','Request the Sogei test environment for concession 16021','Netbet','Netbet','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C2; email point 1, chased 8 Dec'],
+['C3','VPN form for the Sogei connection','Netbet','Netbet with Digitain infrastructure','2026-12-11','Target 4 Dec, latest 11 Dec','Readiness plan C3; VPN data sheet sent by Diego 4 Dec'],
+['Pt 2','Download XSD, WSDL and WS-Security files for PACG, PGDA and PSQF from the ADM portal','Netbet','Netbet','','No date in the plan','Email point 2'],
+['C4','Test environment linked, with certificates','Sogei','Sogei, Digitain IT','2027-01-08','Partner plan 8 Jan (target 18 Dec)','Readiness plan C4'],
+['C10–12','Client identity in header, concession code in keep-alive, Sogei test hash, component types (PACG 6, PGDA 1), settable clock','Digitain','Digitain IT','2027-02-01','Partner plan 1 Feb (target 18 Jan)','Readiness plan C10 to C12'],
+['C13','Test accounts pacg01, pacg02, pacg03','Digitain','Digitain builds; Netbet gives VAT and tax-code digits','2027-01-18','18 Jan','Readiness plan C13'],
+['Sogei','Start each Sogei test week in Verifica colloqui','Netbet','Netbet','2027-04-19','From 19 Apr','Partner commitment plan']]},
+{t:'Scope and business requirements',p:'Open scope questions feed the requirement deadlines: 18 December for scope, 8 January for business requirements, 26 February for AML.',a:[
+['C6','Launch scope: optional PSQF points (3, 12, 13, 14, 15, 16, 19, 20, 24) and payment methods','Netbet','Netbet','2026-12-18','Partner plan 18 Dec (target 11 Dec)','Readiness plan C6'],
+['C7','Write test-point blocks into the Jira tickets','Diego','Diego','2026-12-18','7 to 18 Dec','Readiness plan C7'],
+['Gap','Add the 12 PACG messages missing from Jira (6.11, 6.13, 6.15, 6.20, 6.21, 6.22, 6.24, 6.26, 6.27, 6.28, 6.30, 6.31)','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
+['Gap','Add PSQF test scenarios: points 4 to 9 need additional-info markets; football and F1 in the test offer','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
+['Gap','Add PGDA messages 880, 400, 810, 800/570/575, 500/580/590 and live dealer items (table lists, ADM codes, round data, hashes)','Diego','Diego, Davit','2026-12-18','With C7','Readiness plan, Jira gaps'],
+['C15','Business requirements closed and written into tickets','Netbet','Netbet; Diego and Davit write them','2027-01-08','18 Dec; 8 Jan; AML 26 Feb','Readiness plan C15'],
+['Pt 4','List of ADM-approved sports, competitions and markets','Netbet','Netbet','2027-01-08','Feeds C15','Email point 4'],
+['Pt 5','Fixed-odds horse racing offer: answer is out of scope, since horse racing (PSIP) was closed as not actual on 10 Dec. NetBet still needs telling','Davit','Davit','','Decided 10 Dec','Email point 5; Jira horse racing ticket'],
+['Pt 6','Casino providers live now and to add later, MVP versus later','Netbet','Netbet','2027-01-29','Feeds provider data, 29 Jan','Email point 6'],
+['Pt 10','Livepartners data push API and scope','Netbet','Netbet','2027-01-08','Feeds C15','Email point 10'],
+['Pt 11','Optimove services in use','Netbet','Netbet','2027-01-08','Feeds C15','Email point 11'],
+['Pt 12','Smartico services alongside Optimove','Netbet','Netbet','2027-01-08','Feeds C15','Email point 12'],
+['Pt 14','Dormant account balances paid to the State: current process','Netbet','Netbet','2027-01-08','Feeds C15','Email point 14'],
+['Pt 15','Registration and codice fiscale rules per player group (Italian residents, foreign residents, foreign non-residents, Italian non-residents)','Netbet','Netbet','2027-01-08','Feeds C15','Email point 15'],
+['Pt 16','Reports needed in backoffice and Power BI','Netbet','Netbet','2027-01-08','Feeds C15','Email point 16'],
+['Davit','RG, reporting and RTP requirements written','Davit','Davit','2027-01-08','1 Dec to 8 Jan','Readiness plan, internal milestones'],
+['Davit','AML and risk monitoring requirements written','Davit','Davit','2027-02-26','Partner plan 26 Feb (target 5 Feb)','Readiness plan, internal milestones']]},
+{t:'Team and builds',p:'Six developers today against about 32 at the peak. The build start depends on the team being confirmed.',a:[
+['C8','Confirm about 32 people for the build','Digitain','Delivery','2026-12-18','Partner plan 18 Dec (target 11 Dec)','Readiness plan C8; Partner plan risk 5'],
+['Build','PACG and PGDA builds','Digitain','Delivery','2027-03-05','21 Dec to 5 Mar','Partner commitment plan'],
+['Build','PSQF build','Digitain','Delivery','2027-03-12','21 Dec to 12 Mar','Partner commitment plan'],
+['GLI','Platform tools GLI checks: RG tools, reporting, RTP per game (minimum 90%), monthly RTP published','Digitain','Digitain','2027-03-31','By Gate 1','Readiness plan, platform requirements'],
+['Go-live','AML and risk monitoring in the platform (not GLI, needed for go-live)','Digitain','Digitain','2027-06-04','Before production','Readiness plan, platform requirements'],
+['Test','Self-test sign-off and G5','Diego','Diego','2027-03-26','Partner plan 26 Mar (target 26 Feb)','Readiness plan, internal milestones'],
+['C14','One-week final test, then code freeze at Gate 1','Digitain','Delivery','2027-03-31','31 Mar','Readiness plan v1.1, C14']]},
+{t:'Third parties and providers',p:'Most open points from the email sit here. Sandbox access is due by 29 January and provider APIs by 1 April.',a:[
+['Davit','Final provider list; ask NetBet for contacts and sandbox credentials (payments, KYC, Greco, Fullstory, Isibet)','Davit','Davit','2026-12-18','1 to 18 Dec','Readiness plan, internal milestones'],
+['Pt 7','Sumsub and Greco sandbox and production access, with technical contacts','Netbet','Netbet','2027-01-29','Sandbox credentials by 29 Jan','Email point 7'],
+['Pt 8','Which Sumsub services and endpoints NetBet uses','Netbet','Netbet','2027-01-29','Sandbox credentials by 29 Jan','Email point 8'],
+['Pt 9','API documents for Namirial and Isibet Italy; which virtual sports come through Isibet','Netbet','Netbet','2027-01-29','Isibet contract by 29 Jan','Email point 9'],
+['Pt 13','API documents and contacts for Pay.com, Checkout, MyBank, Onshop, LuxonPay, TrueLayer','Netbet','Netbet','2026-12-18','Payment methods fix launch scope, 18 Dec','Email point 13; readiness plan C6'],
+['Isibet','Isibet contract and sandbox credentials','Netbet','Netbet','2027-01-29','29 Jan','Partner commitment plan'],
+['C9','Provider data: game codes, RNG, RTP, live codes, hashes','Providers','Providers via Digitain','2027-01-29','First pack 29 Jan, full set 19 May','Readiness plan C9'],
+['PSV','Isibet connection, self-test and PSV test week','Providers','Isibet','2027-03-19','Connection 19 Mar, test week 26 Apr','Partner commitment plan'],
+['T24','Sumsub, Namirial SPID/CIE, Greco and Fullstory APIs and sandboxes, then integration','Providers','Providers; Digitain integrates','2027-04-01','APIs 1 Apr; integration to 14 May','Partner commitment plan; readiness plan T24']]},
+{t:'GLI certification',p:'GLI takes seven weeks from 1 April. Its outcome, due 21 May, opens the ADM certificate.',a:[
+['Pt 3','Confirm the test lab is GLI (NetBet said GA, then under review)','Netbet','Netbet','2026-12-18','Before the GLI contract','Email point 3'],
+['Diego','ADM request content and GLI scope','Diego','Diego','2026-12-11','1 to 11 Dec','Readiness plan, internal milestones'],
+['C5','GLI contract signed and scope agreed (G1)','Netbet','Netbet','2026-12-18','18 Dec, latest 8 Jan','Readiness plan C5, G1'],
+['G2–G8','GLI file deliverables','Digitain','Digitain and providers','2027-03-31','By Gate 1','Readiness plan G2 to G8'],
+['Docs','GLI file documents; RG and AML policies','Digitain','Compliance','2027-03-31','Partner plan 31 Mar (target 26 Feb)','Readiness plan, internal milestones'],
+['G9','GLI test accounts and access','Digitain','Digitain IT','2027-04-01','Partner plan 1 Apr (target 1 Mar)','Readiness plan G9'],
+['GLI','GLI testing and outcome','Providers','GLI','2027-05-21','1 Apr to 21 May','Partner commitment plan']]},
+{t:'ADM testing and certificate',p:'Four Sogei test weeks, then Gate 2. A failed week moves everything after it.',a:[
+['Week 1','PACG test week','Sogei','Sogei, Digitain','2027-04-23','19 to 23 Apr','Partner commitment plan'],
+['Week 2','PGDA and PSV test week','Sogei','Sogei, Digitain, Isibet','2027-04-30','26 to 30 Apr','Partner commitment plan'],
+['Week 3','PSQF test week','Sogei','Sogei, Digitain','2027-05-07','3 to 7 May','Partner commitment plan'],
+['Week 4','Re-run week','Sogei','Sogei, Digitain','2027-05-14','10 to 14 May','Partner commitment plan'],
+['Gate 2','All test weeks passed','Digitain','Delivery','2027-05-14','14 May','Partner commitment plan'],
+['Gate 3','ADM certificate after the GLI outcome','Sogei','ADM; Compliance follows up','2027-06-04','21 May to 4 Jun','Partner commitment plan']]},
+{t:'Go-live',p:'Production must be ready before the ADM check. The cut-over needs ADM to authorise a pause in betting and depends on the Exalogic migration.',a:[
+['Prod','Production environment ready','Digitain','Digitain IT','2027-06-04','Partner plan 4 Jun (target 19 Apr)','Readiness plan, internal milestones'],
+['Check','ADM check in production; fixes; second check','Sogei','ADM, Digitain','2027-06-25','7 to 25 Jun','Partner commitment plan'],
+['Pause','ADM authorises the pause in betting','Sogei','ADM','2027-06-25','25 Jun','Partner commitment plan'],
+['Cut-over','Cut-over to Digitain','Digitain','Delivery','2027-06-30','28 to 30 Jun','Partner commitment plan'],
+['Risk','Confirm ADM has no deadline earlier than 30 June','Netbet','Netbet','2026-12-18','Now','Partner commitment plan, risk 6']]},
+{t:'Ways of working',p:'',a:[
+['Pt 17','Weekly meeting slots and a shared Teams chat','Netbet','Netbet','','No date in the plan','Email point 17']]}];
+
+const groups=['All','Netbet','Digitain','Diego','Davit','Providers','Sogei'];
+const glabel={Sogei:'ADM, Sogei, GLI'};
+let filt='All',q='';
+const status=(a)=>{
+ if(a[0]==='Pt 5')return['done','Decided'];
+ if(!a[4])return a[0].startsWith('Pt')?['ask','Asked 6 Dec']:['open','Open'];
+ const d=D(a[4]),diff=Math.round((d-TODAY)/864e5);
+ if(diff<0)return['over','Past due'];if(diff===0)return['today','Due today'];if(diff<=7)return['week','This week'];return['open','Open']};
+const fb=document.getElementById('fbtn');
+fb.innerHTML=groups.map(x=>`<button type="button" data-g="${x}" aria-pressed="${x==='All'}">${glabel[x]||x}</button>`).join(' ');
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.g;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const qi=document.getElementById('q');qi.addEventListener('input',()=>{q=qi.value.trim().toLowerCase();render()});
+try{const s=localStorage.getItem('nbt-filter');if(s&&groups.includes(s)){filt=s;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===s))}}catch(e){}
+function render(){
+ try{localStorage.setItem('nbt-filter',filt)}catch(e){}
+ let n=0,tot=0;
+ document.getElementById('ws').innerHTML=W.map(w=>{
+  const rs=w.a.filter(a=>{tot++;return(filt==='All'||a[2]===filt)&&(!q||a.join(' ').toLowerCase().includes(q))});
+  n+=rs.length;if(!rs.length)return'';
+  return `<div class="ws"><h2>${esc(w.t)}</h2>${w.p?`<p>${esc(w.p)}</p>`:''}<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${rs.map(a=>{const s=status(a);return `<tr><td class="id" data-l="Item">${esc(a[0])}</td><td class="what" data-l="Action">${esc(a[1])}<span class="src">${esc(a[6])}</span></td><td class="own" data-l="Owner">${esc(a[3])}</td><td class="due" data-l="Due">${esc(a[5])}</td><td class="st" data-l="Status"><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('')}</tbody></table></div></div>`}).join('')||'<p class="note">No actions match this filter.</p>';
+ document.getElementById('count').textContent=`Showing ${n} of ${tot} actions`;
+}
+render();
+
+const conf=[
+['Sogei request is on the critical path today','The plan needs the ADM request, Sogei request and VPN form by 11 December at the latest. The email chased point 1 on 8 December and no answer has come since, only an out-of-office reply.'],
+['Test lab: GLI or GA','The plan budgets seven weeks of GLI from 1 April and a GLI contract by 18 December. In the email NetBet said its lab is GA, later "under review" (point 3).'],
+['Horse racing is still asked about','Email point 5 asks NetBet about a fixed-odds horse racing offer. The plan scopes horse racing (PSIP) out, and the Jira ticket was closed as not actual on 10 December.'],
+['Payment methods are due before their documents','Launch scope, including payment methods, is due 18 December, while the PSP API documents and contacts (point 13) are still open.'],
+['Six email points have no slot in the plan','Livepartners, Optimove, Smartico, dormant accounts, codice fiscale rules and reports (points 10 to 12 and 14 to 16) are not named in the plan. This page places them under business requirements, due 8 January.'],
+['ADM deadline may come first','The plan notes that ADM\'s staggered calendar points to January and February 2027, earlier than both cut-over dates. NetBet is asked to confirm now.']];
+document.getElementById('conf').innerHTML=conf.map(c=>`<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('');
+}
+</script>
+</body>
+</html>
