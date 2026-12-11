@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
+<meta name="claude:search" content="A shared timeline for the NetBet Italy migration to Digitain, from planning to cut-over in June 2027. Each row opens a side panel of actions by date and responsible party, which people can tick off, assign or extend. Filters and a change log sit under the board, like a project tracker or Gantt chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
@@ -185,6 +186,7 @@ button.lab:hover{background:var(--primary-soft)}
 .hist{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .hist .h{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
 .hist .h:last-child{border-bottom:0}
+.orph{margin-top:10px}.orph summary{padding:8px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-faint)}
 .hist .h .w{color:var(--ink-faint);white-space:nowrap;font-size:11.5px;min-width:120px}
 .hist .h .d{flex:1;min-width:0}
 .list td.c-ck{width:28px}
@@ -229,6 +231,7 @@ button.lab:hover{background:var(--primary-soft)}
   <h2 class="sec">Recent changes</h2>
   <div class="note">Every change is logged here. Undo puts an item back the way it was before that change.</div>
   <div class="hist" id="hist"></div>
+  <details class="hist orph" id="orph" hidden></details>
 </div>
 <script>
 (function(){
@@ -333,7 +336,7 @@ var WCOL = {"Digitain":"var(--p-dc)","Netbet":"var(--p-n)"};
 var API = "/api";
 
 var BY = {}; ROWS.forEach(function(r, i){ r.i = i; BY[r.id] = r; });
-var BASE = {}; ROWS.forEach(function(r){ r.a.forEach(function(a){ a.row = r.id; BASE[a.id] = a; }); });
+var BASE = {}, DUP = []; ROWS.forEach(function(r){ r.a.forEach(function(a){ if(BASE[a.id]) DUP.push(a.id); a.row = r.id; BASE[a.id] = a; }); });
 
 /* ---- shared state from the server ---- */
 var OV = {}, SIG = "", HIST = [], online = false;
@@ -377,10 +380,80 @@ function uniq(a){ var o=[]; a.forEach(function(x){ if(o.indexOf(x)<0) o.push(x);
 
 /* ---- talking to the server ---- */
 function setSync(text, err){ var s = document.getElementById("sync"); s.textContent = text; s.className = "sync"+(err?" err":""); }
-function api(method, path, body){
+var SITE = location.hostname === "netbet.stakeholders.cc";
+function apiSite(method, path, body){
   return fetch(API+path, {method:method, headers: body ? {"Content-Type":"application/json"} : {}, body: body ? JSON.stringify(body) : undefined, cache:"no-store"})
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.error || ("HTTP "+r.status)); return j; }); });
 }
+/* Off the site (the claude.ai copy), which can't call netbet.stakeholders.cc directly:
+   It reads and writes the same Cloudflare D1 database through the viewer's
+   Cloudflare connector, with the same checks the site's API applies. */
+var DBID = "2a993a67-e128-4d4d-9117-ea7cf5d5df79";
+var PARTIES = ["Digitain","Netbet"], KEYRE = /^(a|s):[A-Za-z0-9_-]{1,64}$/, ROWRE = /^[a-z0-9]{1,20}$/;
+var mcpP = null;
+function mcp(){
+  if(!mcpP) mcpP = (window.claude && claude.use ? claude.use("mcp") : Promise.resolve(null)).then(function(m){ if(!m) throw new Error("no connector"); return m; });
+  return mcpP;
+}
+function rowsOf(p){
+  if(typeof p === "string"){ try{ p = JSON.parse(p); }catch(e){ return []; } }
+  if(p && Array.isArray(p.content)){ var t = p.content.map(function(c){ return c.text||""; }).join(""); try{ p = JSON.parse(t); }catch(e){ return []; } }
+  if(p && p.result !== undefined && !Array.isArray(p)) p = p.result;
+  if(Array.isArray(p)){ if(p.length && p[0] && Array.isArray(p[0].results)) return p[0].results; return p; }
+  if(p && Array.isArray(p.results)) return p.results;
+  return [];
+}
+function q(sql, params){
+  return mcp().then(function(m){
+    return m.callTool("Cloudflare Developer Platform", "d1_database_query", {database_id:DBID, sql:sql, params:(params||[]).map(function(x){ return x==null ? null : String(x); })});
+  }).then(function(r){ return rowsOf(r && r.payload !== undefined ? r.payload : r); });
+}
+function str(v, max){ return typeof v==="string" ? v.trim().slice(0,max) : ""; }
+function clean(key, v){
+  if(!v || typeof v!=="object" || Array.isArray(v)) return null;
+  var out = {};
+  if(v.party !== undefined){ if(PARTIES.indexOf(v.party)<0) return null; out.party = v.party; }
+  if(v.name !== undefined) out.name = str(v.name, 60);
+  if(v.done !== undefined) out.done = v.done === true;
+  if(key.indexOf("a:")===0){ if(v.label !== undefined) out.label = str(v.label, 300); return out; }
+  if(!ROWRE.test(v.row||"")) return null;
+  out.row = v.row;
+  out.parent = v.parent==null || v.parent==="" ? null : String(v.parent);
+  if(out.parent!==null && !/^[A-Za-z0-9_-]{1,64}$/.test(out.parent)) return null;
+  out.text = str(v.text, 300); if(!out.text) return null;
+  out.due = isISO(v.due) ? v.due : "";
+  out.deleted = v.deleted === true;
+  out.at = isFinite(v.at) ? Math.floor(v.at) : Date.now();
+  if(!out.party) out.party = "Digitain";
+  return out;
+}
+function put(key, value, who){
+  var now = Date.now(), next = value===null ? null : JSON.stringify(value);
+  return q("SELECT v FROM state WHERE k = ?", [key]).then(function(r){
+    var old = r.length ? r[0].v : null;
+    var w = next===null ? q("DELETE FROM state WHERE k = ?", [key])
+      : q("INSERT INTO state (k, v, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated_at = excluded.updated_at", [key, next, now]);
+    return w.then(function(){ return q("INSERT INTO history (at, k, old, new, who) VALUES (?, ?, ?, ?, ?)", [now, key, old, next, str(who,40)||null]); });
+  }).then(function(){ return {k:key, v:value, u:now}; });
+}
+function apiConn(method, path, body){
+  if(method==="GET" && path==="/state") return q("SELECT k, v, updated_at AS u FROM state").then(function(r){ return {items:r.map(function(x){ return {k:x.k, v:JSON.parse(x.v), u:x.u}; })}; });
+  if(method==="GET" && path.indexOf("/history")===0) return q("SELECT id, at, k, old, new, who FROM history ORDER BY id DESC LIMIT 40").then(function(r){ r.forEach(function(h){ h.id = +h.id; h.at = +h.at; }); return {items:r}; });
+  if(method==="PUT" && path.indexOf("/state/")===0){
+    var key = decodeURIComponent(path.slice(7));
+    if(!KEYRE.test(key)) return Promise.reject(new Error("bad key"));
+    var v = clean(key, body && body.v); if(!v) return Promise.reject(new Error("bad value"));
+    return put(key, v, body.by);
+  }
+  if(method==="POST" && path==="/undo"){
+    return q("SELECT k, old FROM history WHERE id = ?", [body.id]).then(function(r){
+      if(!r.length) throw new Error("change not found");
+      return put(r[0].k, r[0].old===null ? null : JSON.parse(r[0].old), body.by);
+    });
+  }
+  return Promise.reject(new Error("not found"));
+}
+function api(m, p, b){ return SITE ? apiSite(m, p, b) : apiConn(m, p, b); }
 function applyState(j){
   var next = {}; (j.items||[]).forEach(function(x){ next[x.k] = x.v; });
   var sig = JSON.stringify(next);
@@ -391,10 +464,10 @@ function load(force){
   return Promise.all([api("GET","/state"), api("GET","/history?limit=40")]).then(function(res){
     online = true;
     var changed = applyState(res[0]); HIST = res[1].items || [];
-    setSync("All changes saved");
+    setSync(DUP.length ? "Plan has repeated item ids: "+DUP.join(", ") : "All changes saved", !!DUP.length);
     if(changed || force){ if(!editing() || force) refresh(true); }
     renderHist();
-  }).catch(function(e){ setSync("Can't reach the server, so changes won't save right now", true); if(force) refresh(true); });
+  }).catch(function(e){ setSync(e && e.message==="no connector" ? "This copy can't reach the shared data here. Edit on netbet.stakeholders.cc" : "Can't reach the shared data, so changes won't save right now", true); if(force) refresh(true); });
 }
 function save(key, value, label){
   var prev = OV[key];
@@ -411,6 +484,7 @@ function save(key, value, label){
 function patchItem(it, fields){
   var cur = it.base ? Object.assign({}, OV[it.key] || {}) : Object.assign({}, OV[it.key]);
   Object.keys(fields).forEach(function(f){ cur[f] = fields[f]; });
+  if(it.base) cur.label = it.t;
   return save(it.key, cur, '"'+short(it.t)+'"');
 }
 function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
@@ -557,7 +631,7 @@ function drawerClick(e){
   if(t.hasAttribute("data-grp")){ grpBy = t.getAttribute("data-grp"); refresh(true); return; }
   if(t.hasAttribute("data-addsub")){ var id = t.getAttribute("data-addsub"); addFor = addFor===id ? null : id; refresh(true); var f = document.querySelector('#dr form[data-parent="'+id+'"] input[name=t]'); if(f) f.focus(); return; }
   if(t.hasAttribute("data-del")){ var d = item(t.getAttribute("data-del")); if(!d) return;
-    if(typeof confirm==="function" && !confirm('Delete "'+short(d.t)+'"? You can undo it from Recent changes.')) return;
+    
     var v = Object.assign({}, OV[d.key], {deleted:true}); save(d.key, v, '"'+short(d.t)+'"'); return; }
   if(t.id === "dClose") closeDrawer();
 }
@@ -664,7 +738,7 @@ function renderList(){
 /* ---- change log ---- */
 function labelFor(k, v){
   var id = k.slice(2);
-  if(k.indexOf("a:")===0){ return BASE[id] ? BASE[id].t : id; }
+  if(k.indexOf("a:")===0){ return BASE[id] ? BASE[id].t : (v && v.label) || id; }
   return v && v.text ? v.text : "an added item";
 }
 function describe(h){
@@ -684,7 +758,29 @@ function describe(h){
   return name+": "+(parts.join(", ") || "updated");
 }
 function safeParse(s){ try { return JSON.parse(s); } catch(e){ return null; } }
+/* Saved edits whose item is no longer in the plan (removed or re-keyed in a new version).
+   They stay in the database untouched and come back if the item's id returns. */
+function orphans(){
+  return Object.keys(OV).filter(function(k){
+    var id = k.slice(2), v = OV[k];
+    if(k.indexOf("a:")===0) return !BASE[id];
+    if(!v || v.deleted) return false;
+    if(!BY[v.row]) return true;
+    return !!v.parent && !BASE[v.parent] && !(OV["s:"+v.parent] && !OV["s:"+v.parent].deleted && BY[OV["s:"+v.parent].row]);
+  }).map(function(k){ var v = OV[k] || {}, bits = [];
+    if(v.party) bits.push(v.party); if(v.name) bits.push(v.name); if(v.done) bits.push("done");
+    return {label: labelFor(k, v), info: bits.join(", ")}; });
+}
+function renderOrphans(){
+  var el = document.getElementById("orph"); if(!el) return;
+  var o = orphans();
+  if(!o.length){ el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.innerHTML = '<summary>'+o.length+' saved '+(o.length===1?'edit is':'edits are')+' on items no longer in the plan</summary>'+
+    o.map(function(x){ return '<div class="h"><span class="d">'+esc(short(x.label))+(x.info?' <span class="none">('+esc(x.info)+')</span>':'')+'</span></div>'; }).join("");
+}
 function renderHist(){
+  renderOrphans();
   var el = document.getElementById("hist");
   if(!HIST.length){ el.innerHTML = '<div class="h"><span class="d none">'+(online ? 'No changes yet.' : 'The change log loads when the server can be reached.')+'</span></div>'; return; }
   el.innerHTML = HIST.map(function(h){
@@ -739,7 +835,7 @@ var rt = null;
 window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(renderBoard, 120); });
 init(); refresh(); scrollToToday(); renderHist();
 load(true);
-setInterval(function(){ if(!document.hidden) load(false); }, 30000);
+setInterval(function(){ if(!document.hidden) load(false); }, SITE ? 30000 : 60000);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) load(false); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(renderBoard);
 })();

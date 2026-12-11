@@ -30,7 +30,9 @@ function clean(key, v) {
   if (v.party !== undefined) { if (!PARTIES.includes(v.party)) return null; out.party = v.party; }
   if (v.name !== undefined) out.name = str(v.name, 60);
   if (v.done !== undefined) out.done = v.done === true;
-  if (key.startsWith("a:")) return out;
+  // a: keys are edits on plan items; label keeps the item's text so an edit stays readable
+  // if a later version of the page drops the item.
+  if (key.startsWith("a:")) { if (v.label !== undefined) out.label = str(v.label, 300); return out; }
   // added item
   if (!ROW.test(v.row || "")) return null;
   out.row = v.row;
