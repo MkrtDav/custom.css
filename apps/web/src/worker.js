@@ -1,6 +1,7 @@
 // One Worker serves every *.stakeholders.cc site.
 //   italy.stakeholders.cc      -> public/italy/
 //   dev.italy.stakeholders.cc  -> public/dev-italy/
+//   netbet.stakeholders.cc     -> public/netbet/
 //   bethubcasino / bethubsport -> public/bethub/<desktop|mobile>-<casino|sport>/
 //                                 (desktop or mobile build, chosen per request)
 
@@ -8,7 +9,11 @@ const SUBSITES = {
   "italy.stakeholders.cc": "/italy",
   "dev.italy.stakeholders.cc": "/dev-italy",
   "bethub.stakeholders.cc": "/bethub-dashboard",
+  "netbet.stakeholders.cc": "/netbet",
 };
+
+// Subsites kept out of search engines.
+const NOINDEX_HOSTS = new Set(["bethub.stakeholders.cc", "netbet.stakeholders.cc"]);
 
 // Sites with a separate desktop and mobile build.
 const DEVICE_SITES = {
@@ -66,7 +71,7 @@ export default {
 
     const prefix = SUBSITES[url.hostname];
     if (prefix) {
-      const noindex = url.hostname === "bethub.stakeholders.cc"
+      const noindex = NOINDEX_HOSTS.has(url.hostname)
         ? { "X-Robots-Tag": "noindex, nofollow" } : undefined;
       return serveFrom(prefix, request, env, noindex);
     }
