@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-11.4 -->
+<!-- page version 2026-12-11.5 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -243,18 +243,7 @@ td .delb{display:inline-block;margin-top:4px}
 /* Timeline rows: Migration plan (9 Dec 2026), shared with NetBet.
    p: dc = Digitain critical path, d = Digitain, n = Netbet, t = third parties. g: gate the row leads to.
    a: actions {id, ref, t text, p default responsible, due ISO, dt due text, note, src} */
-var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":"2026-12-18","p":"n","crit":false,"g":1,"a":[{"id":"req-0","ref":"C7","t":"Write test-point blocks into the requirement tickets","p":"Digitain","due":"2026-12-18","dt":"7 to 18 Dec","note":"","src":"Migration plan"},
-{"id":"req-1","ref":"Pt 5","t":"Fixed-odds horse racing offer: out of scope, horse racing (PSIP) is not part of the launch","p":"Digitain","due":"","dt":"Decided 10 Dec","note":"","src":"NetBet email point 5"},
-{"id":"req-2","ref":"C15","t":"Business requirements closed and written into tickets","p":"Netbet","due":"2027-01-08","dt":"18 Dec; 8 Jan; AML 26 Feb","note":"Digitain writes them into the tickets","src":"Migration plan"},
-{"id":"req-3","ref":"Pt 4","t":"List of ADM-approved sports, competitions and markets","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 4"},
-{"id":"req-4","ref":"Pt 10","t":"Livepartners data push API and scope","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 10"},
-{"id":"req-5","ref":"Pt 11","t":"Optimove services in use","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 11"},
-{"id":"req-6","ref":"Pt 12","t":"Smartico services alongside Optimove","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 12"},
-{"id":"req-7","ref":"Pt 14","t":"Dormant account balances paid to the State: current process","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 14"},
-{"id":"req-8","ref":"Pt 15","t":"Registration and codice fiscale rules per player group (Italian residents, foreign residents, foreign non-residents, Italian non-residents)","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 15"},
-{"id":"req-9","ref":"Pt 16","t":"Reports needed in backoffice and Power BI","p":"Netbet","due":"2027-01-08","dt":"Feeds C15","note":"","src":"NetBet email point 16"},
-{"id":"req-10","ref":"Plan","t":"RG, reporting and RTP requirements written","p":"Digitain","due":"2027-01-08","dt":"1 Dec to 8 Jan","note":"","src":"Migration plan"},
-{"id":"req-11","ref":"Plan","t":"AML and risk monitoring requirements written","p":"Digitain","due":"2027-02-26","dt":"26 Feb","note":"","src":"Migration plan"}]},
+var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":"2026-12-18","p":"n","crit":false,"g":1,"a":[]},
 {"id":"scope","n":"Netbet requests, scope, GLI","s":"2026-11-30","e":"2027-01-08","p":"n","crit":false,"g":1,"a":[{"id":"scope-0","ref":"C1","t":"ADM certification request drafted and filed","p":"Netbet","due":"2026-12-11","dt":"Latest 11 Dec","note":"Digitain provides the content","src":"Migration plan"},
 {"id":"scope-1","ref":"Plan","t":"ADM request content and GLI scope from Digitain","p":"Digitain","due":"2026-12-11","dt":"1 to 11 Dec","note":"","src":"Migration plan"},
 {"id":"scope-2","ref":"C6","t":"Launch scope: optional PSQF points (3, 12, 13, 14, 15, 16, 19, 20, 24) and payment methods","p":"Netbet","due":"2026-12-18","dt":"18 Dec","note":"","src":"Migration plan"},
