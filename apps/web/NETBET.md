@@ -16,7 +16,8 @@ Cloudflare connector, with the same checks. Both show the same edits.
 - **What people do on the page** (responsible, names, done, sub-items, added actions, deletes):
   in D1 `netbet-timeline` (binding `NETBET_DB`), keyed by item id. A push never touches it.
   - `a:<item id>`: edits on a plan item. It also keeps the item's text as `label`.
-  - `s:<random id>`: items added on the page, attached to a row id (and a parent item id for sub-items).
+  - `s:<random id>`: sub-items added on the page, attached to a row id (a main timeline item). Older
+    ones saved under an action show at row level.
   - `history`: every change, with Undo on the page.
 
 ## Rules for ids
