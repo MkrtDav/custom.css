@@ -24,6 +24,9 @@ const fail = (status, error) => json({ error }, status);
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 // Only known fields, with limits. Returns null when the value is not acceptable.
+const STATUSES = ["Not started", "In progress", "Pending", "Done"]; // sub-item work status
+const PRIORITIES = ["Critical", "High", "Medium", "Low"]; // sub-item priority; "" means not set
+
 function clean(key, v) {
   if (!v || typeof v !== "object" || Array.isArray(v)) return null;
   const out = {};
@@ -42,6 +45,11 @@ function clean(key, v) {
   if (!out.text) return null;
   out.due = typeof v.due === "string" && ISO.test(v.due) ? v.due : "";
   out.deleted = v.deleted === true;
+  out.pri = PRIORITIES.includes(v.pri) ? v.pri : "";
+  // work status; "Done" always matches the done tick
+  out.st = out.done ? "Done" : (STATUSES.includes(v.st) && v.st !== "Done" ? v.st : "Not started");
+  // ids of other sub-items this one depends on
+  out.dep = Array.isArray(v.dep) ? [...new Set(v.dep.filter((x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(x)))].slice(0, 50) : [];
   out.at = Number.isFinite(v.at) ? Math.floor(v.at) : Date.now();
   if (!out.party) out.party = "Digitain";
   return out;
