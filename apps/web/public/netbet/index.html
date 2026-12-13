@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-11.8 -->
+<!-- page version 2026-12-13.2 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -118,6 +118,17 @@ body.rzing{cursor:col-resize;user-select:none}
 .pill.duetoday,.pill.week{background:var(--accent-soft);color:var(--accent)}
 .pill.done{background:var(--ok-soft);color:var(--ok)}
 .pill.ask{background:var(--primary-soft);color:var(--primary)}
+.pill.pr-Critical{background:var(--danger);color:#fff}
+.pill.pr-High{background:var(--danger-soft);color:var(--danger)}
+.pill.pr-Medium{background:var(--accent-soft);color:var(--accent)}
+.pill.pr-Low{background:var(--line-soft);color:var(--ink-soft)}
+select.prisel{font-size:12px}
+select.stsel{font-size:12px;font-weight:600;border-radius:6px}
+select.stsel.st-ns{color:var(--ink-soft)}
+select.stsel.st-ip{color:var(--primary);background:var(--primary-soft);border-color:var(--primary)}
+select.stsel.st-pe{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+select.stsel.st-dn{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.list td.c-st select{display:block;margin-bottom:4px}
 .party{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .party i{width:7px;height:7px;border-radius:50%;display:inline-block}
 @media (max-width:760px){
@@ -180,9 +191,31 @@ body.rzing{cursor:col-resize;user-select:none}
 .ed input[type=text]{width:150px}
 .lnk{border:0;background:transparent;padding:2px 4px;font-size:12px;color:var(--primary);text-decoration:underline;text-underline-offset:2px}
 .lnk.del{color:var(--danger)}
-.delb{border:1px solid var(--danger);background:transparent;color:var(--danger);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;min-height:28px}
-.delb:hover{background:var(--danger);color:var(--surface)}
-td .delb{display:inline-block;margin-top:4px}
+.delb{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:#a3a9b1;cursor:pointer;vertical-align:middle}
+.delb svg{width:15px;height:15px;display:block}
+.depc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:6px;padding:2px 8px;font-size:11.5px;min-height:24px;cursor:pointer}
+.depc:hover{background:var(--primary-soft);color:var(--primary)}
+.depc[aria-expanded="true"]{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.depc b{font-weight:700}
+.depc .op{color:var(--accent);font-weight:600}
+.depp{flex-basis:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px;margin-top:4px;display:flex;flex-direction:column;gap:5px;cursor:default}
+.depp .dl{display:flex;align-items:center;gap:6px;font-size:12px}
+.depp .dl .dn{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.depp .dl .dn:hover{text-decoration:underline}
+.depp .dl .dr{color:var(--ink-faint);font-size:11px}
+.depp .dl .ok{color:var(--ok);font-weight:700}
+.depp .dl .x{border:0;background:transparent;color:#a3a9b1;font-size:15px;line-height:1;padding:0 4px;cursor:pointer}
+.depp .dl .x:hover{color:var(--ink-soft)}
+.depp .none{font-size:12px}
+.depp input.depq{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:5px 8px;font:inherit;font-size:12px;width:100%}
+.depsug{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;max-height:190px;overflow:auto}
+.depsug:empty{display:none}
+.depsug button{display:flex;gap:6px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line-soft);background:var(--surface);padding:6px 8px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+.depsug button:last-child{border-bottom:0}
+.depsug button:hover,.depsug button.on{background:var(--primary-soft)}
+.depsug button span{color:var(--ink-faint);font-size:11px}
+.delb:hover,.delb:focus-visible{color:var(--ink-soft);background:var(--line-soft)}
+td .delb{display:inline-flex}
 .subs{margin:6px 0 0 4px;padding-left:10px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .subs .si{border:0;padding:4px 0}
 .addf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:var(--bg);border-top:1px solid var(--line-soft)}
@@ -200,6 +233,8 @@ td .delb{display:inline-block;margin-top:4px}
 .hist .h .w{color:var(--ink-faint);white-space:nowrap;font-size:11.5px;min-width:120px}
 .hist .h .d{flex:1;min-width:0}
 .list td.c-ck{width:28px}
+.list td.c-who input{margin-top:4px;width:130px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 6px;font:inherit;font-size:12px}
+.list td.c-who input:placeholder-shown{border-style:dashed}
 .list .ck{margin-top:0}
 .namechip{font-size:11.5px;color:var(--ink)}
 </style></head>
@@ -231,8 +266,9 @@ td .delb{display:inline-block;margin-top:4px}
     <label for="fName">Person <select id="fName"></select></label>
   </div>
   <div class="toolbar">
-    <label for="fSt">Status <select id="fSt"><option value="all">All</option><option value="over">Past due</option><option value="soon">Due in the next 2 weeks</option><option value="open">Not done</option><option value="done">Done</option></select></label>
+    <label for="fSt">Status <select id="fSt"><option value="all">All</option><option value="over">Past due</option><option value="soon">Due in the next 2 weeks</option><option value="open">Not done</option><option value="w:Not started">Not started</option><option value="w:In progress">In progress</option><option value="w:Pending">Pending</option><option value="done">Done</option></select></label>
     <label for="fGate">Gate <select id="fGate"></select></label>
+    <label for="fPri">Priority <select id="fPri"><option value="all">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option value="none">Not set</option></select></label>
     <input type="search" id="fQ" placeholder="Search, e.g. Sumsub, PSQF, VPN" aria-label="Search actions">
     <span class="count num" id="acount"></span>
   </div>
@@ -266,10 +302,7 @@ var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":
 {"id":"glifile","n":"GLI file: docs, source, builds","s":"2027-01-04","e":"2027-03-31","p":"d","crit":false,"g":1,"a":[]},
 {"id":"fix","n":"Fixes and full regression","s":"2027-03-22","e":"2027-03-31","p":"dc","crit":true,"g":1,"a":[]},
 {"id":"gliver","n":"GLI verification, 7 weeks","s":"2027-04-01","e":"2027-05-21","p":"t","crit":true,"g":3,"a":[]},
-{"id":"swpacg","n":"Sogei test week PACG","s":"2027-04-19","e":"2027-04-23","p":"t","crit":false,"g":2,"a":[]},
-{"id":"swpgda","n":"Sogei test week PGDA","s":"2027-04-26","e":"2027-04-30","p":"t","crit":false,"g":2,"a":[]},
-{"id":"swpsv","n":"Sogei test week PSV, Isibet","s":"2027-04-26","e":"2027-04-30","p":"t","crit":false,"g":2,"a":[]},
-{"id":"swpsqf","n":"Sogei test week PSQF","s":"2027-05-03","e":"2027-05-07","p":"t","crit":false,"g":2,"a":[]},
+{"id":"swtest","n":"Sogei test weeks: PACG, PGDA, PSV/Isibet, PSQF","s":"2027-04-19","e":"2027-05-07","p":"t","crit":false,"g":2,"a":[]},
 {"id":"rerun","n":"One re-run week used","s":"2027-05-10","e":"2027-05-14","p":"t","crit":true,"g":2,"a":[]},
 {"id":"glio","n":"GLI verification outcome","s":"2027-05-17","e":"2027-05-21","p":"t","crit":true,"g":3,"a":[]},
 {"id":"admcert","n":"ADM certificate, 2 weeks","s":"2027-05-24","e":"2027-06-04","p":"t","crit":true,"g":3,"a":[]},
@@ -295,10 +328,15 @@ var TODAY = new Date(); TODAY.setHours(0,0,0,0);
 var PARTY = {dc:"Digitain, critical path", d:"Digitain", n:"Netbet", t:"Third parties"};
 var PCOL = {dc:"var(--p-dc)", d:"var(--p-d)", n:"var(--p-n)", t:"var(--p-t)"};
 var WHO = ["Digitain","Netbet"];
+var PRI = ["Critical","High","Medium","Low"];
+var STS = ["Not started","In progress","Pending","Done"], STC = {"Not started":"ns","In progress":"ip","Pending":"pe","Done":"dn"}; // sub-item work status; Done = ticked // sub-item priority; "" means not set
 var WCOL = {"Digitain":"var(--p-dc)","Netbet":"var(--p-n)"};
 var API = "/api";
 
 var BY = {}; ROWS.forEach(function(r, i){ r.i = i; BY[r.id] = r; });
+// rows joined into one: sub-items saved under an old row id show under the joined row
+var ROWALIAS = {swpacg:"swtest", swpgda:"swtest", swpsv:"swtest", swpsqf:"swtest"};
+Object.keys(ROWALIAS).forEach(function(k){ if(!BY[k] && BY[ROWALIAS[k]]) BY[k] = BY[ROWALIAS[k]]; });
 var BASE = {}, DUP = []; ROWS.forEach(function(r){ r.a.forEach(function(a){ if(BASE[a.id]) DUP.push(a.id); a.row = r.id; BASE[a.id] = a; }); });
 
 /* ---- shared state from the server ---- */
@@ -308,10 +346,11 @@ function meName(){ try { return (localStorage.getItem("netbet-me") || "").slice(
 function item(id){ // a base action or an added item, merged with saved changes
   var b = BASE[id];
   if(b){ var o = OV["a:"+id] || {}; return {id:id, key:"a:"+id, base:true, row:BY[b.row], ref:b.ref, t:b.t, due:b.due, dt:b.dt, note:b.note, src:b.src,
-           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null}; }
+           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null, pri:"", dep:[], st: o.done ? "Done" : ""}; }
   var v = OV["s:"+id]; if(!v || v.deleted || !BY[v.row]) return null;
   return {id:id, key:"s:"+id, base:false, row:BY[v.row], ref:"", t:v.text||"", due:isISO(v.due)?v.due:"", dt:"", note:"", src:"Added on this page",
-          party: WHO.indexOf(v.party)>=0 ? v.party : "Digitain", name: v.name || "", done: !!v.done, parent: null, at:v.at||0}; // older saved sub-items of actions show at row level
+          party: WHO.indexOf(v.party)>=0 ? v.party : "Digitain", name: v.name || "", done: !!v.done, parent: null, at:v.at||0,
+          pri: PRI.indexOf(v.pri)>=0 ? v.pri : "", st: v.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started"), dep: Array.isArray(v.dep) ? v.dep.filter(function(x){ return typeof x==="string"; }) : []}; // older saved sub-items of actions show at row level
 }
 function added(){ return Object.keys(OV).filter(function(k){ return k.indexOf("s:")===0; }).map(function(k){ return item(k.slice(2)); }).filter(Boolean); }
 function topItems(r){ // actions shown in a row, in plan order, then added ones
@@ -386,6 +425,9 @@ function clean(key, v){
   out.text = str(v.text, 300); if(!out.text) return null;
   out.due = isISO(v.due) ? v.due : "";
   out.deleted = v.deleted === true;
+  out.pri = PRI.indexOf(v.pri)>=0 ? v.pri : "";
+  out.st = out.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started");
+  out.dep = Array.isArray(v.dep) ? v.dep.filter(function(x, i, a){ return typeof x==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(x) && a.indexOf(x)===i; }).slice(0,50) : [];
   out.at = isFinite(v.at) ? Math.floor(v.at) : Date.now();
   if(!out.party) out.party = "Digitain";
   return out;
@@ -445,6 +487,10 @@ function save(key, value, label){
   });
 }
 function patchItem(it, fields){
+  if(!it.base){
+    if(fields.st !== undefined){ if(STS.indexOf(fields.st)<0) return; fields.done = fields.st==="Done"; }
+    else if(fields.done !== undefined) fields.st = fields.done ? "Done" : (it.st && it.st!=="Done" ? it.st : "Not started");
+  }
   var cur = it.base ? Object.assign({}, OV[it.key] || {}) : Object.assign({}, OV[it.key]);
   Object.keys(fields).forEach(function(f){ cur[f] = fields[f]; });
   if(it.base) cur.label = it.t;
@@ -455,9 +501,9 @@ function delItem(id){ // sub-items only; Undo in Recent changes brings it back
   var d = item(id); if(!d || d.base) return;
   return save(d.key, Object.assign({}, OV[d.key], {deleted:true}), '"'+short(d.t)+'"');
 }
-function addItem(rowId, parent, text, party, due, name){
+function addItem(rowId, parent, text, party, due, name, pri){
   text = String(text||"").trim().slice(0,300); if(!text) return;
-  var v = {row:rowId, parent:parent||null, text:text, party:party, name:String(name||"").trim().slice(0,60), due:isISO(due)?due:"", done:false, at:Date.now()};
+  var v = {row:rowId, parent:parent||null, text:text, party:party, name:String(name||"").trim().slice(0,60), due:isISO(due)?due:"", pri:PRI.indexOf(pri)>=0?pri:"", st:"Not started", done:false, at:Date.now()};
   return save("s:"+newId(), v, '"'+short(text)+'"');
 }
 
@@ -590,6 +636,89 @@ function openDrawer(key){ if(!openKey) lastFocus = document.activeElement; openK
 function closeDrawer(){ openKey = null; addFor = null; ["ov","dr"].forEach(function(i){ var e = document.getElementById(i); if(e) e.remove(); }); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
 function partyTag(w){ return '<span class="party"><i style="background:'+(WCOL[w]||"var(--p-d)")+'"></i>'+esc(w)+'</span>'; }
 function partySel(it){ return '<select data-f="party" data-k="'+esc(it.id)+'" aria-label="Responsible">'+WHO.map(function(w){ return '<option'+(w===it.party?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
+var BIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+function binBtn(it){ return '<button type="button" class="delb" data-del="'+esc(it.id)+'" title="Delete sub-item" aria-label="Delete sub-item '+esc(it.t)+'">'+BIN+'</button>'; }
+/* ---- depends on: other sub-items this one waits for ---- */
+var depOpen = {}, depQ = {}, depIdx = {}, depFocus = null;
+function depItems(it){ return (it.dep||[]).map(function(id){ return item(id); }).filter(Boolean); }
+function dependsOnChain(fromId, targetId, seen){ // true if fromId depends (directly or not) on targetId
+  if(fromId===targetId) return true; seen = seen || {}; if(seen[fromId]) return false; seen[fromId] = 1;
+  var f = item(fromId); if(!f) return false;
+  return (f.dep||[]).some(function(d){ return dependsOnChain(d, targetId, seen); });
+}
+function depCandidates(it, q){
+  q = String(q||"").trim().toLowerCase();
+  return added().filter(function(o){
+    if(o.id===it.id || (it.dep||[]).indexOf(o.id)>=0) return false;
+    if(dependsOnChain(o.id, it.id)) return false; // would make a loop
+    return !q || (o.t+" "+o.row.n+" "+o.name).toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){
+    var ha = q && a.t.toLowerCase().indexOf(q)>=0 ? 0 : 1, hb = q && b.t.toLowerCase().indexOf(q)>=0 ? 0 : 1; // name matches first
+    return ha - hb || a.row.i - b.row.i || a.t.localeCompare(b.t);
+  }).slice(0,30);
+}
+function depSugHtml(it, where){
+  var q = depQ[it.id] || "", c = depCandidates(it, q), ix = Math.min(depIdx[it.id]||0, Math.max(0, c.length-1));
+  if(!c.length) return q ? '<div class="none" style="padding:6px 8px">No matching sub-items.</div>' : '';
+  return c.map(function(o, i){ return '<button type="button" data-depadd="'+esc(it.id)+'" data-dep="'+esc(o.id)+'" data-where="'+where+'"'+(i===ix?' class="on"':'')+'>'+esc(o.t)+' <span>'+esc(o.row.n)+(o.done?' · done':'')+'</span></button>'; }).join("");
+}
+function depHtml(it, where){
+  if(it.base) return "";
+  var ds = depItems(it), open = ds.filter(function(d){ return !d.done; }).length, ex = !!depOpen[it.id];
+  var card = '<button type="button" class="depc" data-depcard="'+esc(it.id)+'" aria-expanded="'+ex+'" title="Sub-items this one depends on">Depending on <b>'+ds.length+'</b>'+(open?' <span class="op">· '+open+' open</span>':'')+'</button>';
+  if(!ex) return card;
+  var list = ds.length ? ds.map(function(d){
+    return '<div class="dl">'+(d.done?'<span class="ok" title="Done">✓</span>':'<span class="pill '+status(d)[0]+'" style="font-size:10px;padding:1px 6px">'+status(d)[1]+'</span>')+
+      '<button type="button" class="dn" data-depgo="'+d.row.id+'">'+esc(d.t)+' <span class="dr">· '+esc(d.row.n)+'</span></button>'+
+      '<button type="button" class="x" data-deprm="'+esc(it.id)+'" data-dep="'+esc(d.id)+'" data-where="'+where+'" aria-label="Remove dependency on '+esc(d.t)+'" title="Remove">×</button></div>';
+  }).join("") : '<div class="none">Not depending on any sub-item yet.</div>';
+  return card + '<div class="depp" data-deppanel="'+esc(it.id)+'">'+list+
+    '<input type="search" class="depq" data-depq="'+esc(it.id)+'" data-where="'+where+'" value="'+esc(depQ[it.id]||"")+'" placeholder="Search sub-items to add" aria-label="Add a sub-item this one depends on" autocomplete="off">'+
+    '<div class="depsug" data-depsug="'+esc(it.id)+'" data-where="'+where+'">'+(depFocus && depFocus.id===it.id ? depSugHtml(it, where) : '')+'</div></div>';
+}
+function depSetFocus(id, where){
+  depFocus = {id:id, where:where};
+  var el = document.querySelector('[data-where="'+where+'"][data-depq="'+id+'"]'); if(el){ el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch(e){} }
+}
+function depChange(id, depId, add, where){
+  var it = item(id); if(!it || it.base) return;
+  var cur = (it.dep||[]).filter(function(x){ return x!==depId; });
+  if(add){ if(dependsOnChain(depId, id)) return; cur.push(depId); }
+  depQ[id] = ""; depIdx[id] = 0; depFocus = {id:id, where:where};
+  var p = patchItem(it, {dep:cur}); depSetFocus(id, where); return p;
+}
+function depClick(e){ // returns true if it handled the click
+  var t = e.target.closest && e.target.closest("[data-depcard],[data-depadd],[data-deprm],[data-depgo]"); if(!t) return false;
+  if(t.hasAttribute("data-depcard")){ var id = t.getAttribute("data-depcard"), wh = t.closest("#dr") ? "dr" : "list"; depOpen[id] = !depOpen[id]; refresh(true); if(depOpen[id]) depSetFocus(id, wh); }
+  else if(t.hasAttribute("data-depadd")) depChange(t.getAttribute("data-depadd"), t.getAttribute("data-dep"), true, t.getAttribute("data-where"));
+  else if(t.hasAttribute("data-deprm")) depChange(t.getAttribute("data-deprm"), t.getAttribute("data-dep"), false, t.getAttribute("data-where"));
+  else if(t.hasAttribute("data-depgo")) openDrawer(t.getAttribute("data-depgo"));
+  return true;
+}
+function depInput(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-depq")) return;
+  var id = el.getAttribute("data-depq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
+  depQ[id] = el.value; depIdx[id] = 0; depFocus = {id:id, where:where};
+  var box = document.querySelector('[data-where="'+where+'"][data-depsug="'+id+'"]'); if(box) box.innerHTML = depSugHtml(it, where);
+}
+function depKey(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-depq")) return;
+  var id = el.getAttribute("data-depq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
+  var c = depCandidates(it, depQ[id]), ix = depIdx[id]||0;
+  if(e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); depFocus = {id:id, where:where}; depIdx[id] = Math.max(0, Math.min(c.length-1, ix + (e.key==="ArrowDown"?1:-1))); var box = document.querySelector('[data-where="'+where+'"][data-depsug="'+id+'"]'); if(box) box.innerHTML = depSugHtml(it, where); }
+  else if(e.key==="Enter"){ e.preventDefault(); if(c.length) depChange(id, c[Math.min(ix, c.length-1)].id, true, where); }
+  else if(e.key==="Escape"){ e.stopPropagation(); depOpen[id] = false; depFocus = null; refresh(true); var card = document.querySelector('[data-depcard="'+id+'"]'); if(card) card.focus(); }
+}
+function depFocusIn(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-depq")) return;
+  var id = el.getAttribute("data-depq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
+  depFocus = {id:id, where:where};
+  var box = document.querySelector('[data-where="'+where+'"][data-depsug="'+id+'"]'); if(box && !box.innerHTML) box.innerHTML = depSugHtml(it, where);
+}
+function priSel(it, inList){ return '<select class="prisel" data-f="pri" data-k="'+esc(it.id)+'" aria-label="Priority">'+'<option value=""'+(it.pri?'':' selected')+'>'+(inList?'—':'Priority')+'</option>'+PRI.map(function(w){ return '<option'+(w===it.pri?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
+function stSel(it){ return '<select class="stsel st-'+STC[it.st]+'" data-f="st" data-k="'+esc(it.id)+'" aria-label="Status">'+STS.map(function(w){ return '<option'+(w===it.st?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
+function datePill(it){ var s = status(it); return (!it.base && (s[0]==="open" || s[0]==="done")) ? '' : '<span class="pill '+s[0]+'">'+s[1]+'</span>'; } // sub-items show their own status, so only date warnings here
+function priPill(it){ return it.pri ? '<span class="pill pr-'+it.pri+'">'+it.pri+' priority</span>' : ''; }
 function nameIn(it){ return '<input type="text" data-f="name" data-k="'+esc(it.id)+'" maxlength="60" value="'+esc(it.name)+'" placeholder="Add a name" aria-label="Person responsible">'; }
 function ckBtn(it){ return '<button type="button" class="ck" data-done="'+esc(it.id)+'" role="checkbox" aria-checked="'+(it.done?'true':'false')+'" aria-label="Mark '+esc(it.t)+' as '+(it.done?'not done':'done')+'">'+(it.done?'✓':'')+'</button>'; }
 function addForm(rowId, parent, label){
@@ -597,6 +726,7 @@ function addForm(rowId, parent, label){
     '<input name="t" type="text" maxlength="300" placeholder="'+esc(label)+'" aria-label="'+esc(label)+'" required>'+
     '<select name="p" aria-label="Responsible">'+WHO.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
     '<input name="n" type="text" maxlength="60" placeholder="Name (optional)" aria-label="Person responsible" style="width:130px">'+
+    '<select name="r" aria-label="Priority"><option value="">Priority</option>'+PRI.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
     '<input name="d" type="date" aria-label="Due date" min="2026-11-01" max="2028-12-31">'+
     '<button class="go" type="submit">Add</button></form>';
 }
@@ -604,11 +734,12 @@ function subHtml(s){
   var st = status(s);
   return '<div class="si'+(s.done?' done':'')+'">'+ckBtn(s)+'<span class="bd"><span class="nm">'+esc(s.t)+'</span>'+
     '<span class="sm"><span class="pill '+st[0]+'">'+st[1]+'</span>'+(s.due?'<span class="num">'+fmt(s.due)+'</span>':'')+'</span>'+
-    '<span class="ed">'+partySel(s)+nameIn(s)+'<button class="lnk del" data-del="'+esc(s.id)+'">Delete</button></span></span></div>';
+    '<span class="ed">'+partySel(s)+nameIn(s)+binBtn(s)+'</span></span></div>';
 }
 function itemHtml(it, showRow){
   var s = status(it), meta = [];
-  meta.push('<span class="pill '+s[0]+'">'+s[1]+'</span>');
+  meta.push(datePill(it));
+  if(it.pri) meta.push(priPill(it));
   if(grpBy !== "date") meta.push('<span class="num">'+(it.due ? fmt(it.due) : 'No date')+'</span>');
   if(it.dt) meta.push('<span>'+esc(it.dt)+'</span>');
   if(it.note) meta.push('<span>'+esc(it.note)+'</span>');
@@ -617,7 +748,7 @@ function itemHtml(it, showRow){
   return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+
     '<span class="bd"><span class="nm">'+(it.ref?'<span class="num" style="color:var(--ink-faint);font-weight:500">'+esc(it.ref)+'</span> · ':'')+esc(it.t)+'</span><span class="sm">'+meta.join("")+'</span>'+
     '<span class="sm" style="color:var(--ink-faint)">Source: '+esc(it.src)+'</span>'+
-    '<span class="ed">'+partySel(it)+nameIn(it)+''+(it.base?'':'<button type="button" class="delb" data-del="'+esc(it.id)+'" aria-label="Delete sub-item '+esc(it.t)+'">Delete sub-item</button>')+'</span>'+
+    '<span class="ed">'+partySel(it)+nameIn(it)+(it.base?'':stSel(it))+(it.base?'':priSel(it))+(it.base?'':binBtn(it))+depHtml(it, "dr")+'</span>'+
     '</span></div>';
 }
 function groupedHtml(items, showRow){
@@ -641,6 +772,7 @@ function actionsSect(items, showRow, rowId){
     '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div></div>';
 }
 function drawerClick(e){
+  if(depClick(e)) return;
   var t = e.target.closest && e.target.closest("button"); if(!t) return;
   if(t.hasAttribute("data-done")){ var it = item(t.getAttribute("data-done")); if(it) patchItem(it, {done: !it.done}); return; }
   if(t.hasAttribute("data-go")){ openDrawer(t.getAttribute("data-go")); return; }
@@ -660,10 +792,10 @@ function formSubmit(e){
   var fm = e.target; if(!fm.classList || !fm.classList.contains("addf")) return;
   e.preventDefault();
   var parent = fm.getAttribute("data-parent") || null;
-  var v = [fm.getAttribute("data-row"), parent, fm.elements.t.value, fm.elements.p.value, fm.elements.d.value, fm.elements.n.value];
+  var v = [fm.getAttribute("data-row"), parent, fm.elements.t.value, fm.elements.p.value, fm.elements.d.value, fm.elements.n.value, fm.elements.r ? fm.elements.r.value : ""];
   if(!String(v[2]).trim()) return;
   fm.reset(); if(parent) addFor = null;
-  addItem(v[0], v[1], v[2], v[3], v[4], v[5]);
+  addItem(v[0], v[1], v[2], v[3], v[4], v[5], v[6]);
 }
 function renderDrawer(){
   if(!openKey) return;
@@ -675,6 +807,7 @@ function renderDrawer(){
     dr.addEventListener("click", drawerClick);
     dr.addEventListener("change", function(e){ if(e.target.id === "dHide"){ hideDone = e.target.checked; refresh(true); } else fieldChange(e); });
     dr.addEventListener("submit", formSubmit);
+    dr.addEventListener("input", depInput); dr.addEventListener("keydown", depKey); dr.addEventListener("focusin", depFocusIn);
   }
   var body, title;
   if(openKey.indexOf("gate:") === 0){
@@ -703,9 +836,9 @@ function renderDrawer(){
   }
   dr.setAttribute("aria-label", title);
   // keep typed text in open add forms across re-renders
-  var keep = {}; Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")] = [fm.elements.t.value, fm.elements.p.value, fm.elements.n.value, fm.elements.d.value]; });
+  var keep = {}; Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")] = [fm.elements.t.value, fm.elements.p.value, fm.elements.n.value, fm.elements.d.value, fm.elements.r ? fm.elements.r.value : ""]; });
   dr.innerHTML = '<div class="dh"><h2>'+esc(title)+'</h2><button class="x" id="dClose" aria-label="Close">✕</button></div><div class="db">'+body+'</div>';
-  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ var k = keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")]; if(k){ fm.elements.t.value=k[0]; fm.elements.p.value=k[1]; fm.elements.n.value=k[2]; fm.elements.d.value=k[3]; } });
+  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ var k = keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")]; if(k){ fm.elements.t.value=k[0]; fm.elements.p.value=k[1]; fm.elements.n.value=k[2]; fm.elements.d.value=k[3]; if(fm.elements.r) fm.elements.r.value=k[4]||""; } });
 }
 function refresh(keepScroll){
   var db = document.querySelector("#dr .db"), st = db ? db.scrollTop : 0;
@@ -715,36 +848,38 @@ function refresh(keepScroll){
 document.addEventListener("keydown", function(e){ if(e.key==="Escape" && openKey) closeDrawer(); });
 
 /* ---- all actions list ---- */
-var L = {who:"All", name:"", st:"all", gate:"all", q:""};
+var L = {who:"All", name:"", st:"all", gate:"all", q:"", pri:"all"};
 function renderNames(){
   var sel = document.getElementById("fName"), names = uniq(allItems().map(function(i){ return i.name; }).filter(Boolean)).sort();
-  if(L.name && names.indexOf(L.name)<0) names.push(L.name);
-  sel.innerHTML = '<option value="">Anyone</option>'+names.map(function(n){ return '<option'+(n===L.name?' selected':'')+'>'+esc(n)+'</option>'; }).join("");
+  if(L.name && L.name!=="~none~" && names.indexOf(L.name)<0) names.push(L.name);
+  sel.innerHTML = '<option value="">Anyone</option><option value="~none~"'+(L.name==="~none~"?' selected':'')+'>Not named</option>'+names.map(function(n){ return '<option'+(n===L.name?' selected':'')+'>'+esc(n)+'</option>'; }).join("");
 }
 function renderList(){
   var q = L.q.trim().toLowerCase();
   var its = allItems().filter(function(it){
     if(L.who!=="All" && it.party!==L.who) return false;
-    if(L.name && it.name!==L.name) return false;
+    if(L.name==="~none~"){ if(it.name) return false; } else if(L.name && it.name!==L.name) return false;
     if(L.gate!=="all" && String(it.row.g)!==L.gate) return false;
+    if(L.pri!=="all" && (L.pri==="none" ? it.pri : it.pri!==L.pri)) return false;
     var s = status(it)[0];
     if(L.st==="over" && s!=="over") return false;
     if(L.st==="open" && it.done) return false;
     if(L.st==="done" && !it.done) return false;
+    if(L.st.indexOf("w:")===0 && (it.base || it.st!==L.st.slice(2))) return false;
     if(L.st==="soon"){ if(it.done || !it.due) return false; var n = days(TODAY, pd(it.due)); if(n<0 || n>14) return false; }
     if(q && [it.ref,it.t,it.note,it.dt,it.party,it.name,it.row.n].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   }).sort(function(a,b){ return (a.due||"9999").localeCompare(b.due||"9999") || a.row.i - b.row.i; });
-  var html = '<table><thead><tr><th aria-label="Done"></th><th>Action</th><th>Due</th><th>Responsible</th><th>Timeline row</th><th>Status</th></tr></thead><tbody>', mon = "";
+  var html = '<table><thead><tr><th aria-label="Done"></th><th>Action</th><th>Due</th><th>Responsible</th><th>Timeline row</th><th>Priority</th><th>Status</th></tr></thead><tbody>', mon = "";
   its.forEach(function(it){
     var s = status(it), m = it.due ? pd(it.due).toLocaleDateString("en-GB",{month:"long",year:"numeric"}) : "No date set";
-    if(m !== mon){ mon = m; html += '<tr class="mh"><td colspan="6">'+esc(m)+'</td></tr>'; }
+    if(m !== mon){ mon = m; html += '<tr class="mh"><td colspan="7">'+esc(m)+'</td></tr>'; }
     var par = it.parent ? item(it.parent) : null;
     html += '<tr class="ar" data-id="'+it.row.id+'" tabindex="0"><td class="c-ck">'+ckBtn(it)+'</td><td class="c-act">'+(it.ref?'<span class="ref">'+esc(it.ref)+'</span> · ':'')+(par?'↳ ':'')+esc(it.t)+
-      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span>'+(it.base?'':'<button type="button" class="delb" data-del="'+esc(it.id)+'" aria-label="Delete sub-item '+esc(it.t)+'">Delete</button>')+'</td>'+
-      '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td><td>'+partyTag(it.party)+(it.name?'<br><span class="namechip">'+esc(it.name)+'</span>':'')+'</td><td class="rowname">'+esc(it.row.n)+'</td><td><span class="pill '+s[0]+'">'+s[1]+'</span></td></tr>';
+      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span>'+(it.base?'':'<div class="ed" style="margin-top:4px">'+binBtn(it)+depHtml(it, "list")+'</div>')+'</td>'+
+      '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td><td class="c-who">'+partyTag(it.party)+'<br>'+nameIn(it)+'</td><td class="rowname">'+esc(it.row.n)+'</td><td class="c-pri">'+(it.base?'<span class="none">—</span>':priSel(it, true))+'</td><td class="c-st">'+(it.base?'<span class="pill '+s[0]+'">'+s[1]+'</span>':stSel(it)+datePill(it))+'</td></tr>';
   });
-  if(!its.length) html += '<tr><td colspan="6" class="none">No actions match these filters.</td></tr>';
+  if(!its.length) html += '<tr><td colspan="7" class="none">No actions match these filters.</td></tr>';
   document.getElementById("list").innerHTML = html + '</tbody></table>';
   document.getElementById("acount").textContent = "Showing "+its.length+" of "+allItems().length+" actions";
 }
@@ -765,8 +900,15 @@ function describe(h){
     if(o && !n) return "Removed "+name;
   }
   o = o || {}; n = n || {};
-  if(!!o.done !== !!n.done) parts.push(n.done ? "marked done" : "marked not done");
+  var ost = o.st || (o.done ? "Done" : "Not started"), nst = n.st || (n.done ? "Done" : "Not started");
+  if(h.k.indexOf("s:")===0 && ost !== nst) parts.push("status set to "+nst);
+  else if(!!o.done !== !!n.done) parts.push(n.done ? "marked done" : "marked not done");
   if((o.party||"") !== (n.party||"") && n.party) parts.push("responsible set to "+n.party);
+  var od = o.dep||[], nd = n.dep||[], dAdd = nd.filter(function(x){ return od.indexOf(x)<0; }), dRm = od.filter(function(x){ return nd.indexOf(x)<0; });
+  var dn = function(x){ var v = OV["s:"+x]; return '"'+short(v && v.text ? v.text : "a sub-item")+'"'; };
+  if(dAdd.length) parts.push("now depends on "+dAdd.map(dn).join(", "));
+  if(dRm.length) parts.push("no longer depends on "+dRm.map(dn).join(", "));
+  if((o.pri||"") !== (n.pri||"")) parts.push(n.pri ? "priority set to "+n.pri : "priority cleared");
   if((o.name||"") !== (n.name||"")) parts.push(n.name ? "name set to "+n.name : "name cleared");
   if((o.text||"") !== (n.text||"") && o.text) parts.push("text changed");
   return name+": "+(parts.join(", ") || "updated");
@@ -832,9 +974,14 @@ function init(){
   fg.innerHTML = '<option value="all">All</option>' + GATES.map(function(g,i){ return '<option value="'+(i+1)+'">'+esc(g.k)+' · '+fmt(g.d)+'</option>'; }).join("");
   fg.addEventListener("change", function(){ L.gate = fg.value; renderList(); });
   document.getElementById("fSt").addEventListener("change", function(e){ L.st = e.target.value; renderList(); });
+  document.getElementById("fPri").addEventListener("change", function(e){ L.pri = e.target.value; renderList(); });
   document.getElementById("fQ").addEventListener("input", function(e){ L.q = e.target.value; renderList(); });
   var list = document.getElementById("list");
+  list.addEventListener("change", fieldChange);
+  list.addEventListener("input", depInput); list.addEventListener("keydown", depKey); list.addEventListener("focusin", depFocusIn);
   list.addEventListener("click", function(e){
+    if(depClick(e)) return;
+    if(e.target.closest("select,input,.depp")) return;
     var ck = e.target.closest("button[data-done]");
     if(ck){ var it = item(ck.getAttribute("data-done")); if(it) patchItem(it, {done:!it.done}); return; }
     var dl = e.target.closest("button[data-del]");

@@ -37,3 +37,5 @@ Cloudflare connector, with the same checks. Both show the same edits.
    items or rows removed since `main`, and repeated or invalid ids. Removed ids stop the check until you
    add `--allow-removed`.
 4. Open a PR and merge it to `main`. Workers Builds deploys `stakeholders-cc`.
+
+- **Joined rows:** when rows are joined, give the joined row a new id and map every old row id to it in `ROWALIAS` in the page. Sub-items saved under an old id then show under the joined row. Never remove an entry from `ROWALIAS`. `netbet-check.mjs` will list the old ids as removed rows, so run it with `--allow-removed` for that push.
