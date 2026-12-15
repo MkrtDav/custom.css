@@ -8,7 +8,8 @@
 
 const HOST = "netbet.stakeholders.cc";
 const PARTIES = ["Digitain", "Netbet"];
-const KEY = /^(a|s):[A-Za-z0-9_-]{1,64}$/;
+const WHO = ["Digitain", "Netbet", "Both"]; // responsible on sub-items; "" means not set
+const KEY = /^(a|s|t):[A-Za-z0-9_-]{1,64}$/;
 const ROW = /^[a-z0-9]{1,20}$/;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_ADDED = 2000;
@@ -26,16 +27,22 @@ const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 // Only known fields, with limits. Returns null when the value is not acceptable.
 const STATUSES = ["Not started", "In progress", "Pending", "Done"]; // sub-item work status
 const PRIORITIES = ["Critical", "High", "Medium", "Low"]; // sub-item priority; "" means not set
+const TYPES = ["Action", "Requirement", "Decision"]; // sub-item type; "" means not set
 
 function clean(key, v) {
   if (!v || typeof v !== "object" || Array.isArray(v)) return null;
   const out = {};
-  if (v.party !== undefined) { if (!PARTIES.includes(v.party)) return null; out.party = v.party; }
+  if (v.party !== undefined) { if (!(key.startsWith("s:") ? [...WHO, ""] : PARTIES).includes(v.party)) return null; out.party = v.party; }
   if (v.name !== undefined) out.name = str(v.name, 60);
   if (v.done !== undefined) out.done = v.done === true;
   // a: keys are edits on plan items; label keeps the item's text so an edit stays readable
   // if a later version of the page drops the item.
   if (key.startsWith("a:")) { if (v.label !== undefined) out.label = str(v.label, 300); return out; }
+  // t: keys are team members: party, name, role
+  if (key.startsWith("t:")) {
+    if (!out.party || !out.name) return null;
+    return { party: out.party, name: out.name, role: str(v.role, 120), deleted: v.deleted === true, at: Number.isFinite(v.at) ? Math.floor(v.at) : Date.now() };
+  }
   // added item
   if (!ROW.test(v.row || "")) return null;
   out.row = v.row;
@@ -46,12 +53,13 @@ function clean(key, v) {
   out.due = typeof v.due === "string" && ISO.test(v.due) ? v.due : "";
   out.deleted = v.deleted === true;
   out.pri = PRIORITIES.includes(v.pri) ? v.pri : "";
+  out.ty = TYPES.includes(v.ty) ? v.ty : "";
   // work status; "Done" always matches the done tick
   out.st = out.done ? "Done" : (STATUSES.includes(v.st) && v.st !== "Done" ? v.st : "Not started");
   // ids of other sub-items this one depends on
   out.dep = Array.isArray(v.dep) ? [...new Set(v.dep.filter((x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(x)))].slice(0, 50) : [];
   out.at = Number.isFinite(v.at) ? Math.floor(v.at) : Date.now();
-  if (!out.party) out.party = "Digitain";
+  if (out.party === undefined) out.party = "Digitain";
   return out;
 }
 
