@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-15.5 -->
+<!-- page version 2026-12-15.6 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -318,7 +318,7 @@ select.tysel{font-size:12px}
   </header>
   <div class="toolbar">
     <span class="note">Shared working page for Digitain and NetBet. Anyone with this link can tick items, set who is responsible and add sub-items. Changes save for everyone.</span>
-    <label class="me" for="me">Your name <input id="me" type="text" maxlength="40" placeholder="Shown in the change log" autocomplete="name"></label>
+    <label class="me" for="me">Your name <input id="me" type="text" maxlength="40" placeholder="Saved with your changes" autocomplete="name"></label>
     <span class="sync" id="sync" role="status" aria-live="polite">Loading…</span>
   </div>
 
@@ -346,9 +346,12 @@ select.tysel{font-size:12px}
   </div>
   <div class="list" id="list"></div>
 
+  <!-- change log: still recorded and loaded, hidden from view on request (Dec 15) -->
+  <div id="histbox" hidden>
   <h2 class="sec">Recent changes</h2>
   <div class="note">Every change is logged here. Undo puts an item back the way it was before that change.</div>
   <div class="hist" id="hist"></div>
+  </div>
   <details class="hist orph" id="orph" hidden></details>
 </div>
 <script>
