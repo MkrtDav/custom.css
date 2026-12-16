@@ -276,11 +276,23 @@ button.dnm:hover{color:var(--primary);text-decoration:underline}
 .depsug button:hover,.depsug button.on{background:var(--primary-soft)}
 .depsug button:hover .plus,.depsug button.on .plus{opacity:1}
 .depsug .more,.depsug .empty{padding:9px 10px;font-size:12px;color:var(--ink-faint)}
+/* related tasks: free-text links on a sub-item */
+.rli{flex:0 0 15px;width:15px;height:15px;margin-top:2px;color:var(--ink-faint)}
+.rlk{font-size:12.5px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;line-height:1.35}
+.rlk:hover{color:var(--ink)}
+.rltx{font-size:12.5px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.rltx a.ul{white-space:normal}
+.depp textarea.relq{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;width:100%;min-height:64px;resize:vertical;line-height:1.4}
+.depp textarea.relq:focus{border-color:var(--primary);outline:none}
+.rla{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rla .go{border:0;background:var(--primary);color:var(--surface);border-radius:6px;padding:6px 14px;font-size:12.5px;font-weight:600;min-height:30px;cursor:pointer}
+.rla .go:disabled{opacity:.45;cursor:default}
+.rla .hint{font-size:11.5px;color:var(--ink-faint)}
 .ul{color:var(--primary);font-weight:500;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .db{overflow-x:hidden}
 #dr .si .nm,.list td.c-act{overflow-wrap:anywhere}
 #dr .si .hd > *{min-width:0}
-@media (max-width:640px){.depp input.depq{font-size:16px}}
+@media (max-width:640px){.depp input.depq,.depp textarea.relq{font-size:16px}}
 .delb:hover,.delb:focus-visible{color:var(--ink-soft);background:var(--line-soft)}
 td .delb{display:inline-flex}
 .subs{margin:6px 0 0 4px;padding-left:10px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -426,14 +438,21 @@ function seedCopy(){ return JSON.parse(JSON.stringify(SEED)); }
 var OV = seedCopy(), SIG = "", HIST = [], online = false;
 function meName(){ try { return (localStorage.getItem("netbet-me") || "").slice(0,40); } catch(e){ return ""; } }
 
+var RELMAX = 20, RELLEN = 500;
+function relClean(a){ // related-task entries: trimmed strings, no repeats, limited in size and number
+  if(!Array.isArray(a)) return [];
+  var out = [];
+  a.forEach(function(x){ if(typeof x!=="string") return; x = x.trim().slice(0, RELLEN); if(x && out.indexOf(x)<0) out.push(x); });
+  return out.slice(0, RELMAX);
+}
 function item(id){ // a base action or an added item, merged with saved changes
   var b = BASE[id];
   if(b){ var o = OV["a:"+id] || {}; return {id:id, key:"a:"+id, base:true, row:BY[b.row], ref:b.ref, t:b.t, due:b.due, dt:b.dt, note:b.note, src:b.src,
-           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null, pri:"", ty:"", dep:[], st: o.done ? "Done" : ""}; }
+           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null, pri:"", ty:"", dep:[], rel:[], st: o.done ? "Done" : ""}; }
   var v = OV["s:"+id]; if(!v || v.deleted || !BY[v.row]) return null;
   return {id:id, key:"s:"+id, base:false, row:BY[v.row], ref:"", t:v.text||"", due:isISO(v.due)?v.due:"", dt:"", note:"", src:"Added on this page",
           party: WHO.indexOf(v.party)>=0 ? v.party : (v.party==="" ? "" : "Digitain"), name: v.name || "", done: !!v.done, parent: null, at:v.at||0,
-          pri: PRI.indexOf(v.pri)>=0 ? v.pri : "", ty: TYP.indexOf(v.ty)>=0 ? v.ty : "", st: v.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started"), dep: Array.isArray(v.dep) ? v.dep.filter(function(x){ return typeof x==="string"; }) : []}; // older saved sub-items of actions show at row level
+          pri: PRI.indexOf(v.pri)>=0 ? v.pri : "", ty: TYP.indexOf(v.ty)>=0 ? v.ty : "", st: v.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started"), dep: Array.isArray(v.dep) ? v.dep.filter(function(x){ return typeof x==="string"; }) : [], rel: relClean(v.rel)}; // older saved sub-items of actions show at row level
 }
 function added(){ return Object.keys(OV).filter(function(k){ return k.indexOf("s:")===0; }).map(function(k){ return item(k.slice(2)); }).filter(Boolean); }
 function topItems(r){ // actions shown in a row, in plan order, then added ones
@@ -516,6 +535,7 @@ function clean(key, v){
   out.ty = TYP.indexOf(v.ty)>=0 ? v.ty : "";
   out.st = out.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started");
   out.dep = Array.isArray(v.dep) ? v.dep.filter(function(x, i, a){ return typeof x==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(x) && a.indexOf(x)===i; }).slice(0,50) : [];
+  out.rel = relClean(v.rel); // related tasks: links or short notes
   out.at = isFinite(v.at) ? Math.floor(v.at) : Date.now();
   if(out.party === undefined) out.party = "Digitain";
   return out;
@@ -838,16 +858,17 @@ function depSugHtml(it, where){
   if(all.length > c.length) html += '<div class="more">'+(all.length-c.length)+' more. Type to narrow the list.</div>';
   return html;
 }
-function depHtml(it, where){
+function depHtml(it, where, part){ // part: "card" for the button, "panel" for the open panel
   if(it.base) return "";
   var ds = depItems(it), open = ds.filter(function(d){ return !d.done; }).length, ex = !!depOpen[it.id], pid = where+'-'+esc(it.id);
   var card = '<button type="button" class="depc" data-depcard="'+esc(it.id)+'" aria-expanded="'+ex+'" aria-controls="dpp-'+pid+'" title="Sub-items this one depends on">Depending on <b>'+ds.length+'</b>'+(open?' <span class="op">· '+open+' open</span>':(ds.length?' <span class="okk">· all done</span>':''))+'</button>';
-  if(!ex) return card;
+  if(part==='card') return card;
+  if(!ex) return '';
   var dlist = ds.length ? '<div class="dlist">'+ds.map(function(d){
     return '<div class="dpi'+(d.done?' done':'')+'">'+depDot(d)+'<span class="dtx"><button type="button" class="dnm" data-depgo="'+esc(d.row.id)+'" title="Open '+esc(d.row.n)+'">'+rich(d.t, false)+'</button><span class="dmeta">'+depMeta(d, true)+'</span></span>'+
       '<button type="button" class="rm" data-deprm="'+esc(it.id)+'" data-dep="'+esc(d.id)+'" data-where="'+where+'" aria-label="Remove dependency on '+esc(d.t)+'" title="Remove dependency">×</button></div>';
   }).join("")+'</div>' : '<div class="none">Not depending on any sub-item yet.</div>';
-  return card + '<div class="depp" id="dpp-'+pid+'" data-deppanel="'+esc(it.id)+'">'+
+  return '<div class="depp" id="dpp-'+pid+'" data-deppanel="'+esc(it.id)+'">'+
     '<div class="dph"><span>Depending on · '+ds.length+'</span><button type="button" class="dcl" data-depcard="'+esc(it.id)+'">Close</button></div>'+dlist+
     '<div class="dph"><span>Add a dependency</span></div>'+
     '<div class="dqw">'+SRCH+'<input type="search" class="depq" data-depq="'+esc(it.id)+'" data-where="'+where+'" value="'+esc(depQ[it.id]||"")+'" placeholder="Search by name, row or person" aria-label="Search sub-items this one depends on" role="combobox" aria-expanded="true" aria-controls="dsg-'+pid+'" aria-autocomplete="list" autocomplete="off"></div>'+
@@ -866,7 +887,7 @@ function depChange(id, depId, add, where){
 }
 function depClick(e){ // returns true if it handled the click
   var t = e.target.closest && e.target.closest("[data-depcard],[data-depadd],[data-deprm],[data-depgo]"); if(!t) return false;
-  if(t.hasAttribute("data-depcard")){ var id = t.getAttribute("data-depcard"), wh = t.closest("#dr") ? "dr" : "list"; depOpen[id] = !depOpen[id]; refresh(true); if(depOpen[id]) depSetFocus(id, wh); else { depFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-depcard="'+id+'"]'); if(cd) cd.focus(); } }
+  if(t.hasAttribute("data-depcard")){ var id = t.getAttribute("data-depcard"), wh = t.closest("#dr") ? "dr" : "list"; depOpen[id] = !depOpen[id]; if(depOpen[id]) relOpen[id] = false; refresh(true); if(depOpen[id]) depSetFocus(id, wh); else { depFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-depcard="'+id+'"]'); if(cd) cd.focus(); } }
   else if(t.hasAttribute("data-depadd")) depChange(t.getAttribute("data-depadd"), t.getAttribute("data-dep"), true, t.getAttribute("data-where"));
   else if(t.hasAttribute("data-deprm")) depChange(t.getAttribute("data-deprm"), t.getAttribute("data-dep"), false, t.getAttribute("data-where"));
   else if(t.hasAttribute("data-depgo")) openDrawer(t.getAttribute("data-depgo"));
@@ -891,6 +912,83 @@ function depFocusIn(e){
   var id = el.getAttribute("data-depq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
   depFocus = {id:id, where:where};
   var box = document.querySelector('[data-where="'+where+'"][data-depsug="'+id+'"]'); if(box && !box.innerHTML) box.innerHTML = depSugHtml(it, where);
+}
+/* ---- related tasks: links to tasks elsewhere (Jira and so on), typed or pasted freely ---- */
+var relOpen = {}, relQ = {}, relFocus = null;
+var LINKI = '<svg class="rli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+var ONEURL = /^https?:\/\/[^\s<>"']+$/i;
+function isWebUrl(u){ if(!ONEURL.test(u)) return false; try { var a = new URL(u); return a.protocol==="http:" || a.protocol==="https:"; } catch(e){ return false; } }
+function relEntryHtml(s){ // a bare web address becomes one clickable link; other text keeps any addresses inside it clickable
+  if(isWebUrl(s)) return '<a class="rlk" href="'+esc(s)+'" target="_blank" rel="noopener noreferrer" title="'+esc(s)+'">'+esc(shortUrl(s))+' ↗</a><span class="dmeta">'+esc(s)+'</span>';
+  return '<span class="rltx">'+rich(s, true)+'</span>';
+}
+function relParse(text){ // one entry per line; a line holding only addresses gives one entry per address
+  var out = [];
+  String(text||"").split(/\r?\n/).forEach(function(line){
+    line = line.trim(); if(!line) return;
+    var parts = line.split(/[\s,;]+/).filter(Boolean);
+    if(parts.length > 1 && parts.every(isWebUrl)) parts.forEach(function(p){ out.push(p); });
+    else out.push(line);
+  });
+  return out;
+}
+function relHtml(it, where, part){
+  if(it.base) return "";
+  var rs = it.rel || [], ex = !!relOpen[it.id], pid = where+'-'+esc(it.id);
+  var card = '<button type="button" class="depc" data-relcard="'+esc(it.id)+'" aria-expanded="'+ex+'" aria-controls="rlp-'+pid+'" title="Links to related tickets">Related tickets <b>'+rs.length+'</b></button>';
+  if(part==='card') return card;
+  if(!ex) return '';
+  var list = rs.length ? '<div class="dlist">'+rs.map(function(r, i){
+    return '<div class="dpi">'+LINKI+'<span class="dtx">'+relEntryHtml(r)+'</span>'+
+      '<button type="button" class="rm" data-relrm="'+esc(it.id)+'" data-ix="'+i+'" data-where="'+where+'" aria-label="Remove related ticket '+esc(r)+'" title="Remove">×</button></div>';
+  }).join("")+'</div>' : '<div class="none">No related tickets yet.</div>';
+  var full = rs.length >= RELMAX;
+  return '<div class="depp" id="rlp-'+pid+'" data-relpanel="'+esc(it.id)+'">'+
+    '<div class="dph"><span>Related tickets · '+rs.length+'</span><button type="button" class="dcl" data-relcard="'+esc(it.id)+'">Close</button></div>'+list+
+    '<div class="dph"><span>Add ticket links</span></div>'+
+    (full ? '<div class="none">This sub-item has the most links it can hold ('+RELMAX+'). Remove one to add another.</div>' :
+    '<textarea class="relq" data-relq="'+esc(it.id)+'" data-where="'+where+'" rows="3" maxlength="4000" placeholder="Paste one or more ticket links, one per line" aria-label="Ticket links to add to '+esc(it.t)+'">'+esc(relQ[it.id]||"")+'</textarea>'+
+    '<div class="rla"><button type="button" class="go" data-reladd="'+esc(it.id)+'" data-where="'+where+'">Add</button><span class="hint">Ctrl+Enter also adds</span></div>')+
+    '</div>';
+}
+function linksHtml(it, where){ // Depending on and Related tickets buttons stay together; the open one's panel goes below both
+  return depHtml(it, where, 'card') + relHtml(it, where, 'card') + depHtml(it, where, 'panel') + relHtml(it, where, 'panel');
+}
+function relSetFocus(id, where){
+  relFocus = {id:id, where:where};
+  var el = document.querySelector('[data-where="'+where+'"][data-relq="'+id+'"]'); if(el){ el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch(e){} }
+}
+function relAdd(id, where){
+  var it = item(id); if(!it || it.base) return;
+  var el = document.querySelector('[data-where="'+where+'"][data-relq="'+id+'"]'), text = el ? el.value : (relQ[id]||"");
+  var cur = (it.rel||[]).slice(), fresh = relParse(text).map(function(x){ return x.slice(0, RELLEN); }).filter(function(x){ return cur.indexOf(x)<0; });
+  if(!fresh.length){ relQ[id] = ""; if(el) el.value = ""; return; }
+  var room = RELMAX - cur.length, take = fresh.slice(0, Math.max(0, room));
+  relQ[id] = fresh.slice(take.length).join("\n"); // anything over the limit stays in the box
+  var p = patchItem(it, {rel: relClean(cur.concat(take))}); relSetFocus(id, where); return p;
+}
+function relRemove(id, ix, where){
+  var it = item(id); if(!it || it.base) return;
+  var cur = (it.rel||[]).filter(function(x, i){ return i !== ix; });
+  var p = patchItem(it, {rel:cur}); relSetFocus(id, where); return p;
+}
+function relClick(e){ // returns true if it handled the click
+  var t = e.target.closest && e.target.closest("[data-relcard],[data-reladd],[data-relrm]"); if(!t) return false;
+  var wh = t.getAttribute("data-where") || (t.closest("#dr") ? "dr" : "list");
+  if(t.hasAttribute("data-relcard")){ var id = t.getAttribute("data-relcard"); relOpen[id] = !relOpen[id]; if(relOpen[id]) depOpen[id] = false; refresh(true); if(relOpen[id]) relSetFocus(id, wh); else { relFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-relcard="'+id+'"]'); if(cd) cd.focus(); } }
+  else if(t.hasAttribute("data-reladd")) relAdd(t.getAttribute("data-reladd"), wh);
+  else if(t.hasAttribute("data-relrm")) relRemove(t.getAttribute("data-relrm"), +t.getAttribute("data-ix"), wh);
+  return true;
+}
+function relInput(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-relq")) return;
+  relQ[el.getAttribute("data-relq")] = el.value;
+}
+function relKey(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-relq")) return;
+  var id = el.getAttribute("data-relq"), where = el.getAttribute("data-where");
+  if(e.key==="Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); relAdd(id, where); }
+  else if(e.key==="Escape"){ e.stopPropagation(); relOpen[id] = false; relFocus = null; refresh(true); var card = document.querySelector((where==="dr"?"#dr ":"#list ")+'.depc[data-relcard="'+id+'"]'); if(card) card.focus(); }
 }
 function priSel(it, inList){ return '<select class="prisel" data-f="pri" data-k="'+esc(it.id)+'" aria-label="Priority">'+'<option value=""'+(it.pri?'':' selected')+'>'+(inList?'—':'Priority')+'</option>'+PRI.map(function(w){ return '<option'+(w===it.pri?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
 function tySel(it, inList){ return '<select class="tysel" data-f="ty" data-k="'+esc(it.id)+'" aria-label="Type">'+'<option value=""'+(it.ty?'':' selected')+'>'+(inList?'—':'Type')+'</option>'+TYP.map(function(w){ return '<option'+(w===it.ty?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
@@ -927,7 +1025,7 @@ function itemHtml(it, showRow){
   return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+
     '<span class="bd"><span class="hd">'+(it.base?'':tyTag(it))+'<span class="nm">'+(it.ref?'<span class="num" style="color:var(--ink-faint);font-weight:500">'+esc(it.ref)+'</span> · ':'')+rich(it.t, true)+'</span><span class="sm">'+meta.join("")+'</span></span>'+
     (it.base ? '<span class="src">Source: '+esc(it.src)+'</span>' : '')+
-    '<span class="ed">'+(it.base?'':tySel(it))+partySel(it)+nameIn(it)+(it.base?'':stSel(it))+(it.base?'':priSel(it))+(it.base?'':binBtn(it))+depHtml(it, "dr")+'</span>'+
+    '<span class="ed">'+(it.base?'':tySel(it))+partySel(it)+nameIn(it)+(it.base?'':stSel(it))+(it.base?'':priSel(it))+(it.base?'':binBtn(it))+linksHtml(it, "dr")+'</span>'+
     '</span></div>';
 }
 function groupedHtml(items, showRow){
@@ -952,7 +1050,7 @@ function actionsSect(items, showRow, rowId){
     '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div></div>';
 }
 function drawerClick(e){
-  if(depClick(e)) return;
+  if(depClick(e) || relClick(e)) return;
   var t = e.target.closest && e.target.closest("button"); if(!t) return;
   if(t.hasAttribute("data-done")){ var it = item(t.getAttribute("data-done")); if(it) patchItem(it, {done: !it.done}); return; }
   if(t.hasAttribute("data-go")){ openDrawer(t.getAttribute("data-go")); return; }
@@ -1001,6 +1099,7 @@ function renderDrawer(){
     dr.addEventListener("change", function(e){ if(e.target.id === "dHide"){ hideDone = e.target.checked; refresh(true); } else if(e.target.getAttribute && e.target.getAttribute("data-tf")) teamChange(e); else fieldChange(e); });
     dr.addEventListener("submit", formSubmit);
     dr.addEventListener("input", depInput); dr.addEventListener("keydown", depKey); dr.addEventListener("focusin", depFocusIn);
+    dr.addEventListener("input", relInput); dr.addEventListener("keydown", relKey);
   }
   var body, title;
   if(openKey === "team"){
@@ -1074,7 +1173,7 @@ function renderList(){
     if(m !== mon){ mon = m; html += '<tr class="mh"><td colspan="8">'+esc(m)+'</td></tr>'; }
     var par = it.parent ? item(it.parent) : null;
     html += '<tr class="ar" data-id="'+it.row.id+'" tabindex="0"><td class="c-ck">'+ckBtn(it)+'</td><td class="c-ty">'+(it.base?'<span class="none">—</span>':tySel(it, true))+'</td><td class="c-act">'+(it.ref?'<span class="ref">'+esc(it.ref)+'</span> · ':'')+(par?'↳ ':'')+rich(it.t, true)+
-      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span>'+(it.base?'':'<div class="ed" style="margin-top:4px">'+binBtn(it)+depHtml(it, "list")+'</div>')+'</td>'+
+      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span>'+(it.base?'':'<div class="ed" style="margin-top:4px">'+binBtn(it)+linksHtml(it, "list")+'</div>')+'</td>'+
       '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td><td class="c-who">'+partyTag(it.party)+'<br>'+nameIn(it)+'</td><td class="rowname">'+esc(it.row.n)+'</td><td class="c-pri">'+(it.base?'<span class="none">—</span>':priSel(it, true))+'</td><td class="c-st">'+(it.base?'<span class="pill '+s[0]+'">'+s[1]+'</span>':stSel(it)+datePill(it))+'</td></tr>';
   });
   if(!its.length) html += '<tr><td colspan="8" class="none">No actions match these filters.</td></tr>';
@@ -1118,6 +1217,9 @@ function describe(h){
   var dn = function(x){ var v = OV["s:"+x]; return '"'+short(v && v.text ? v.text : "a sub-item")+'"'; };
   if(dAdd.length) parts.push("now depends on "+dAdd.map(dn).join(", "));
   if(dRm.length) parts.push("no longer depends on "+dRm.map(dn).join(", "));
+  var orl = o.rel||[], nrl = n.rel||[], rAdd = nrl.filter(function(x){ return orl.indexOf(x)<0; }).length, rRm = orl.filter(function(x){ return nrl.indexOf(x)<0; }).length;
+  if(rAdd) parts.push(rAdd===1 ? "related ticket added" : rAdd+" related tickets added");
+  if(rRm) parts.push(rRm===1 ? "related ticket removed" : rRm+" related tickets removed");
   if((o.ty||"") !== (n.ty||"")) parts.push(n.ty ? "type set to "+n.ty : "type cleared");
   if((o.pri||"") !== (n.pri||"")) parts.push(n.pri ? "priority set to "+n.pri : "priority cleared");
   if((o.name||"") !== (n.name||"")) parts.push(n.name ? "name set to "+n.name : "name cleared");
@@ -1193,9 +1295,10 @@ function init(){
   var list = document.getElementById("list");
   list.addEventListener("change", fieldChange);
   list.addEventListener("input", depInput); list.addEventListener("keydown", depKey); list.addEventListener("focusin", depFocusIn);
+  list.addEventListener("input", relInput); list.addEventListener("keydown", relKey);
   list.addEventListener("click", function(e){
-    if(depClick(e)) return;
-    if(e.target.closest("select,input,a,.depp")) return;
+    if(depClick(e) || relClick(e)) return;
+    if(e.target.closest("select,input,textarea,a,.depp")) return;
     var ck = e.target.closest("button[data-done]");
     if(ck){ var it = item(ck.getAttribute("data-done")); if(it) patchItem(it, {done:!it.done}); return; }
     var dl = e.target.closest("button[data-del]");
