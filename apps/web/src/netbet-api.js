@@ -58,6 +58,8 @@ function clean(key, v) {
   out.st = out.done ? "Done" : (STATUSES.includes(v.st) && v.st !== "Done" ? v.st : "Not started");
   // ids of other sub-items this one depends on
   out.dep = Array.isArray(v.dep) ? [...new Set(v.dep.filter((x) => typeof x === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(x)))].slice(0, 50) : [];
+  // related tasks: links (or short notes) to tasks kept elsewhere, such as Jira
+  out.rel = Array.isArray(v.rel) ? [...new Set(v.rel.filter((x) => typeof x === "string").map((x) => x.trim().slice(0, 500)).filter(Boolean))].slice(0, 20) : [];
   out.at = Number.isFinite(v.at) ? Math.floor(v.at) : Date.now();
   if (out.party === undefined) out.party = "Digitain";
   return out;
