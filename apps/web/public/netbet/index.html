@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-15.6 -->
+<!-- page version 2026-12-18.2 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -104,6 +104,16 @@ button.lab:hover{background:var(--primary-soft)}
 .gtag:hover{filter:brightness(1.15)}
 .tl-today{position:absolute;top:0;bottom:0;border-left:2px solid var(--danger);z-index:2;pointer-events:none}
 .tl-todaytag{position:absolute;top:7px;transform:translateX(-50%);background:var(--danger);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;z-index:3}
+/* dependency arrows */
+.deps{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.deps path{fill:none;stroke:var(--ink-faint);stroke-width:1.3;opacity:.8}
+.deps polygon{fill:var(--ink-faint);opacity:.8}
+.deps g.cr path{stroke:var(--crit);opacity:.75}
+.deps g.cr polygon{fill:var(--crit);opacity:.75}
+.deps.hov g{opacity:.15}
+.deps.hov g.on{opacity:1}
+.deps g.on path{stroke-width:2.2;opacity:1}
+.deps g.on polygon{opacity:1}
 .bar{position:absolute;top:7px;height:20px;border-radius:6px;border:0;padding:0 7px;display:flex;align-items:center;overflow:hidden;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .bar:hover{filter:brightness(.92)}
 .bar .fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.32)}
@@ -197,7 +207,7 @@ select.stsel.st-dn{color:var(--ok);background:var(--ok-soft);border-color:var(--
 .grp .gh span:last-child{font-weight:500;color:var(--ink-faint)}
 .si{display:flex;gap:9px;padding:8px 10px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
 .si:last-child{border-bottom:0}
-.ck{flex:0 0 16px;height:16px;border-radius:4px;border:1.5px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding:0;background:transparent}
+.ck{flex:0 0 auto;width:16px;min-width:16px;height:16px;min-height:16px;box-sizing:border-box;line-height:1;border-radius:4px;border:1.5px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;padding:0;background:transparent}
 .ck:hover{border-color:var(--primary)}
 .si.done .ck{background:var(--ok);border-color:var(--ok)}
 .si .bd{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
@@ -321,11 +331,90 @@ select.tysel{font-size:12px}
 .list td.c-who input:placeholder-shown{border-style:dashed}
 .list .ck{margin-top:0}
 .namechip{font-size:11.5px;color:var(--ink)}
+
+/* Dec 17: risk register, tabs, Jira-style sub-item fields, people picked from the team list */
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.teamb .cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;font-size:11px;font-weight:700;background:var(--line-soft);color:var(--ink-soft);text-align:center}
+.teamb .cnt.hi{background:var(--danger);color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:transparent;padding:7px 10px 8px;font-size:12.5px;font-weight:500;color:var(--ink-soft);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;border-radius:6px 6px 0 0}
+.tabs button:hover{color:var(--primary);background:var(--primary-soft)}
+.tabs button[aria-selected=true]{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+.tabs .tc{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--line-soft);color:var(--ink-soft);font-size:11px;font-weight:600;text-align:center}
+.tabs button[aria-selected=true] .tc{background:var(--primary-soft);color:var(--primary)}
+.tabs .tc.rk{background:var(--danger-soft);color:var(--danger)}
+.ilist{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#dr .si2{padding:8px 10px 8px 8px;gap:8px}
+.lc{flex:0 0 28px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.jkv textarea.cmt{width:100%;min-height:54px;resize:vertical;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:5px 7px;font:inherit;font-size:12.5px;line-height:1.4;box-sizing:border-box}
+.jkv textarea.cmt:focus{border-color:var(--primary);outline:none}
+.cmh{font-style:italic}
+@media (max-width:640px){.jkv textarea.cmt{font-size:16px}}
+.lc .ck{flex:0 0 auto;width:16px;min-width:16px;height:16px;box-sizing:border-box;margin-top:2px;line-height:1}
+.lc .delb{width:26px;height:26px;border-color:transparent;background:transparent}
+.lc .delb:hover,.lc .delb:focus-visible{border-color:var(--line)}
+.si2 .hd{display:flex;align-items:flex-start;gap:4px}
+.si2 .exb{flex:0 0 18px;height:18px;border:0;background:transparent;padding:0;color:var(--ink-faint);font-size:11px;line-height:18px;border-radius:4px}
+.si2 .exb:hover{background:var(--line-soft);color:var(--primary)}
+@media (prefers-reduced-motion:no-preference){.si2 .exb{transition:transform .12s}}
+.si2 .exb[aria-expanded=true]{transform:rotate(90deg);color:var(--primary)}
+.si2 .ttl{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;cursor:pointer}
+.si2 .ttl .nm{font-weight:600;line-height:1.35}
+.si2 .sm2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11.5px;color:var(--ink-soft);padding:3px 0 0 22px}
+.si2 .sm2 .sd{margin-top:0}
+.stdot{display:inline-flex;align-items:center;gap:5px}
+.jkv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 10px;margin:8px 0 2px 22px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:8px;background:var(--bg);font-size:12.5px;align-items:center}
+.jkv dt{color:var(--ink-faint);font-size:12px}
+.jkv dd{margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.jkv dd.full{grid-column:1/-1}
+.jkv dd.full .depp{margin-top:0}
+.jkv select,.jkv input[type=date]{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 6px;font:inherit;font-size:12px;height:28px;max-width:100%}
+.jkv .depc{min-height:28px}
+@media (max-width:480px){.jkv{grid-template-columns:1fr;margin-left:0}.jkv dt{margin-top:4px}}
+.rkb{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap;line-height:1.5}
+.rkb.rk-High{background:var(--danger);color:#fff}
+.rkb.rk-Medium{background:var(--accent-soft);color:var(--accent)}
+.rkb.rk-Low{background:var(--line-soft);color:var(--ink-soft)}
+.rkb.rk-none{background:transparent;color:var(--ink-faint);border:1px dashed var(--line)}
+.rkchip{gap:8px}
+select.rksel{font-size:12px}
+select.rksel.rk-High{color:var(--danger);border-color:var(--danger);background:var(--danger-soft);font-weight:600}
+select.rksel.rk-Medium{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.ty-Risk{background:var(--danger-soft);color:var(--danger)}
+.pplc .pn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pplc.nobody{border-style:dashed;color:var(--ink-faint)}
+.pplc .rli{margin-top:0;width:13px;height:13px}
+.dmeta.legacy{color:var(--accent)}
+.depsug .empty .lnk{font-size:12px;padding:0}
+/* popup */
+.mov{position:fixed;inset:0;background:var(--overlay);z-index:60}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--surface);border-radius:12px;box-shadow:var(--shadow);z-index:61;display:flex;flex-direction:column}
+.modal .mb{overflow:auto;padding:12px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.modal .chipf button span{opacity:.8;margin-left:2px}
+.rwrap{border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.rtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.rtab th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:8px;border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.rtab td{padding:7px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.rtab tr:last-child td{border-bottom:0}
+.rtab tr.done td{opacity:.6}
+.rtab tr.done .ck{background:var(--ok);border-color:var(--ok)}
+.rtab .rowname{color:var(--primary)}
+.rtab button.rgo{border:0;background:transparent;padding:0;text-align:left;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.rtab button.rgo:hover{color:var(--primary);text-decoration:underline}
+.raddf{border:1px solid var(--line-soft);border-radius:8px}
+.raddf select[name=row]{max-width:220px}
+/* list */
+.list td.c-ck .lc{gap:4px}
+.list td.c-ck .ck{margin-top:1px}
+.list tr.ar .lc .delb{opacity:.55}
+.list tr.ar:hover .lc .delb,.list tr.ar .lc .delb:focus-visible{opacity:1}
+.list td.c-rk select{font-size:12px}
+.list .src{color:var(--primary)}
 </style></head>
 <body>
 <div id="app">
   <header class="head">
-    <div class="ht"><h1>NetBet Italy on Digitain: migration timeline</h1><button type="button" class="teamb" id="teamBtn" aria-haspopup="dialog">Team member roles</button></div>
+    <div class="ht"><h1>NetBet Italy on Digitain: migration timeline</h1><div class="hbtns"><button type="button" class="teamb riskb" id="riskBtn" aria-haspopup="dialog">Risk register <span class="cnt num" id="riskCnt">0</span></button><button type="button" class="teamb" id="teamBtn" aria-haspopup="dialog">Team member roles</button></div></div>
     <div class="sub">Migration plan, 9 Dec 2026 · Gate 1 on 31 Mar 2027 · cut-over 28 to 30 Jun 2027</div>
   </header>
   <div class="toolbar">
@@ -339,6 +428,7 @@ select.tysel{font-size:12px}
   <div class="toolbar">
     <span class="seg" id="fParty" role="group" aria-label="Show rows by party"></span>
     <label for="fCrit"><input type="checkbox" id="fCrit"> Critical path only</label>
+    <label for="fDeps"><input type="checkbox" id="fDeps" checked> Dependencies</label>
     <span class="count num" id="bcount"></span>
   </div>
   <div class="legend" id="legend"></div>
@@ -351,7 +441,9 @@ select.tysel{font-size:12px}
   </div>
   <div class="toolbar">
     <label for="fSt">Status <select id="fSt"><option value="all">All</option><option value="over">Past due</option><option value="soon">Due in the next 2 weeks</option><option value="open">Not done</option><option value="w:Not started">Not started</option><option value="w:In progress">In progress</option><option value="w:Pending">Pending</option><option value="done">Done</option></select></label>
-    <label for="fGate">Gate <select id="fGate"></select></label>
+    <label for="fWs">Workstream <select id="fWs"><option value="all">All</option><option value="c">Compliance</option><option value="p">Product</option></select></label> <label for="fGate">Gate <select id="fGate"></select></label>
+    <label for="fTy">Type <select id="fTy"><option value="all">All</option><option>Action</option><option>Decision</option><option>Requirement</option><option>Risk</option><option value="none">Not set</option></select></label>
+    <label for="fRk">Risk <select id="fRk"><option value="all">All</option><option value="any">Any level</option><option>High</option><option>Medium</option><option>Low</option><option value="none">Not set</option></select></label>
     <label for="fPri">Priority <select id="fPri"><option value="all">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option value="none">Not set</option></select></label>
     <input type="search" id="fQ" placeholder="Search, e.g. Sumsub, PSQF, VPN" aria-label="Search actions">
     <span class="count num" id="acount"></span>
@@ -372,7 +464,7 @@ select.tysel{font-size:12px}
 /* Timeline rows: Migration plan (9 Dec 2026), shared with NetBet.
    p: d = Digitain, n = Netbet, b = both (Digitain and Netbet), t = third parties. crit: on the critical path (bold blue name). g: gate the row leads to.
    a: actions {id, ref, t text, p default responsible, due ISO, dt due text, note, src} */
-var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":"2026-12-18","p":"n","crit":false,"g":1,"grp":"p","a":[]},
+var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":"2026-12-30","p":"n","crit":false,"g":1,"grp":"p","a":[]},
 {"id":"sogei","n":"Sogei env, VPN, certificates","s":"2026-11-30","e":"2027-01-08","p":"n","crit":true,"g":1,"grp":"c","a":[]},
 {"id":"scope","n":"Netbet requests, scope, GLI","s":"2026-11-30","e":"2027-01-08","p":"n","crit":false,"g":1,"grp":"c","a":[]},
 {"id":"integ","n":"Environment setup and integrity","s":"2026-12-21","e":"2027-02-01","p":"d","crit":false,"g":1,"grp":"c","a":[]},
@@ -407,6 +499,14 @@ var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":
 {"id":"admchk2","n":"ADM second check","s":"2027-06-21","e":"2027-06-25","p":"t","crit":true,"g":4,"grp":"c","a":[]},
 {"id":"cut","n":"Cut-over, play opens","s":"2027-06-28","e":"2027-06-30","p":"d","crit":true,"g":4,"grp":"p","a":[]}];
 var GATES = [{"k":"Gate 1","d":"2027-03-31","what":"Compliance Implementation Readiness"},{"k":"Gate 2","d":"2027-05-14","what":"All Sogei test points passed"},{"k":"Gate 3","d":"2027-06-04","what":"ADM certificate"},{"k":"Gate 4","d":"2027-06-30","what":"Cut-over done, play opens on Digitain"}];
+/* What each row waits for, as [row it waits for, row that waits]. From the arrows in the Partner commitment chart (plan v1.2, page 10). */
+var DEPS = [["req","integ"],["req","pacg"],["req","pgda"],["req","psqf"],["req","isibet"],["scope","sogei"],
+["sogei","stpp"],["sogei","stpsqf"],["integ","stpp"],["pacg","stpp"],["pgda","stpp"],["prov","stpp"],["psqf","stpsqf"],
+["isibet","ftpsv"],["stpp","ftpp"],["stpsqf","ftpsqf"],["ftpsv","fix"],["ftpp","fix"],["ftpsqf","fix"],
+["glifile","gliver"],["fix","gliver"],["fix","swtest"],["swtest","rerun"],["gliver","glio"],["rerun","glio"],["prov","glio"],
+["glio","admcert"],["admcert","admchk"],["fix","sumsub"],["fix","namirial"],["fix","greco"],["fix","fullstory"],
+["sumsub","admchk"],["namirial","admchk"],["greco","admchk"],["fullstory","admchk"],
+["admchk","admfix"],["admfix","admchk2"],["admchk2","cut"],["exa","cut"]];
 var DAY = 864e5;
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 function pd(s){ var a = s.split("-").map(Number); return new Date(a[0], a[1]-1, a[2]); }
@@ -420,7 +520,9 @@ var PARTY = {d:"Digitain", n:"Netbet", b:"Both (Digitain and Netbet)", t:"Third 
 var PCOL = {d:"var(--p-d)", n:"var(--p-n)", b:"var(--p-b)", t:"var(--p-t)"};
 var WHO = ["Digitain","Netbet","Both"]; // responsible on sub-items; "" means not set
 var PRI = ["Critical","High","Medium","Low"];
-var TYP = ["Action","Requirement","Decision"]; // sub-item type; "" means not set
+var TYP = ["Action","Requirement","Decision","Risk"]; // sub-item type; "" means not set (shown under Actions)
+var RISK = ["High","Medium","Low"]; // risk level on a sub-item; "" means not set
+var TABS = [["Action","Actions","action"],["Decision","Decisions","decision"],["Requirement","Requirements","requirement"],["Risk","Risks","risk"]]; // side panel tabs
 var STS = ["Not started","In progress","Pending","Done"], STC = {"Not started":"ns","In progress":"ip","Pending":"pe","Done":"dn"}; // sub-item work status; Done = ticked // sub-item priority; "" means not set
 var WCOL = {"Digitain":"var(--p-d)","Netbet":"var(--p-n)","Both":"var(--p-b)"};
 var API = "/api";
@@ -448,11 +550,12 @@ function relClean(a){ // related-task entries: trimmed strings, no repeats, limi
 function item(id){ // a base action or an added item, merged with saved changes
   var b = BASE[id];
   if(b){ var o = OV["a:"+id] || {}; return {id:id, key:"a:"+id, base:true, row:BY[b.row], ref:b.ref, t:b.t, due:b.due, dt:b.dt, note:b.note, src:b.src,
-           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null, pri:"", ty:"", dep:[], rel:[], st: o.done ? "Done" : ""}; }
+           party: WHO.indexOf(o.party)>=0 ? o.party : b.p, name: o.name || "", done: !!o.done, parent:null, pri:"", ty:"", rk:"", ppl:null, cm:"", dep:[], rel:[], st: o.done ? "Done" : ""}; }
   var v = OV["s:"+id]; if(!v || v.deleted || !BY[v.row]) return null;
   return {id:id, key:"s:"+id, base:false, row:BY[v.row], ref:"", t:v.text||"", due:isISO(v.due)?v.due:"", dt:"", note:"", src:"Added on this page",
           party: WHO.indexOf(v.party)>=0 ? v.party : (v.party==="" ? "" : "Digitain"), name: v.name || "", done: !!v.done, parent: null, at:v.at||0,
-          pri: PRI.indexOf(v.pri)>=0 ? v.pri : "", ty: TYP.indexOf(v.ty)>=0 ? v.ty : "", st: v.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started"), dep: Array.isArray(v.dep) ? v.dep.filter(function(x){ return typeof x==="string"; }) : [], rel: relClean(v.rel)}; // older saved sub-items of actions show at row level
+          pri: PRI.indexOf(v.pri)>=0 ? v.pri : "", ty: TYP.indexOf(v.ty)>=0 ? v.ty : "", st: v.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started"), dep: Array.isArray(v.dep) ? v.dep.filter(function(x){ return typeof x==="string"; }) : [], rel: relClean(v.rel),
+          rk: RISK.indexOf(v.rk)>=0 ? v.rk : "", cm: str(v.cm, 2000), ppl: Array.isArray(v.ppl) ? v.ppl.filter(function(x){ return typeof x==="string"; }) : null}; // older saved sub-items of actions show at row level
 }
 function added(){ return Object.keys(OV).filter(function(k){ return k.indexOf("s:")===0; }).map(function(k){ return item(k.slice(2)); }).filter(Boolean); }
 function topItems(r){ // actions shown in a row, in plan order, then added ones
@@ -536,6 +639,9 @@ function clean(key, v){
   out.st = out.done ? "Done" : (STS.indexOf(v.st)>=0 && v.st!=="Done" ? v.st : "Not started");
   out.dep = Array.isArray(v.dep) ? v.dep.filter(function(x, i, a){ return typeof x==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(x) && a.indexOf(x)===i; }).slice(0,50) : [];
   out.rel = relClean(v.rel); // related tasks: links or short notes
+  out.rk = RISK.indexOf(v.rk)>=0 ? v.rk : ""; // risk level
+  out.cm = str(v.cm, 2000); // free-text comment
+  if(Array.isArray(v.ppl)) out.ppl = v.ppl.filter(function(x, i, a){ return typeof x==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(x) && a.indexOf(x)===i; }).slice(0,20); // responsible people: team member ids
   out.at = isFinite(v.at) ? Math.floor(v.at) : Date.now();
   if(out.party === undefined) out.party = "Digitain";
   return out;
@@ -609,16 +715,19 @@ function delItem(id){ // sub-items only; Undo in Recent changes brings it back
   var d = item(id); if(!d || d.base) return;
   return save(d.key, Object.assign({}, OV[d.key], {deleted:true}), '"'+short(d.t)+'"');
 }
-function addItem(rowId, parent, text, party, due, name, pri, ty){
-  text = String(text||"").trim().slice(0,300); if(!text) return;
-  var v = {row:rowId, parent:parent||null, text:text, party:party, name:String(name||"").trim().slice(0,60), due:isISO(due)?due:"", pri:PRI.indexOf(pri)>=0?pri:"", ty:TYP.indexOf(ty)>=0?ty:"", st:"Not started", done:false, at:Date.now()};
-  return save("s:"+newId(), v, '"'+short(text)+'"');
+function addItem(rowId, o){ // o: text, ty, party, pid (team member id), pri, rk, due
+  var text = String(o.text||"").trim().slice(0,300); if(!text) return;
+  var m = o.pid ? memberById(o.pid) : null;
+  var party = WHO.indexOf(o.party)>=0 ? o.party : (m ? m.party : "");
+  var v = {row:rowId, parent:null, text:text, party:party, name: m ? m.name : "", ppl: m ? [m.id] : [], due:isISO(o.due)?o.due:"", pri:PRI.indexOf(o.pri)>=0?o.pri:"", ty:TYP.indexOf(o.ty)>=0?o.ty:"", rk:RISK.indexOf(o.rk)>=0?o.rk:"", st:"Not started", done:false, at:Date.now()};
+  var id = newId(); exp[id] = true; // a new sub-item opens with its fields showing
+  return save("s:"+id, v, '"'+short(text)+'"');
 }
 
 /* ---- team member roles (key t:<id>) ---- */
 function team(){
   return Object.keys(OV).filter(function(k){ return k.indexOf("t:")===0 && OV[k] && !OV[k].deleted; })
-    .map(function(k){ var v = OV[k]; return {key:k, party:v.party, name:v.name||"", role:v.role||"", at:v.at||0}; })
+    .map(function(k){ var v = OV[k]; return {key:k, id:k.slice(2), party:v.party, name:v.name||"", role:v.role||"", at:v.at||0}; })
     .sort(function(a,b){ return a.at - b.at || a.name.localeCompare(b.name); });
 }
 function addMember(party, name, role){
@@ -631,12 +740,56 @@ function patchMember(key, fields){
   if(!String(next.name||"").trim()) return;
   return save(key, next, '"'+short(next.name)+'"');
 }
+/* ---- responsible people: picked from the team list (ppl = team member ids) ---- */
+function memberById(id){ var v = OV["t:"+id]; return v && v.name ? {id:id, key:"t:"+id, name:v.name, party:v.party, role:v.role||"", deleted:!!v.deleted} : null; }
+function normName(s){ return String(s||"").toLowerCase().replace(/[^a-z\u00c0-\u024f ]+/g," ").replace(/\s+/g," ").trim(); }
+function matchMember(name){ // a name typed before the team list was used: same name, or same first name and the surname's first 4 letters
+  var n = normName(name); if(!n) return null;
+  var ms = team(), hit = ms.filter(function(m){ return normName(m.name)===n; })[0];
+  if(hit) return hit;
+  var a = n.split(" "); if(a.length < 2) return null;
+  var c = ms.filter(function(m){ var b = normName(m.name).split(" "); return b.length > 1 && b[0]===a[0] && b[b.length-1].slice(0,4)===a[a.length-1].slice(0,4); });
+  return c.length===1 ? c[0] : null;
+}
+function peopleOf(it){ // {ms: team members, legacy: a typed name that is not in the team list}
+  if(Array.isArray(it.ppl)) return {ms: it.ppl.map(memberById).filter(Boolean), legacy:""};
+  if(!it.name) return {ms:[], legacy:""};
+  var m = matchMember(it.name);
+  return m ? {ms:[memberById(m.id)], legacy:""} : {ms:[], legacy:it.name};
+}
+function peopleNames(it){ var p = peopleOf(it); return p.ms.map(function(m){ return m.name; }).concat(p.legacy ? [p.legacy] : []); }
+function partyFrom(ms){ var ps = uniq(ms.map(function(m){ return m.party; })); return ps.length===1 ? ps[0] : (ps.length > 1 ? "Both" : ""); }
+function setPeople(it, ids){
+  ids = uniq(ids).slice(0,20);
+  var ms = ids.map(memberById).filter(Boolean), f = {ppl:ids, name: ms.map(function(m){ return m.name; }).join(", ").slice(0,60)};
+  var pt = partyFrom(ms); if(pt) f.party = pt; // the party follows the people picked
+  return patchItem(it, f);
+}
+function personOpts(sel){
+  return '<option value="">Person</option>'+PARTIES.map(function(pt){
+    var ms = team().filter(function(m){ return m.party===pt; });
+    return ms.length ? '<optgroup label="'+pt+'">'+ms.map(function(m){ return '<option value="'+esc(m.id)+'"'+(m.id===sel?' selected':'')+'>'+esc(m.name)+'</option>'; }).join("")+'</optgroup>' : '';
+  }).join("");
+}
+/* ---- risk ---- */
+function risks(){ return added().filter(function(i){ return i.ty==="Risk" || i.rk; }); } // what the risk register lists
+function rkIx(i){ var n = RISK.indexOf(i.rk); return n < 0 ? 9 : n; }
+function rowRisk(r){ // a row's indicator: the highest level among its open sub-items that carry a risk
+  var open = rowItems(r).filter(function(i){ return !i.done && (i.rk || i.ty==="Risk"); });
+  var lv = RISK.filter(function(l){ return open.some(function(i){ return i.rk===l; }); })[0] || "";
+  return {level:lv, n:open.length};
+}
+function rkBadge(rk, text){ return '<span class="rkb rk-'+(rk||"none")+'">'+esc(text || (rk ? rk+" risk" : "Risk level not set"))+'</span>'; }
+function rkSel(it, inList){ return '<select class="rksel rk-'+(it.rk||"none")+'" data-f="rk" data-k="'+esc(it.id)+'" aria-label="Risk level">'+'<option value=""'+(it.rk?'':' selected')+'>'+(inList?'—':'Not set')+'</option>'+RISK.map(function(w){ return '<option'+(w===it.rk?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
+function tabOf(it){ return TYP.indexOf(it.ty)>=0 ? it.ty : "Action"; } // untyped sub-items show under Actions
+function byDue(a, b){ return (a.due||"9999").localeCompare(b.due||"9999") || (a.at||0) - (b.at||0); }
+
 function teamBody(){
   var all = team(), named = allItems();
   return PARTIES.map(function(p){
     var ms = all.filter(function(m){ return m.party===p; });
     var have = ms.map(function(m){ return m.name.toLowerCase(); });
-    var sug = uniq(named.filter(function(i){ return i.party===p && i.name && have.indexOf(i.name.toLowerCase())<0; }).map(function(i){ return i.name; })).sort();
+    var sug = uniq(named.filter(function(i){ var lg = peopleOf(i).legacy; return lg && (i.party===p || i.party==="Both" || !i.party) && have.indexOf(lg.toLowerCase())<0; }).map(function(i){ return peopleOf(i).legacy; })).sort();
     return '<div class="sect"><h3><span class="party"><i style="background:'+WCOL[p]+'"></i></span> '+esc(p)+' <span class="none">· '+ms.length+'</span></h3>'+
       (ms.length ? ms.map(function(m){ return '<div class="tm">'+
           '<input class="tn" type="text" maxlength="60" value="'+esc(m.name)+'" data-tf="name" data-tk="'+esc(m.key)+'" aria-label="Name">'+
@@ -644,7 +797,7 @@ function teamBody(){
           '<button type="button" class="delb" data-tdel="'+esc(m.key)+'" title="Remove from team" aria-label="Remove '+esc(m.name)+' from team">'+BIN+'</button></div>'; }).join("")
         : '<div class="none" style="font-size:12.5px;padding:4px 0">No one added yet.</div>')+
       '<form class="teamf" data-party="'+p+'"><input name="n" type="text" maxlength="60" placeholder="Name" aria-label="'+p+' team member name" required><input name="r" type="text" maxlength="120" placeholder="Role" aria-label="Role"><button type="submit">Add</button></form>'+
-      (sug.length ? '<div class="tsug">Named on sub-items, not listed here yet:<div class="chips">'+sug.map(function(n){ return '<button type="button" class="chip" data-tadd="'+esc(n)+'" data-tparty="'+p+'">+ '+esc(n)+'</button>'; }).join("")+'</div></div>' : '')+
+      (sug.length ? '<div class="tsug">Typed on sub-items, not in the team list yet. Add them so they can be picked:<div class="chips">'+sug.map(function(n){ return '<button type="button" class="chip" data-tadd="'+esc(n)+'" data-tparty="'+p+'">+ '+esc(n)+'</button>'; }).join("")+'</div></div>' : '')+
     '</div>';
   }).join("");
 }
@@ -657,7 +810,8 @@ function renderSummary(){
   var soon = open.filter(function(it){ if(!it.due) return false; var n = days(TODAY, pd(it.due)); return n >= 0 && n <= 14; });
   var dated = {};
   open.forEach(function(it){ if(it.due && pd(it.due) >= TODAY) (dated[it.due] = dated[it.due] || []).push(it); });
-  var next = Object.keys(dated).sort().slice(0,3);
+  var next = Object.keys(dated).sort().slice(0,3), rkOpen = risks().filter(function(i){ return !i.done; });
+  var rc = document.getElementById("riskCnt"); if(rc){ rc.textContent = rkOpen.length; rc.className = "cnt num"+(rkOpen.some(function(i){ return i.rk==="High"; }) ? " hi" : ""); }
   document.getElementById("summary").innerHTML =
     '<div class="cell"><div class="l">Cut-over</div><div class="v num">28 to 30 Jun 2027</div><div class="s num">'+(left>=0 ? left+' days to go' : 'Started')+'</div></div>'+
     '<div class="cell gates"><div class="l">Gates</div><div class="gt num">'+
@@ -665,6 +819,9 @@ function renderSummary(){
     '<div class="cell"><div class="l">Open actions</div><div class="v num">'+open.length+' of '+ALL.length+'</div><div class="s num">'+(ALL.length-open.length)+' done</div></div>'+
     '<div class="cell"><div class="l">Past due</div><div class="v num '+(over.length?'bad':'good')+'">'+over.length+'</div>'+
       (over.length ? '<ul>'+over.slice(0,4).map(function(it){ return '<li><b>'+esc(it.party||"No one set")+'</b> '+esc(short(it.t))+' · '+fmt(it.due)+'</li>'; }).join("")+(over.length>4?'<li>and '+(over.length-4)+' more</li>':'')+'</ul>' : '<div class="s">None</div>')+'</div>'+
+    '<div class="cell"><div class="l">Open risks</div><div class="v num '+(rkOpen.filter(function(i){ return i.rk==="High"; }).length?'bad':'')+'">'+rkOpen.length+'</div>'+
+      '<div class="s num">'+RISK.map(function(l){ return rkOpen.filter(function(i){ return i.rk===l; }).length+' '+l.toLowerCase(); }).join(" · ")+'</div>'+
+      '<div><button type="button" class="lnk" data-openrisk="1" style="padding:0">Open the risk register</button></div></div>'+
     '<div class="cell"><div class="l">Next due dates</div>'+
       (next.length ? '<ul>'+next.map(function(d){ var its = dated[d]; return '<li class="num"><b>'+fmt(d)+'</b> · '+its.length+' action'+(its.length>1?'s':'')+' ('+uniq(its.map(function(it){return it.party||"No one set";})).join(", ")+')</li>'; }).join("")+'</ul>' : '<div class="s">Nothing dated ahead</div>')+
       '<div class="s num">'+soon.length+' due in the next 2 weeks</div></div>';
@@ -740,6 +897,38 @@ document.addEventListener("keydown", function(e){
   e.preventDefault(); setLw(w, true); renderBoard(); var n = document.querySelector(".rz[role=separator]"); if(n) n.focus();
 });
 
+/* ---- dependency arrows: what each row waits for, from the plan's Partner commitment chart (page 10) ---- */
+var DEPS_KEY = "netbet-deps";
+F.deps = (function(){ try { return localStorage.getItem(DEPS_KEY) !== "0"; } catch(e){ return true; } })();
+function depsOf(id, dir){ // dir 0: rows this one waits for; 1: rows that wait for this one
+  return DEPS.filter(function(d){ return d[dir===0 ? 1 : 0]===id; }).map(function(d){ return BY[d[dir===0 ? 0 : 1]]; }).filter(Boolean);
+}
+function depKv(label, rs){
+  return rs.length ? '<dt>'+label+'</dt><dd><span class="chips">'+rs.map(function(o){ return '<button class="chip" data-go="'+o.id+'" style="padding:1px 8px"><span class="party"><i style="background:'+PCOL[o.p]+'"></i></span>'+esc(o.n)+'</button>'; }).join("")+'</span></dd>' : '';
+}
+function drawDeps(inner){ // thin elbow lines from the end of a row's bar to the start of the bar that waits for it
+  if(!F.deps) return;
+  var ir = inner.getBoundingClientRect(), pos = {}, G = 7, A = 5, out = "";
+  inner.querySelectorAll(".bar[data-id]").forEach(function(b){
+    var r = b.getBoundingClientRect();
+    pos[b.getAttribute("data-id")] = {l:r.left-ir.left, r:r.right-ir.left, t:r.top-ir.top, b:r.bottom-ir.top, y:Math.round((r.top+r.bottom)/2-ir.top)+0.5};
+  });
+  DEPS.forEach(function(d){
+    var a = pos[d[0]], b = pos[d[1]]; if(!a || !b) return; // a row hidden by a filter or a collapsed group
+    var x1 = a.r, y1 = a.y, x2 = b.l, y2 = b.y, p, xm = x2 - G - A;
+    if(xm >= x1 + G) p = "M"+x1+" "+y1+"H"+xm+"V"+y2+"H"+(x2-A);
+    else { var ym = y2 > y1 ? b.t - 7 : b.b + 7; p = "M"+x1+" "+y1+"h"+G+"V"+ym+"H"+xm+"V"+y2+"H"+(x2-A); } // the next row starts before this one ends
+    var cr = BY[d[0]].crit && BY[d[1]].crit;
+    out += '<g'+(cr?' class="cr"':'')+' data-f="'+d[0]+'" data-t="'+d[1]+'"><path d="'+p+'"/><polygon points="'+x2+','+y2+' '+(x2-A)+','+(y2-3.5)+' '+(x2-A)+','+(y2+3.5)+'"/></g>';
+  });
+  inner.insertAdjacentHTML("beforeend", '<svg class="deps" width="'+inner.offsetWidth+'" height="'+inner.offsetHeight+'" aria-hidden="true" focusable="false">'+out+'</svg>');
+}
+function hlDeps(id){ // hovering a row shows its own arrows
+  var s = document.querySelector("#inner svg.deps"); if(!s) return;
+  s.classList.toggle("hov", !!id);
+  Array.prototype.forEach.call(s.querySelectorAll("g"), function(g){ g.classList.toggle("on", !!id && (g.getAttribute("data-f")===id || g.getAttribute("data-t")===id)); });
+}
+
 function renderBoard(){
   scale = computeScale();
   var list = visibleRows(), back = bg();
@@ -785,12 +974,20 @@ function renderBoard(){
   inner.style.width = (scale.lw + scale.width) + "px";
   inner.innerHTML = html;
   inner.querySelectorAll("button.lab").forEach(function(b){ var n = b.querySelector(".n"); if(n && n.scrollWidth > n.clientWidth + 1) b.classList.add("trunc"); });
+  drawDeps(inner);
   document.getElementById("bcount").textContent = "Showing "+list.length+" of "+ROWS.length+" rows"+(hiddenN ? " ("+hiddenN+" in collapsed groups)" : "");
 }
 
 /* ---- side panel ---- */
-var openKey = null, grpBy = "date", hideDone = false, lastFocus = null, addFor = null;
-function openDrawer(key){ if(!openKey) lastFocus = document.activeElement; openKey = key; hideDone = false; addFor = null; renderDrawer(); var c = document.getElementById("dClose"); if(c) c.focus(); }
+var openKey = null, hideDone = false, lastFocus = null, addFor = null, dTab = "Action", exp = {};
+function openDrawer(key, opt){ // opt: tab to show, sub-item id to open and scroll to
+  opt = opt || {};
+  if(!openKey) lastFocus = document.activeElement; openKey = key; hideDone = false; addFor = null; dTab = opt.tab || "Action";
+  if(opt.exp) exp[opt.exp] = true;
+  renderDrawer();
+  var c = document.getElementById("dClose"), si = opt.exp && document.getElementById("si-"+opt.exp);
+  if(si){ if(si.scrollIntoView) si.scrollIntoView({block:"center"}); var b = si.querySelector(".exb"); if(b) b.focus(); } else if(c) c.focus();
+}
 function closeDrawer(){ openKey = null; addFor = null; ["ov","dr"].forEach(function(i){ var e = document.getElementById(i); if(e) e.remove(); }); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
 function partyTag(w){ if(!w) return '<span class="none">No one set</span>'; return '<span class="party"><i style="background:'+(WCOL[w]||"var(--p-d)")+'"></i>'+esc(w)+'</span>'; }
 function partySel(it){ return '<select data-f="party" data-k="'+esc(it.id)+'" aria-label="Responsible">'+'<option value=""'+(it.party?'':' selected')+'>Responsible</option>'+WHO.map(function(w){ return '<option'+(w===it.party?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'; }
@@ -887,7 +1084,7 @@ function depChange(id, depId, add, where){
 }
 function depClick(e){ // returns true if it handled the click
   var t = e.target.closest && e.target.closest("[data-depcard],[data-depadd],[data-deprm],[data-depgo]"); if(!t) return false;
-  if(t.hasAttribute("data-depcard")){ var id = t.getAttribute("data-depcard"), wh = t.closest("#dr") ? "dr" : "list"; depOpen[id] = !depOpen[id]; if(depOpen[id]) relOpen[id] = false; refresh(true); if(depOpen[id]) depSetFocus(id, wh); else { depFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-depcard="'+id+'"]'); if(cd) cd.focus(); } }
+  if(t.hasAttribute("data-depcard")){ var id = t.getAttribute("data-depcard"), wh = t.closest("#dr") ? "dr" : "list"; depOpen[id] = !depOpen[id]; if(depOpen[id]){ relOpen[id] = false; pplOpen[id] = false; } refresh(true); if(depOpen[id]) depSetFocus(id, wh); else { depFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-depcard="'+id+'"]'); if(cd) cd.focus(); } }
   else if(t.hasAttribute("data-depadd")) depChange(t.getAttribute("data-depadd"), t.getAttribute("data-dep"), true, t.getAttribute("data-where"));
   else if(t.hasAttribute("data-deprm")) depChange(t.getAttribute("data-deprm"), t.getAttribute("data-dep"), false, t.getAttribute("data-where"));
   else if(t.hasAttribute("data-depgo")) openDrawer(t.getAttribute("data-depgo"));
@@ -951,8 +1148,81 @@ function relHtml(it, where, part){
     '<div class="rla"><button type="button" class="go" data-reladd="'+esc(it.id)+'" data-where="'+where+'">Add</button><span class="hint">Ctrl+Enter also adds</span></div>')+
     '</div>';
 }
-function linksHtml(it, where){ // Depending on and Related tickets buttons stay together; the open one's panel goes below both
-  return depHtml(it, where, 'card') + relHtml(it, where, 'card') + depHtml(it, where, 'panel') + relHtml(it, where, 'panel');
+function linksHtml(it, where){ // Depending on and Related tickets buttons stay together; the open panel (also People) goes below
+  return depHtml(it, where, 'card') + relHtml(it, where, 'card') + depHtml(it, where, 'panel') + relHtml(it, where, 'panel') + pplHtml(it, where, 'panel');
+}
+/* ---- responsible people picker: opens like Related tickets ---- */
+var pplOpen = {}, pplQ = {}, pplIdx = {};
+var PERSONI = '<svg class="rli" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+function pdot(party){ return '<span class="sd" style="background:'+(WCOL[party]||"var(--ink-faint)")+'" aria-hidden="true"></span>'; }
+function pplCands(it, q){
+  q = String(q||"").trim().toLowerCase();
+  var have = peopleOf(it).ms.map(function(m){ return m.id; });
+  return team().filter(function(m){ return have.indexOf(m.id)<0 && (!q || (m.name+" "+m.role+" "+m.party).toLowerCase().indexOf(q)>=0); })
+    .sort(function(a,b){ return PARTIES.indexOf(a.party) - PARTIES.indexOf(b.party) || a.name.localeCompare(b.name); });
+}
+function pplSugHtml(it, where){
+  var q = pplQ[it.id] || "", c = pplCands(it, q), ix = Math.min(pplIdx[it.id]||0, Math.max(0, c.length-1)), cur = null, html = "";
+  if(!c.length) return '<div class="empty">'+(q ? 'No team member matches "'+esc(q)+'".' : 'Everyone in the team list is picked.')+' <button type="button" class="lnk" data-pplteam="1">Team member roles</button></div>';
+  c.forEach(function(m, i){
+    if(m.party !== cur){ cur = m.party; html += '<div class="dg" role="presentation"><span>'+esc(cur)+'</span><span></span></div>'; }
+    html += '<button type="button" role="option" id="popt-'+where+'-'+esc(it.id)+'-'+esc(m.id)+'" aria-selected="'+(i===ix)+'"'+(i===ix?' class="on"':'')+' data-ppladd="'+esc(it.id)+'" data-pid="'+esc(m.id)+'" data-where="'+where+'">'+pdot(m.party)+
+      '<span class="dtx"><span class="dnm">'+esc(m.name)+'</span>'+(m.role?'<span class="dmeta">'+esc(m.role)+'</span>':'')+'</span><span class="plus" aria-hidden="true">+</span></button>';
+  });
+  return html;
+}
+function pplHtml(it, where, part){ // part: "card" for the button, "panel" for the open panel
+  if(it.base) return "";
+  var pp = peopleOf(it), n = pp.ms.length + (pp.legacy ? 1 : 0), ex = !!pplOpen[it.id], pid = where+'-'+esc(it.id);
+  if(part==='card'){
+    var lab = !n ? 'Add people' : (n===1 ? esc(pp.ms.length ? pp.ms[0].name : pp.legacy) : n+' people');
+    return '<button type="button" class="depc pplc'+(n?'':' nobody')+'" data-pplcard="'+esc(it.id)+'" aria-expanded="'+ex+'" aria-controls="ppp-'+pid+'" title="'+esc(n ? peopleNames(it).join(", ") : "Pick people from the team list")+'">'+PERSONI+'<span class="pn">'+lab+'</span>'+(pp.legacy?' <span class="op" title="Typed name, not in the team list">!</span>':'')+'</button>';
+  }
+  if(!ex) return '';
+  var list = n ? '<div class="dlist">'+pp.ms.map(function(m){
+      return '<div class="dpi">'+pdot(m.party)+'<span class="dtx"><span class="dnm">'+esc(m.name)+(m.deleted?' <span class="none">(removed from the team list)</span>':'')+'</span><span class="dmeta">'+esc(m.party+(m.role?' · '+m.role:''))+'</span></span>'+
+        '<button type="button" class="rm" data-pplrm="'+esc(it.id)+'" data-pid="'+esc(m.id)+'" data-where="'+where+'" aria-label="Remove '+esc(m.name)+'" title="Remove">×</button></div>';
+    }).join("")+(pp.legacy ? '<div class="dpi">'+pdot("")+'<span class="dtx"><span class="dnm">'+esc(pp.legacy)+'</span><span class="dmeta legacy">Typed name, not in the team list. Add them in Team member roles to pick them.</span></span>'+
+        '<button type="button" class="rm" data-pplrm="'+esc(it.id)+'" data-pid="~" data-where="'+where+'" aria-label="Remove '+esc(pp.legacy)+'" title="Remove">×</button></div>' : '')+'</div>'
+    : '<div class="none">No one picked yet.</div>';
+  return '<div class="depp" id="ppp-'+pid+'" data-pplpanel="'+esc(it.id)+'">'+
+    '<div class="dph"><span>Responsible people · '+n+'</span><button type="button" class="dcl" data-pplcard="'+esc(it.id)+'">Close</button></div>'+list+
+    '<div class="dph"><span>Add from the team list</span></div>'+
+    '<div class="dqw">'+SRCH+'<input type="search" class="depq" data-pplq="'+esc(it.id)+'" data-where="'+where+'" value="'+esc(pplQ[it.id]||"")+'" placeholder="Search by name, role or company" aria-label="Search the team list" role="combobox" aria-expanded="true" aria-controls="psg-'+pid+'" aria-autocomplete="list" autocomplete="off"></div>'+
+    '<div class="depsug" id="psg-'+pid+'" role="listbox" aria-label="Team members you can add" data-pplsug="'+esc(it.id)+'" data-where="'+where+'">'+pplSugHtml(it, where)+'</div></div>';
+}
+function pplSetFocus(id, where){ var el = document.querySelector('[data-where="'+where+'"][data-pplq="'+id+'"]'); if(el){ el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch(e){} } }
+function pplCardFocus(id, where){ var cd = document.querySelector((where==="dr"?"#dr ":"#list ")+'.depc[data-pplcard="'+id+'"]'); if(cd) cd.focus(); }
+function pplChange(id, pid, add, where){
+  var it = item(id); if(!it || it.base) return;
+  var cur = peopleOf(it).ms.map(function(m){ return m.id; }), pr;
+  pplQ[id] = ""; pplIdx[id] = 0; // clear before the save re-renders the panel
+  if(pid==="~") pr = patchItem(it, {ppl:cur, name: cur.map(function(x){ var m = memberById(x); return m ? m.name : ""; }).filter(Boolean).join(", ").slice(0,60)}); // drop a typed name
+  else pr = setPeople(it, add ? cur.concat([pid]) : cur.filter(function(x){ return x!==pid; }));
+  pplSetFocus(id, where); return pr;
+}
+function pplClick(e){ // returns true if it handled the click
+  var t = e.target.closest && e.target.closest("[data-pplcard],[data-ppladd],[data-pplrm],[data-pplteam]"); if(!t) return false;
+  var wh = t.getAttribute("data-where") || (t.closest("#dr") ? "dr" : "list");
+  if(t.hasAttribute("data-pplteam")){ if(openKey) closeDrawer(); openDrawer("team"); return true; }
+  if(t.hasAttribute("data-pplcard")){ var id = t.getAttribute("data-pplcard"); pplOpen[id] = !pplOpen[id]; if(pplOpen[id]){ depOpen[id] = false; relOpen[id] = false; } refresh(true); if(pplOpen[id]) pplSetFocus(id, wh); else pplCardFocus(id, wh); }
+  else if(t.hasAttribute("data-ppladd")) pplChange(t.getAttribute("data-ppladd"), t.getAttribute("data-pid"), true, wh);
+  else if(t.hasAttribute("data-pplrm")) pplChange(t.getAttribute("data-pplrm"), t.getAttribute("data-pid"), false, wh);
+  return true;
+}
+function pplInput(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-pplq")) return;
+  var id = el.getAttribute("data-pplq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
+  pplQ[id] = el.value; pplIdx[id] = 0;
+  var box = document.querySelector('[data-where="'+where+'"][data-pplsug="'+id+'"]'); if(box) box.innerHTML = pplSugHtml(it, where);
+}
+function pplKey(e){
+  var el = e.target; if(!el.hasAttribute || !el.hasAttribute("data-pplq")) return;
+  var id = el.getAttribute("data-pplq"), where = el.getAttribute("data-where"), it = item(id); if(!it) return;
+  var c = pplCands(it, pplQ[id]), ix = pplIdx[id]||0;
+  if(e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); pplIdx[id] = Math.max(0, Math.min(c.length-1, ix + (e.key==="ArrowDown"?1:-1))); var box = document.querySelector('[data-where="'+where+'"][data-pplsug="'+id+'"]'); if(box){ box.innerHTML = pplSugHtml(it, where); var on = box.querySelector(".on"); if(on){ if(on.scrollIntoView) on.scrollIntoView({block:"nearest"}); el.setAttribute("aria-activedescendant", on.id); } } }
+  else if(e.key==="Enter"){ e.preventDefault(); if(c.length) pplChange(id, c[Math.min(ix, c.length-1)].id, true, where); }
+  else if(e.key==="Escape"){ e.stopPropagation(); pplOpen[id] = false; refresh(true); pplCardFocus(id, where); }
 }
 function relSetFocus(id, where){
   relFocus = {id:id, where:where};
@@ -975,7 +1245,7 @@ function relRemove(id, ix, where){
 function relClick(e){ // returns true if it handled the click
   var t = e.target.closest && e.target.closest("[data-relcard],[data-reladd],[data-relrm]"); if(!t) return false;
   var wh = t.getAttribute("data-where") || (t.closest("#dr") ? "dr" : "list");
-  if(t.hasAttribute("data-relcard")){ var id = t.getAttribute("data-relcard"); relOpen[id] = !relOpen[id]; if(relOpen[id]) depOpen[id] = false; refresh(true); if(relOpen[id]) relSetFocus(id, wh); else { relFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-relcard="'+id+'"]'); if(cd) cd.focus(); } }
+  if(t.hasAttribute("data-relcard")){ var id = t.getAttribute("data-relcard"); relOpen[id] = !relOpen[id]; if(relOpen[id]){ depOpen[id] = false; pplOpen[id] = false; } refresh(true); if(relOpen[id]) relSetFocus(id, wh); else { relFocus = null; var cd = document.querySelector((wh==="dr"?"#dr ":"#list ")+'.depc[data-relcard="'+id+'"]'); if(cd) cd.focus(); } }
   else if(t.hasAttribute("data-reladd")) relAdd(t.getAttribute("data-reladd"), wh);
   else if(t.hasAttribute("data-relrm")) relRemove(t.getAttribute("data-relrm"), +t.getAttribute("data-ix"), wh);
   return true;
@@ -998,63 +1268,81 @@ function datePill(it){ var s = status(it); return (!it.base && (s[0]==="open" ||
 function priPill(it){ return it.pri ? '<span class="pill pr-'+it.pri+'">'+it.pri+' priority</span>' : ''; }
 function nameIn(it){ return '<input type="text" data-f="name" data-k="'+esc(it.id)+'" maxlength="60" value="'+esc(it.name)+'" placeholder="Add a name" aria-label="Person responsible">'; }
 function ckBtn(it){ return '<button type="button" class="ck" data-done="'+esc(it.id)+'" role="checkbox" aria-checked="'+(it.done?'true':'false')+'" aria-label="Mark '+esc(it.t)+' as '+(it.done?'not done':'done')+'">'+(it.done?'✓':'')+'</button>'; }
-function addForm(rowId, parent, label){
+function addForm(rowId, parent, label, ty){
   return '<form class="addf" data-row="'+esc(rowId)+'" data-parent="'+esc(parent||"")+'">'+
     '<input name="t" type="text" maxlength="300" placeholder="'+esc(label)+'" aria-label="'+esc(label)+'" required>'+
-    '<select name="y" aria-label="Type"><option value="">Type</option>'+TYP.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
-    '<select name="p" aria-label="Responsible"><option value="">Responsible</option>'+WHO.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
-    '<input name="n" type="text" maxlength="60" placeholder="Name (optional)" aria-label="Person responsible" style="width:130px">'+
+    '<select name="y" aria-label="Type"><option value="">Type</option>'+TYP.map(function(w){ return '<option'+(w===ty?' selected':'')+'>'+w+'</option>'; }).join("")+'</select>'+
+    '<select name="n" aria-label="Responsible person">'+personOpts("")+'</select>'+
+    '<select name="p" aria-label="Responsible party"><option value="">Party</option>'+WHO.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
     '<select name="r" aria-label="Priority"><option value="">Priority</option>'+PRI.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
+    '<select name="k" aria-label="Risk level"><option value="">Risk</option>'+RISK.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
     '<input name="d" type="date" aria-label="Due date" min="2026-11-01" max="2028-12-31">'+
     '<button class="go" type="submit">Add</button></form>';
 }
-function subHtml(s){
-  var st = status(s);
-  return '<div class="si'+(s.done?' done':'')+'">'+ckBtn(s)+'<span class="bd"><span class="nm">'+esc(s.t)+'</span>'+
-    '<span class="sm"><span class="pill '+st[0]+'">'+st[1]+'</span>'+(s.due?'<span class="num">'+fmt(s.due)+'</span>':'')+'</span>'+
-    '<span class="ed">'+partySel(s)+nameIn(s)+binBtn(s)+'</span></span></div>';
-}
-function itemHtml(it, showRow){
-  var s = status(it), meta = [];
-  meta.push(datePill(it));
-  if(it.pri && it.base) meta.push(priPill(it));
-  if(grpBy !== "date") meta.push('<span class="num">'+(it.due ? fmt(it.due) : 'No date')+'</span>');
+function dueIn(it){ return '<input type="date" data-f="due" data-k="'+esc(it.id)+'" value="'+esc(it.due)+'" min="2026-11-01" max="2028-12-31" aria-label="Due date">'; }
+function kv(k, v, panel){ return '<dt>'+k+'</dt><dd>'+v+'</dd>'+(panel ? '<dd class="full">'+panel+'</dd>' : ''); }
+function baseItemHtml(it, showRow){ // plan items from the plan file (none at the moment)
+  var meta = [datePill(it)];
   if(it.dt) meta.push('<span>'+esc(it.dt)+'</span>');
-  if(it.note) meta.push('<span>'+esc(it.note)+'</span>');
   if(showRow) meta.push('<button class="chip" data-go="'+it.row.id+'" style="padding:1px 8px">'+esc(it.row.n)+'</button>');
-  return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+
-    '<span class="bd"><span class="hd">'+(it.base?'':tyTag(it))+'<span class="nm">'+(it.ref?'<span class="num" style="color:var(--ink-faint);font-weight:500">'+esc(it.ref)+'</span> · ':'')+rich(it.t, true)+'</span><span class="sm">'+meta.join("")+'</span></span>'+
-    (it.base ? '<span class="src">Source: '+esc(it.src)+'</span>' : '')+
-    '<span class="ed">'+(it.base?'':tySel(it))+partySel(it)+nameIn(it)+(it.base?'':stSel(it))+(it.base?'':priSel(it))+(it.base?'':binBtn(it))+linksHtml(it, "dr")+'</span>'+
-    '</span></div>';
+  return '<div class="si'+(it.done?' done':'')+'">'+ckBtn(it)+'<span class="bd"><span class="hd"><span class="nm">'+rich(it.t, true)+'</span><span class="sm">'+meta.join("")+'</span></span>'+
+    '<span class="src">Source: '+esc(it.src)+'</span><span class="ed">'+partySel(it)+'</span></span></div>';
 }
-function groupedHtml(items, showRow){
-  items = items.filter(function(it){ return !(hideDone && it.done); });
-  if(!items.length) return '<div class="none">No actions to show.</div>';
-  var keyOf = grpBy === "date" ? function(it){ return it.due || "~"; } : function(it){ return it.party; };
-  var groups = [], gm = {};
-  items.forEach(function(it){ var k = keyOf(it); if(!(k in gm)){ gm[k] = []; groups.push(k); } gm[k].push(it); });
-  if(grpBy === "date") groups.sort(); else groups.sort(function(a,b){ var ia = WHO.indexOf(a), ib = WHO.indexOf(b); return (ia<0?99:ia) - (ib<0?99:ib); });
-  return groups.map(function(g){
-    var its = gm[g], done = its.filter(function(i){return i.done;}).length;
-    if(grpBy === "party") its.sort(function(a,b){ return (a.due||"9").localeCompare(b.due||"9"); });
-    var title = grpBy === "date" ? esc(g === "~" ? "No date set" : fmtW(g)) : partyTag(g);
-    return '<div class="grp"><div class="gh"><span>'+title+'</span><span class="num">'+done+' / '+its.length+' done</span></div>'+its.map(function(it){ return itemHtml(it, showRow); }).join("")+'</div>';
-  }).join("");
+function itemHtml(it, showRow){ // a sub-item: tick box and delete on the left, summary line, fields as key-value rows when opened
+  if(it.base) return baseItemHtml(it, showRow);
+  var ex = !!exp[it.id], names = peopleNames(it), dn = depItems(it).filter(function(d){ return !d.done; }).length, sum = [], xid = 'sx-'+esc(it.id);
+  sum.push('<span class="stdot">'+depDot(it)+esc(it.st)+'</span>');
+  if(it.rk) sum.push(rkBadge(it.rk));
+  if(it.pri) sum.push(priPill(it));
+  if(names.length) sum.push('<span class="who">'+esc(names.length > 2 ? names[0]+' +'+(names.length-1) : names.join(", "))+'</span>');
+  else if(it.party) sum.push(partyTag(it.party));
+  if(it.due) sum.push('<span class="num">'+fmt(it.due)+'</span>');
+  sum.push(datePill(it));
+  if(dn) sum.push('<span>Waiting on '+dn+'</span>');
+  if((it.rel||[]).length) sum.push('<span>'+it.rel.length+' ticket'+(it.rel.length>1?'s':'')+'</span>');
+  if(it.cm) sum.push('<span class="cmh" title="'+esc(it.cm.slice(0,300))+'">Comment</span>');
+  if(showRow) sum.push('<button class="chip" data-go="'+it.row.id+'" style="padding:1px 8px">'+esc(it.row.n)+'</button>');
+  return '<div class="si si2'+(it.done?' done':'')+'" id="si-'+esc(it.id)+'">'+
+    '<div class="lc">'+ckBtn(it)+binBtn(it)+'</div>'+
+    '<div class="bd"><div class="hd"><button type="button" class="exb" data-exp="'+esc(it.id)+'" aria-expanded="'+ex+'" aria-controls="'+xid+'" aria-label="'+(ex?'Hide':'Show')+' the fields of '+esc(it.t)+'">▸</button>'+
+      '<span class="ttl" data-exp="'+esc(it.id)+'"><span class="nm">'+rich(it.t, true)+'</span></span></div>'+
+      '<div class="sm2">'+sum.join("")+'</div>'+
+      (ex ? '<dl class="jkv" id="'+xid+'">'+
+        kv("Type", tySel(it))+kv("Status", stSel(it))+kv("Priority", priSel(it))+kv("Risk", rkSel(it))+
+        kv("Responsible party", partySel(it))+kv("Responsible people", pplHtml(it, "dr", "card"), pplHtml(it, "dr", "panel"))+
+        kv("Due date", dueIn(it)+datePill(it))+
+        kv("Depending on", depHtml(it, "dr", "card"), depHtml(it, "dr", "panel"))+
+        kv("Related tickets", relHtml(it, "dr", "card"), relHtml(it, "dr", "panel"))+
+        kv("Comment", '<textarea class="cmt" data-f="cm" data-k="'+esc(it.id)+'" rows="3" maxlength="2000" placeholder="Add a comment" aria-label="Comment on '+esc(it.t)+'">'+esc(it.cm||"")+'</textarea>')+
+        (showRow ? kv("Timeline row", '<button class="chip" data-go="'+it.row.id+'" style="padding:1px 8px">'+esc(it.row.n)+'</button>') : '')+
+      '</dl>' : '')+
+    '</div></div>';
 }
-function actionsSect(items, showRow, rowId){
-  return '<div class="sect"><h3>Actions</h3><div class="sitools"><span class="seg" role="group" aria-label="Group actions"><button data-grp="date" aria-pressed="'+(grpBy==="date")+'">By date</button><button data-grp="party" aria-pressed="'+(grpBy==="party")+'">By responsible party</button></span>'+
-    '<label for="dHide"><input type="checkbox" id="dHide"'+(hideDone?' checked':'')+'> Hide done</label></div>'+
-    (rowId ? (addFor===rowId ? '<div class="grp addbox" style="margin:8px 0"><div class="gh"><span>Add a sub-item to '+esc(BY[rowId].n)+'</span><button type="button" class="lnk" data-addcancel="1">Cancel</button></div>'+addForm(rowId, null, "New sub-item")+'</div>'
-      : '<div style="margin:8px 0"><button type="button" class="addbtn" data-addrow="'+esc(rowId)+'">+ Add item</button></div>') : '')+
-    '<div style="display:flex;flex-direction:column;gap:8px">'+groupedHtml(items, showRow)+'</div></div>';
+function actionsSect(items, showRow, rowId){ // tabs by type: Actions, Decisions, Requirements, Risks
+  var cur = TABS.filter(function(t){ return t[0]===dTab; })[0] || TABS[0];
+  var tabs = '<div class="tabs" role="tablist" aria-label="Sub-items by type">'+TABS.map(function(t){
+    var all = items.filter(function(i){ return tabOf(i)===t[0]; }), open = all.filter(function(i){ return !i.done; }).length;
+    return '<button type="button" role="tab" id="tab-'+t[0]+'" aria-selected="'+(t===cur)+'" aria-controls="tabp" tabindex="'+(t===cur?0:-1)+'" data-tab="'+t[0]+'">'+t[1]+'<span class="tc num'+(t[0]==="Risk" && open ? ' rk' : '')+'">'+all.length+'</span></button>';
+  }).join("")+'</div>';
+  var mine = items.filter(function(i){ return tabOf(i)===cur[0] && !(hideDone && i.done); });
+  mine.sort(cur[0]==="Risk" ? function(a,b){ return rkIx(a) - rkIx(b) || byDue(a,b); } : byDue);
+  var adding = rowId && addFor===rowId;
+  return '<div class="sect">'+tabs+
+    '<div class="sitools">'+(rowId && !adding ? '<button type="button" class="addbtn" data-addrow="'+esc(rowId)+'">+ Add '+cur[2]+'</button>' : '')+
+      '<label for="dHide"><input type="checkbox" id="dHide"'+(hideDone?' checked':'')+'> Hide done</label></div>'+
+    (adding ? '<div class="grp addbox"><div class="gh"><span>Add a sub-item to '+esc(BY[rowId].n)+'</span><button type="button" class="lnk" data-addcancel="1">Cancel</button></div>'+addForm(rowId, null, "New "+cur[2], cur[0])+'</div>' : '')+
+    '<div id="tabp" role="tabpanel" aria-labelledby="tab-'+cur[0]+'">'+
+      (mine.length ? '<div class="ilist">'+mine.map(function(it){ return itemHtml(it, showRow); }).join("")+'</div>' : '<div class="none" style="padding:6px 0">No '+(hideDone?'open ':'')+cur[1].toLowerCase()+' here yet.</div>')+
+    '</div></div>';
 }
 function drawerClick(e){
-  if(depClick(e) || relClick(e)) return;
+  if(depClick(e) || relClick(e) || pplClick(e)) return;
+  var xp = e.target.closest && e.target.closest("[data-exp]");
+  if(xp && !e.target.closest("a")){ var xi = xp.getAttribute("data-exp"); exp[xi] = !exp[xi]; refresh(true); var xb = document.querySelector('#dr .exb[data-exp="'+xi+'"]'); if(xb) xb.focus(); return; }
   var t = e.target.closest && e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-tab")){ dTab = t.getAttribute("data-tab"); refresh(true); var tb = document.querySelector('#dr [role=tab][data-tab="'+dTab+'"]'); if(tb) tb.focus(); return; }
   if(t.hasAttribute("data-done")){ var it = item(t.getAttribute("data-done")); if(it) patchItem(it, {done: !it.done}); return; }
   if(t.hasAttribute("data-go")){ openDrawer(t.getAttribute("data-go")); return; }
-  if(t.hasAttribute("data-grp")){ grpBy = t.getAttribute("data-grp"); refresh(true); return; }
   if(t.hasAttribute("data-addrow")){ addFor = t.getAttribute("data-addrow"); refresh(true); var af = document.querySelector('#dr form[data-row="'+addFor+'"][data-parent=""] input[name=t]'); if(af) af.focus(); return; }
   if(t.hasAttribute("data-addcancel")){ var rid = addFor; addFor = null; refresh(true); var ab = rid && document.querySelector('#dr button[data-addrow="'+rid+'"]'); if(ab) ab.focus(); return; }
   if(t.hasAttribute("data-addsub")){ var id = t.getAttribute("data-addsub"); addFor = addFor===id ? null : id; refresh(true); var f = document.querySelector('#dr form[data-parent="'+id+'"] input[name=t]'); if(f) f.focus(); return; }
@@ -1066,7 +1354,7 @@ function drawerClick(e){
 function fieldChange(e){
   var el = e.target, f = el.getAttribute && el.getAttribute("data-f"); if(!f) return;
   var it = item(el.getAttribute("data-k")); if(!it) return;
-  var val = f==="name" ? String(el.value||"").trim().slice(0,60) : el.value;
+  var val = f==="name" ? String(el.value||"").trim().slice(0,60) : f==="cm" ? String(el.value||"").trim().slice(0,2000) : el.value;
   if(it[f] === val) return;
   var fields = {}; fields[f] = val; patchItem(it, fields);
 }
@@ -1082,11 +1370,11 @@ function formSubmit(e){
   if(fm.classList && fm.classList.contains("teamf")){ e.preventDefault(); var n = fm.elements.n.value, r = fm.elements.r.value; if(!String(n).trim()) return; fm.reset(); addMember(fm.getAttribute("data-party"), n, r); return; }
   if(!fm.classList || !fm.classList.contains("addf")) return;
   e.preventDefault();
-  var parent = fm.getAttribute("data-parent") || null;
-  var v = [fm.getAttribute("data-row"), parent, fm.elements.t.value, fm.elements.p.value, fm.elements.d.value, fm.elements.n.value, fm.elements.r ? fm.elements.r.value : "", fm.elements.y ? fm.elements.y.value : ""];
-  if(!String(v[2]).trim()) return;
-  fm.reset(); addFor = null;
-  addItem(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]);
+  var el = fm.elements, row = el.row ? el.row.value : fm.getAttribute("data-row");
+  var o = {text:el.t.value, ty: el.y ? el.y.value : "Risk", party: el.p ? el.p.value : "", pid: el.n.value, pri: el.r ? el.r.value : "", rk: el.k.value, due: el.d.value};
+  if(!String(o.text).trim() || !BY[row]) return;
+  fm.reset(); if(fm.classList.contains("raddf")){ rrAdd = false; rrMsg = 'Added to '+BY[row].n+'.'; } else addFor = null;
+  addItem(row, o);
 }
 function renderDrawer(){
   if(!openKey) return;
@@ -1100,6 +1388,8 @@ function renderDrawer(){
     dr.addEventListener("submit", formSubmit);
     dr.addEventListener("input", depInput); dr.addEventListener("keydown", depKey); dr.addEventListener("focusin", depFocusIn);
     dr.addEventListener("input", relInput); dr.addEventListener("keydown", relKey);
+    dr.addEventListener("input", pplInput); dr.addEventListener("keydown", pplKey);
+    dr.addEventListener("keydown", tabKey);
   }
   var body, title;
   if(openKey === "team"){
@@ -1119,44 +1409,129 @@ function renderDrawer(){
   } else {
     var r = BY[openKey]; if(!r) return;
     var its = rowItems(r), p = progress(its), g2 = gateOf(r.g);
-    var late = its.filter(function(it){ return status(it)[0]==="over"; });
+    var late = its.filter(function(it){ return status(it)[0]==="over"; }), rr = rowRisk(r);
     title = r.n;
     body =
       '<div class="meta"><span class="ppill" style="background:'+PCOL[r.p]+'">'+esc(PARTY[r.p])+'</span>'+(r.crit?'<span class="pill ask">On the critical path</span>':'')+'</div>'+
       '<dl class="kv num"><dt>Planned</dt><dd><b>'+fmt(r.s,1)+' to '+fmt(r.e,1)+'</b> · '+(Math.round((days(pd(r.s),pd(r.e))+1)/7*10)/10)+' weeks</dd>'+
-        '<dt>Leads to</dt><dd><button class="chip" data-go="gate:'+r.g+'" style="padding:1px 8px">'+esc(g2.k)+' · '+fmt(g2.d)+'</button></dd></dl>'+
+        '<dt>Leads to</dt><dd><button class="chip" data-go="gate:'+r.g+'" style="padding:1px 8px">'+esc(g2.k)+' · '+fmt(g2.d)+'</button></dd>'+
+        depKv("Waits for", depsOf(r.id, 0))+depKv("Needed by", depsOf(r.id, 1))+
+        '<dt>Risk</dt><dd>'+(rr.n ? '<button class="chip rkchip" data-tab="Risk" title="Show the risks of this row">'+(rr.level ? rkBadge(rr.level) : rkBadge("", "Level not set"))+'<span>'+rr.n+' open risk'+(rr.n>1?'s':'')+'</span></button>' : '<span class="none">No open risks</span>')+'</dd></dl>'+
       (late.length ? '<div class="alert bad"><b>'+late.length+' action'+(late.length>1?'s':'')+' past due</b>'+late.map(function(it){ return '<span>'+esc(short(it.t))+' was due '+fmt(it.due)+'.</span>'; }).join("")+'</div>' : '')+
       '<div class="sect"><h3>Progress</h3><div class="prog"><i style="width:'+p.pct+'%"></i></div><div class="meta num">'+p.done+' of '+p.total+' actions done</div></div>'+
       actionsSect(topItems(r), false, r.id);
   }
   dr.setAttribute("aria-label", title);
   // keep typed text in open add forms across re-renders
-  var keep = {}; Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")] = [fm.elements.t.value, fm.elements.p.value, fm.elements.n.value, fm.elements.d.value, fm.elements.r ? fm.elements.r.value : "", fm.elements.y ? fm.elements.y.value : ""]; });
-  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.teamf") : [], function(fm){ keep["team|"+fm.getAttribute("data-party")] = [fm.elements.n.value, fm.elements.r.value]; });
+  var keep = keepForms(dr);
   dr.innerHTML = '<div class="dh"><h2>'+esc(title)+'</h2><button class="x" id="dClose" aria-label="Close">✕</button></div><div class="db">'+body+'</div>';
-  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.addf") : [], function(fm){ var k = keep[fm.getAttribute("data-row")+"|"+fm.getAttribute("data-parent")]; if(k){ fm.elements.t.value=k[0]; fm.elements.p.value=k[1]; fm.elements.n.value=k[2]; fm.elements.d.value=k[3]; if(fm.elements.r) fm.elements.r.value=k[4]||""; if(fm.elements.y) fm.elements.y.value=k[5]||""; } });
-  Array.prototype.forEach.call(dr.querySelectorAll ? dr.querySelectorAll("form.teamf") : [], function(fm){ var k = keep["team|"+fm.getAttribute("data-party")]; if(k){ fm.elements.n.value=k[0]; fm.elements.r.value=k[1]; } });
+  restoreForms(dr, keep);
+}
+function formKey(fm){ return (fm.className||"")+"|"+(fm.getAttribute("data-row")||"")+"|"+(fm.getAttribute("data-party")||""); }
+function keepForms(box){ // typed text in open forms survives a re-render; the type follows the tab
+  var keep = {};
+  Array.prototype.forEach.call(box.querySelectorAll ? box.querySelectorAll("form") : [], function(fm){
+    var v = {__tab:dTab}; Array.prototype.forEach.call(fm.elements, function(el){ if(el.name) v[el.name] = el.value; }); keep[formKey(fm)] = v;
+  });
+  return keep;
+}
+function restoreForms(box, keep){
+  Array.prototype.forEach.call(box.querySelectorAll ? box.querySelectorAll("form") : [], function(fm){
+    var v = keep[formKey(fm)]; if(!v) return;
+    Object.keys(v).forEach(function(n){ if(n==="__tab" || (n==="y" && v.__tab!==dTab)) return; var el = fm.elements[n]; if(el && el.name===n) el.value = v[n]; });
+  });
+}
+function tabKey(e){ // arrow keys move between tabs
+  var t = e.target; if(!t.getAttribute || t.getAttribute("role")!=="tab" || (e.key!=="ArrowRight" && e.key!=="ArrowLeft")) return;
+  e.preventDefault();
+  var i = TABS.map(function(x){ return x[0]; }).indexOf(dTab); i = (i + (e.key==="ArrowRight" ? 1 : TABS.length-1)) % TABS.length;
+  dTab = TABS[i][0]; refresh(true); var tb = document.querySelector('#dr [role=tab][data-tab="'+dTab+'"]'); if(tb) tb.focus();
 }
 function refresh(keepScroll){
   var db = document.querySelector("#dr .db"), st = db ? db.scrollTop : 0;
-  renderDrawer(); renderSummary(); renderBoard(); renderList(); renderNames();
+  renderDrawer(); renderSummary(); renderBoard(); renderList(); renderNames(); renderRisk();
   if(keepScroll){ db = document.querySelector("#dr .db"); if(db){ db.scrollTop = st; db.scrollLeft = 0; } }
 }
-document.addEventListener("keydown", function(e){ if(e.key==="Escape" && openKey) closeDrawer(); });
+document.addEventListener("keydown", function(e){ if(e.key!=="Escape") return; if(rrOpen) closeRisk(); else if(openKey) closeDrawer(); });
+
+/* ---- risk register: a popup over the page ---- */
+var rrOpen = false, rrLast = null, rrAdd = false, rrMsg = "", RR = {lv:"all", hide:true};
+function openRisk(){ if(!rrOpen) rrLast = document.activeElement; rrOpen = true; rrMsg = ""; renderRisk(); var c = document.getElementById("rClose"); if(c) c.focus(); }
+function closeRisk(){ rrOpen = false; rrAdd = false; ["rov","rr"].forEach(function(i){ var e = document.getElementById(i); if(e) e.remove(); }); if(rrLast && rrLast.focus && document.body.contains(rrLast)) rrLast.focus(); }
+function rrClick(e){
+  var t = e.target.closest && e.target.closest("button"); if(!t) return;
+  if(t.id==="rClose"){ closeRisk(); return; }
+  if(t.hasAttribute("data-rlv")){ RR.lv = t.getAttribute("data-rlv"); renderRisk(); var b = document.querySelector('#rr [data-rlv="'+RR.lv+'"]'); if(b) b.focus(); return; }
+  if(t.hasAttribute("data-rgo")){ var it = item(t.getAttribute("data-rgo")); if(!it) return; closeRisk(); openDrawer(it.row.id, {tab:tabOf(it), exp:it.id}); return; }
+  if(t.hasAttribute("data-done")){ var d = item(t.getAttribute("data-done")); if(d) patchItem(d, {done:!d.done}); return; }
+  if(t.hasAttribute("data-radd")){ rrAdd = !rrAdd; rrMsg = ""; renderRisk(); var f = document.querySelector('#rr form.raddf input[name=t]'); if(f) f.focus(); else { var ab = document.querySelector('#rr [data-radd]'); if(ab) ab.focus(); } }
+}
+function renderRisk(){
+  if(!rrOpen) return;
+  var ov = document.getElementById("rov");
+  if(!ov){ ov = document.createElement("div"); ov.id = "rov"; ov.className = "mov"; ov.addEventListener("click", closeRisk); document.body.appendChild(ov); }
+  var m = document.getElementById("rr");
+  if(!m){
+    m = document.createElement("div"); m.id = "rr"; m.className = "modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-labelledby","rrT"); document.body.appendChild(m);
+    m.addEventListener("click", rrClick);
+    m.addEventListener("change", function(e){ if(e.target.getAttribute("data-rf")==="hide"){ RR.hide = e.target.checked; renderRisk(); } else fieldChange(e); });
+    m.addEventListener("submit", formSubmit);
+  }
+  var all = risks(), open = all.filter(function(i){ return !i.done; });
+  var cnt = {all:open.length, none:open.filter(function(i){ return !i.rk; }).length}; RISK.forEach(function(l){ cnt[l] = open.filter(function(i){ return i.rk===l; }).length; });
+  var list = all.filter(function(i){ return !(RR.hide && i.done) && (RR.lv==="all" || (RR.lv==="none" ? !i.rk : i.rk===RR.lv)); })
+    .sort(function(a,b){ return (a.done?1:0) - (b.done?1:0) || rkIx(a) - rkIx(b) || byDue(a,b); });
+  var chips = [["all","All open"]].concat(RISK.map(function(l){ return [l, l]; })).concat([["none","Level not set"]]).map(function(c){
+    return '<button type="button" data-rlv="'+c[0]+'" aria-pressed="'+(RR.lv===c[0])+'">'+c[1]+' <span class="num">'+cnt[c[0]]+'</span></button>'; }).join("");
+  var rows = list.map(function(it){
+    var names = peopleNames(it);
+    return '<tr class="'+(it.done?'done':'')+'"><td class="c-ck">'+ckBtn(it)+'</td><td>'+rkSel(it, true)+'</td>'+
+      '<td><button type="button" class="rgo" data-rgo="'+esc(it.id)+'" title="Open it on its timeline row">'+rich(it.t, false)+'</button>'+(it.ty && it.ty!=="Risk" ? ' '+tyTag(it) : '')+'</td>'+
+      '<td class="rowname">'+esc(it.row.n)+'</td><td>'+(names.length ? esc(names.join(", ")) : partyTag(it.party))+'</td>'+
+      '<td>'+stSel(it)+'</td><td class="num" style="white-space:nowrap">'+(it.due ? fmt(it.due) : '—')+' '+datePill(it)+'</td></tr>';
+  }).join("");
+  var keep = keepForms(m);
+  m.innerHTML = '<div class="dh"><h2 id="rrT">Risk register</h2><button class="x" id="rClose" aria-label="Close">✕</button></div>'+
+    '<div class="mb">'+
+      '<div class="note">Every sub-item of type Risk, and any other sub-item given a risk level. Click a risk to open it on its timeline row.</div>'+
+      '<div class="toolbar"><span class="chipf" role="group" aria-label="Filter by risk level">'+chips+'</span>'+
+        '<label><input type="checkbox" data-rf="hide"'+(RR.hide?' checked':'')+'> Hide done</label>'+
+        '<button type="button" class="addbtn" data-radd="1" aria-expanded="'+rrAdd+'">'+(rrAdd ? 'Cancel' : '+ Add a risk')+'</button>'+
+        '<span class="count num">Showing '+list.length+' of '+all.length+'</span></div>'+
+      (rrMsg ? '<div class="note" role="status">'+esc(rrMsg)+'</div>' : '')+
+      (rrAdd ? '<form class="addf raddf"><select name="row" aria-label="Timeline row" required><option value="">Timeline row</option>'+ROWS.map(function(r){ return '<option value="'+r.id+'">'+esc(r.n)+'</option>'; }).join("")+'</select>'+
+        '<input name="t" type="text" maxlength="300" placeholder="Describe the risk" aria-label="Describe the risk" required>'+
+        '<select name="k" aria-label="Risk level"><option value="">Level</option>'+RISK.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+
+        '<select name="n" aria-label="Responsible person">'+personOpts("")+'</select>'+
+        '<input name="d" type="date" aria-label="Due date" min="2026-11-01" max="2028-12-31"><button class="go" type="submit">Add risk</button></form>' : '')+
+      '<div class="rwrap"><table class="rtab"><thead><tr><th aria-label="Done"></th><th>Level</th><th>Risk</th><th>Timeline row</th><th>Responsible</th><th>Status</th><th>Due</th></tr></thead><tbody>'+
+        (rows || '<tr><td colspan="7" class="none">'+(all.length ? 'No risks match this filter.' : 'No risks yet. Add one here, or pick the Risks tab on a timeline row.')+'</td></tr>')+
+      '</tbody></table></div>'+
+    '</div>';
+  restoreForms(m, keep);
+}
 
 /* ---- all actions list ---- */
-var L = {who:"All", name:"", st:"all", gate:"all", q:"", pri:"all"};
-function renderNames(){
-  var sel = document.getElementById("fName"), names = uniq(allItems().map(function(i){ return i.name; }).filter(Boolean)).sort();
-  if(L.name && L.name!=="~none~" && names.indexOf(L.name)<0) names.push(L.name);
-  sel.innerHTML = '<option value="">Anyone</option><option value="~none~"'+(L.name==="~none~"?' selected':'')+'>Not named</option>'+names.map(function(n){ return '<option'+(n===L.name?' selected':'')+'>'+esc(n)+'</option>'; }).join("");
+var L = {who:"All", name:"", st:"all", gate:"all", ws:"all", q:"", pri:"all", ty:"all", rk:"all"};
+function renderNames(){ // Person filter: the team list, then names typed before it was used
+  var sel = document.getElementById("fName"), ms = team(), legacy = uniq(allItems().map(function(i){ return peopleOf(i).legacy; }).filter(Boolean)).sort();
+  var o = function(v, t){ return '<option value="'+esc(v)+'"'+(v===L.name?' selected':'')+'>'+esc(t)+'</option>'; };
+  sel.innerHTML = o("", "Anyone")+o("~none~", "No one picked")+
+    PARTIES.map(function(pt){ var g = ms.filter(function(m){ return m.party===pt; }); return g.length ? '<optgroup label="'+pt+'">'+g.map(function(m){ return o("m:"+m.id, m.name); }).join("")+'</optgroup>' : ''; }).join("")+
+    (legacy.length ? '<optgroup label="Typed names, not in the team list">'+legacy.map(function(n){ return o("n:"+n, n); }).join("")+'</optgroup>' : '');
 }
 function renderList(){
   var q = L.q.trim().toLowerCase();
   var its = allItems().filter(function(it){
     if(L.who!=="All" && it.party!==L.who) return false;
-    if(L.name==="~none~"){ if(it.name) return false; } else if(L.name && it.name!==L.name) return false;
+    if(L.name){ var pp = peopleOf(it);
+      if(L.name==="~none~"){ if(pp.ms.length || pp.legacy) return false; }
+      else if(L.name.indexOf("m:")===0){ var mid = L.name.slice(2); if(!pp.ms.some(function(m){ return m.id===mid; })) return false; }
+      else if(pp.legacy !== L.name.slice(2)) return false; }
+    if(L.ty!=="all" && (L.ty==="none" ? it.ty : it.ty!==L.ty)) return false;
+    if(L.rk!=="all" && (L.rk==="none" ? it.rk : (L.rk==="any" ? !it.rk : it.rk!==L.rk))) return false;
     if(L.gate!=="all" && String(it.row.g)!==L.gate) return false;
+    if(L.ws!=="all" && (it.row.grp||"p")!==L.ws) return false;
     if(L.pri!=="all" && (L.pri==="none" ? it.pri : it.pri!==L.pri)) return false;
     var s = status(it)[0];
     if(L.st==="over" && s!=="over") return false;
@@ -1164,17 +1539,22 @@ function renderList(){
     if(L.st==="done" && !it.done) return false;
     if(L.st.indexOf("w:")===0 && (it.base || it.st!==L.st.slice(2))) return false;
     if(L.st==="soon"){ if(it.done || !it.due) return false; var n = days(TODAY, pd(it.due)); if(n<0 || n>14) return false; }
-    if(q && [it.ref,it.t,it.note,it.dt,it.party,it.name,it.row.n,it.ty].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if(q && [it.ref,it.t,it.note,it.dt,it.party,it.name,peopleNames(it).join(" "),it.row.n,it.ty,it.rk,it.cm].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   }).sort(function(a,b){ return (a.due||"9999").localeCompare(b.due||"9999") || a.row.i - b.row.i; });
-  var html = '<table><thead><tr><th aria-label="Done"></th><th>Type</th><th>Action</th><th>Due</th><th>Responsible</th><th>Timeline row</th><th>Priority</th><th>Status</th></tr></thead><tbody>', mon = "";
+  var html = '<table><thead><tr><th aria-label="Done"></th><th>Action</th><th>Type</th><th>Status</th><th>Priority</th><th>Risk</th><th>Responsible</th><th>Due</th></tr></thead><tbody>', mon = "";
   its.forEach(function(it){
     var s = status(it), m = it.due ? pd(it.due).toLocaleDateString("en-GB",{month:"long",year:"numeric"}) : "No date set";
     if(m !== mon){ mon = m; html += '<tr class="mh"><td colspan="8">'+esc(m)+'</td></tr>'; }
-    var par = it.parent ? item(it.parent) : null;
-    html += '<tr class="ar" data-id="'+it.row.id+'" tabindex="0"><td class="c-ck">'+ckBtn(it)+'</td><td class="c-ty">'+(it.base?'<span class="none">—</span>':tySel(it, true))+'</td><td class="c-act">'+(it.ref?'<span class="ref">'+esc(it.ref)+'</span> · ':'')+(par?'↳ ':'')+rich(it.t, true)+
-      '<span class="src">'+(par?'Sub-item of: '+esc(short(par.t)):esc(it.note||it.src))+'</span>'+(it.base?'':'<div class="ed" style="margin-top:4px">'+binBtn(it)+linksHtml(it, "list")+'</div>')+'</td>'+
-      '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td><td class="c-who">'+partyTag(it.party)+'<br>'+nameIn(it)+'</td><td class="rowname">'+esc(it.row.n)+'</td><td class="c-pri">'+(it.base?'<span class="none">—</span>':priSel(it, true))+'</td><td class="c-st">'+(it.base?'<span class="pill '+s[0]+'">'+s[1]+'</span>':stSel(it)+datePill(it))+'</td></tr>';
+    html += '<tr class="ar" data-id="'+it.row.id+'" tabindex="0"><td class="c-ck"><div class="lc">'+ckBtn(it)+(it.base?'':binBtn(it))+'</div></td>'+
+      '<td class="c-act">'+(it.ref?'<span class="ref">'+esc(it.ref)+'</span> · ':'')+rich(it.t, true)+'<span class="src">'+esc(it.row.n)+'</span>'+
+        (it.base?'':'<div class="ed" style="margin-top:4px">'+linksHtml(it, "list")+'</div>')+'</td>'+
+      '<td class="c-ty">'+(it.base?'<span class="none">—</span>':tySel(it, true))+'</td>'+
+      '<td class="c-st">'+(it.base?'<span class="pill '+s[0]+'">'+s[1]+'</span>':stSel(it)+datePill(it))+'</td>'+
+      '<td class="c-pri">'+(it.base?'<span class="none">—</span>':priSel(it, true))+'</td>'+
+      '<td class="c-rk">'+(it.base?'<span class="none">—</span>':rkSel(it, true))+'</td>'+
+      '<td class="c-who">'+partyTag(it.party)+(it.base?'':'<div style="margin-top:4px">'+pplHtml(it, "list", "card")+'</div>')+'</td>'+
+      '<td class="num" style="white-space:nowrap">'+(it.due?fmt(it.due):'—')+'</td></tr>';
   });
   if(!its.length) html += '<tr><td colspan="8" class="none">No actions match these filters.</td></tr>';
   document.getElementById("list").innerHTML = html + '</tbody></table>';
@@ -1222,7 +1602,12 @@ function describe(h){
   if(rRm) parts.push(rRm===1 ? "related ticket removed" : rRm+" related tickets removed");
   if((o.ty||"") !== (n.ty||"")) parts.push(n.ty ? "type set to "+n.ty : "type cleared");
   if((o.pri||"") !== (n.pri||"")) parts.push(n.pri ? "priority set to "+n.pri : "priority cleared");
-  if((o.name||"") !== (n.name||"")) parts.push(n.name ? "name set to "+n.name : "name cleared");
+  var pplCh = Array.isArray(n.ppl) && JSON.stringify(o.ppl||null) !== JSON.stringify(n.ppl);
+  if(pplCh) parts.push(n.name ? "people set to "+n.name : "people cleared");
+  else if((o.name||"") !== (n.name||"")) parts.push(n.name ? "name set to "+n.name : "name cleared");
+  if((o.rk||"") !== (n.rk||"")) parts.push(n.rk ? "risk set to "+n.rk : "risk cleared");
+  if((o.cm||"") !== (n.cm||"")) parts.push(n.cm ? "comment updated" : "comment cleared");
+  if(o.text && (o.due||"") !== (n.due||"")) parts.push(n.due ? "due date set to "+fmt(n.due) : "due date cleared");
   if((o.text||"") !== (n.text||"") && o.text) parts.push("text changed");
   return name+": "+(parts.join(", ") || "updated");
 }
@@ -1268,14 +1653,24 @@ document.getElementById("hist").addEventListener("click", function(e){
 function init(){
   var me = document.getElementById("me"); me.value = meName();
   var tb = document.getElementById("teamBtn"); if(tb) tb.addEventListener("click", function(){ openDrawer("team"); });
+  var rb = document.getElementById("riskBtn"); if(rb) rb.addEventListener("click", openRisk);
+  document.getElementById("summary").addEventListener("click", function(e){ if(e.target.closest && e.target.closest("[data-openrisk]")) openRisk(); });
   me.addEventListener("change", function(){ try { localStorage.setItem("netbet-me", me.value.trim().slice(0,40)); } catch(e){} });
   var fp = document.getElementById("fParty");
   fp.innerHTML = [["all","All"],["d","Digitain"],["n","Netbet"],["b","Both"],["t","Third parties"]].map(function(o){ return '<button data-p="'+o[0]+'" aria-pressed="'+(o[0]==="all")+'">'+o[1]+'</button>'; }).join("");
   fp.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; F.party = b.getAttribute("data-p"); fp.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x===b); }); renderBoard(); });
   document.getElementById("fCrit").addEventListener("change", function(e){ F.crit = e.target.checked; renderBoard(); });
+  var fd = document.getElementById("fDeps"); fd.checked = F.deps;
+  fd.addEventListener("change", function(e){ F.deps = e.target.checked; try { localStorage.setItem(DEPS_KEY, F.deps ? "1" : "0"); } catch(x){} renderBoard(); });
+  var inn = document.getElementById("inner"), rowOf = function(e){ var t = e.target.closest && e.target.closest("[data-id]"); return t ? t.getAttribute("data-id") : null; };
+  inn.addEventListener("mouseover", function(e){ hlDeps(rowOf(e)); });
+  inn.addEventListener("mouseleave", function(){ hlDeps(null); });
+  inn.addEventListener("focusin", function(e){ hlDeps(rowOf(e)); });
+  inn.addEventListener("focusout", function(){ hlDeps(null); });
   document.getElementById("legend").innerHTML = Object.keys(PARTY).map(function(k){ return '<span><i style="background:'+PCOL[k]+'"></i>'+esc(PARTY[k])+'</span>'; }).join("")+
     '<span><i style="background:transparent;border-left:1.5px dashed var(--gate);border-radius:0;width:2px;height:12px"></i>Gate</span>'+
     '<span><i style="background:var(--danger);width:2px;border-radius:0;height:12px"></i>Today</span>'+
+    '<span><svg width="22" height="10" aria-hidden="true" focusable="false"><path d="M1 5H16" style="fill:none;stroke:var(--ink-faint);stroke-width:1.5"/><polygon points="21,5 16,1.5 16,8.5" style="fill:var(--ink-faint)"/></svg>Waits for (blue on the critical path)</span>'+
     '<span><b style="color:var(--crit)">Bold blue names</b> are the critical path · bar shading shows actions done</span>';
   document.getElementById("inner").addEventListener("click", function(e){
     var gb = e.target.closest("[data-grp]"); if(gb){ toggleGroup(gb.getAttribute("data-grp")); return; }
@@ -1289,15 +1684,19 @@ function init(){
   var fg = document.getElementById("fGate");
   fg.innerHTML = '<option value="all">All</option>' + GATES.map(function(g,i){ return '<option value="'+(i+1)+'">'+esc(g.k)+' · '+fmt(g.d)+'</option>'; }).join("");
   fg.addEventListener("change", function(){ L.gate = fg.value; renderList(); });
+  document.getElementById("fWs").addEventListener("change", function(e){ L.ws = e.target.value; renderList(); });
   document.getElementById("fSt").addEventListener("change", function(e){ L.st = e.target.value; renderList(); });
   document.getElementById("fPri").addEventListener("change", function(e){ L.pri = e.target.value; renderList(); });
+  document.getElementById("fTy").addEventListener("change", function(e){ L.ty = e.target.value; renderList(); });
+  document.getElementById("fRk").addEventListener("change", function(e){ L.rk = e.target.value; renderList(); });
   document.getElementById("fQ").addEventListener("input", function(e){ L.q = e.target.value; renderList(); });
   var list = document.getElementById("list");
   list.addEventListener("change", fieldChange);
   list.addEventListener("input", depInput); list.addEventListener("keydown", depKey); list.addEventListener("focusin", depFocusIn);
   list.addEventListener("input", relInput); list.addEventListener("keydown", relKey);
+  list.addEventListener("input", pplInput); list.addEventListener("keydown", pplKey);
   list.addEventListener("click", function(e){
-    if(depClick(e) || relClick(e)) return;
+    if(depClick(e) || relClick(e) || pplClick(e)) return;
     if(e.target.closest("select,input,textarea,a,.depp")) return;
     var ck = e.target.closest("button[data-done]");
     if(ck){ var it = item(ck.getAttribute("data-done")); if(it) patchItem(it, {done:!it.done}); return; }
