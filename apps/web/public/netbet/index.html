@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- page version 2026-12-18.2 -->
+<!-- page version 2026-12-18.4 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>NetBet Italy migration timeline</title>
@@ -499,13 +499,12 @@ var ROWS = [{"id":"req","n":"Netbet business requirements","s":"2026-12-07","e":
 {"id":"admchk2","n":"ADM second check","s":"2027-06-21","e":"2027-06-25","p":"t","crit":true,"g":4,"grp":"c","a":[]},
 {"id":"cut","n":"Cut-over, play opens","s":"2027-06-28","e":"2027-06-30","p":"d","crit":true,"g":4,"grp":"p","a":[]}];
 var GATES = [{"k":"Gate 1","d":"2027-03-31","what":"Compliance Implementation Readiness"},{"k":"Gate 2","d":"2027-05-14","what":"All Sogei test points passed"},{"k":"Gate 3","d":"2027-06-04","what":"ADM certificate"},{"k":"Gate 4","d":"2027-06-30","what":"Cut-over done, play opens on Digitain"}];
-/* What each row waits for, as [row it waits for, row that waits]. From the arrows in the Partner commitment chart (plan v1.2, page 10). */
+/* What each row waits for, as [row it waits for, row that waits]. From the arrows in the Partner commitment chart (plan v1.2, page 10). Davit, 18 Dec: Sumsub, Namirial, Greco, Fullstory, Payments and LivePartners wait only for Netbet business requirements, and nothing waits for them. */
 var DEPS = [["req","integ"],["req","pacg"],["req","pgda"],["req","psqf"],["req","isibet"],["scope","sogei"],
 ["sogei","stpp"],["sogei","stpsqf"],["integ","stpp"],["pacg","stpp"],["pgda","stpp"],["prov","stpp"],["psqf","stpsqf"],
 ["isibet","ftpsv"],["stpp","ftpp"],["stpsqf","ftpsqf"],["ftpsv","fix"],["ftpp","fix"],["ftpsqf","fix"],
 ["glifile","gliver"],["fix","gliver"],["fix","swtest"],["swtest","rerun"],["gliver","glio"],["rerun","glio"],["prov","glio"],
-["glio","admcert"],["admcert","admchk"],["fix","sumsub"],["fix","namirial"],["fix","greco"],["fix","fullstory"],
-["sumsub","admchk"],["namirial","admchk"],["greco","admchk"],["fullstory","admchk"],
+["glio","admcert"],["admcert","admchk"],["req","sumsub"],["req","namirial"],["req","greco"],["req","fullstory"],["req","payments"],["req","livepartners"],
 ["admchk","admfix"],["admfix","admchk2"],["admchk2","cut"],["exa","cut"]];
 var DAY = 864e5;
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
